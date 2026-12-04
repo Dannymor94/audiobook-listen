@@ -135,7 +135,8 @@ jobs:
           git commit -m "Publish validated CPU-QUALITY-01 public samples ${GITHUB_RUN_ID}"
           git push origin HEAD:lab-results
   lexical-qc:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'CPU-QUALITY-01: unified listening session'
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'CPU-QUALITY-01: unified listening session'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
