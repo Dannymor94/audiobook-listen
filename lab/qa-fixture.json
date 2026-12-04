@@ -1,0 +1,880 @@
+[
+  {
+    "id": "04",
+    "label": "A",
+    "text": "Я плачу от боли. Я плачу за билет. На стене полки. На параде полки.",
+    "audio": "04.wav",
+    "sha256": "5f6756d833c61174dadb5301b4208248ad4275df23df1208f5d05c571d3e5497",
+    "seconds": 4.896,
+    "targets": [
+      {
+        "word": "плачу",
+        "word_index": 1,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      },
+      {
+        "word": "плачу",
+        "word_index": 5,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      },
+      {
+        "word": "полки",
+        "word_index": 10,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      },
+      {
+        "word": "полки",
+        "word_index": 13,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      }
+    ],
+    "run": 47417462036,
+    "test": "CPU-STRESS-02"
+  },
+  {
+    "id": "01",
+    "label": "B",
+    "text": "В мешке мука. Жизнь как мука. В зале орган. Сердце это орган.",
+    "audio": "01.wav",
+    "sha256": "5c779e3a4508f982955f6301218994101301a721479031c705d1cdc61387e940",
+    "seconds": 4.501333333333333,
+    "targets": [
+      {
+        "word": "мука",
+        "word_index": 2,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      },
+      {
+        "word": "мука",
+        "word_index": 5,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      },
+      {
+        "word": "орган",
+        "word_index": 8,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      },
+      {
+        "word": "орган",
+        "word_index": 11,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      }
+    ],
+    "run": 47417462036,
+    "test": "CPU-STRESS-02"
+  },
+  {
+    "id": "06",
+    "label": "C",
+    "text": "Мы делаем выбор. Навык важен. Барсуки спят. Он голоден. Встретил нахала, понял намерение.",
+    "audio": "06.wav",
+    "sha256": "95c416995c9dad545ff4711a8ac3781bce8371ed5928aa65e564f5f95a6f335d",
+    "seconds": 6.666666666666667,
+    "targets": [
+      {
+        "word": "делаем",
+        "word_index": 1,
+        "options": [
+          "дЕлаем",
+          "делАем",
+          "делаЕм"
+        ]
+      },
+      {
+        "word": "навык",
+        "word_index": 3,
+        "options": [
+          "нАвык",
+          "навЫк"
+        ]
+      },
+      {
+        "word": "барсуки",
+        "word_index": 5,
+        "options": [
+          "бАрсуки",
+          "барсУки",
+          "барсукИ"
+        ]
+      },
+      {
+        "word": "голоден",
+        "word_index": 8,
+        "options": [
+          "гОлоден",
+          "голОден",
+          "голодЕн"
+        ]
+      },
+      {
+        "word": "нахала",
+        "word_index": 10,
+        "options": [
+          "нАхала",
+          "нахАла",
+          "нахалА"
+        ]
+      },
+      {
+        "word": "намерение",
+        "word_index": 12,
+        "options": [
+          "нАмерение",
+          "намЕрение",
+          "намерЕние",
+          "намеренИе",
+          "намерениЕ"
+        ]
+      }
+    ],
+    "run": 47417462036,
+    "test": "CPU-STRESS-02"
+  },
+  {
+    "id": "02",
+    "label": "D",
+    "text": "В мешке мука. Жизнь как мука. В зале орган. Сердце это орган.",
+    "audio": "02.wav",
+    "sha256": "2b40534dbceeab8aa5e9a028319d1997220765ff2f76c4cf65ef37d32eadd9e1",
+    "seconds": 4.501333333333333,
+    "targets": [
+      {
+        "word": "мука",
+        "word_index": 2,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      },
+      {
+        "word": "мука",
+        "word_index": 5,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      },
+      {
+        "word": "орган",
+        "word_index": 8,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      },
+      {
+        "word": "орган",
+        "word_index": 11,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      }
+    ],
+    "run": 47417462036,
+    "test": "CPU-STRESS-02"
+  },
+  {
+    "id": "05",
+    "label": "E",
+    "text": "Он звонит. Каталог и договор. Торты и щавель. Так красивее.",
+    "audio": "05.wav",
+    "sha256": "2d20ca5e5b5834a318d88d913e003f43dd5ae897926bed8a12977983409ae22d",
+    "seconds": 4.341333333333333,
+    "targets": [
+      {
+        "word": "звонит",
+        "word_index": 1,
+        "options": [
+          "звОнит",
+          "звонИт"
+        ]
+      },
+      {
+        "word": "каталог",
+        "word_index": 2,
+        "options": [
+          "кАталог",
+          "катАлог",
+          "каталОг"
+        ]
+      },
+      {
+        "word": "договор",
+        "word_index": 4,
+        "options": [
+          "дОговор",
+          "догОвор",
+          "договОр"
+        ]
+      },
+      {
+        "word": "торты",
+        "word_index": 5,
+        "options": [
+          "тОрты",
+          "тортЫ"
+        ]
+      },
+      {
+        "word": "щавель",
+        "word_index": 7,
+        "options": [
+          "щАвель",
+          "щавЕль"
+        ]
+      },
+      {
+        "word": "красивее",
+        "word_index": 9,
+        "options": [
+          "крАсивее",
+          "красИвее",
+          "красивЕе",
+          "красивеЕ"
+        ]
+      }
+    ],
+    "run": 47417462036,
+    "test": "CPU-STRESS-02"
+  },
+  {
+    "id": "03",
+    "label": "F",
+    "text": "Я плачу от боли. Я плачу за билет. На стене полки. На параде полки.",
+    "audio": "03.wav",
+    "sha256": "0072994dcfb764133017c9f79668eef9821a897aba408b6e91076ef152cfa317",
+    "seconds": 4.896,
+    "targets": [
+      {
+        "word": "плачу",
+        "word_index": 1,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      },
+      {
+        "word": "плачу",
+        "word_index": 5,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      },
+      {
+        "word": "полки",
+        "word_index": 10,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      },
+      {
+        "word": "полки",
+        "word_index": 13,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      }
+    ],
+    "run": 47417462036,
+    "test": "CPU-STRESS-02"
+  },
+  {
+    "id": "01",
+    "label": "A1",
+    "text": "Я плачу от боли.",
+    "audio": "01.wav",
+    "sha256": "82022cab9ac28531fcf79bf5a74946b70b76c1348654fbcaca60499afd62539d",
+    "seconds": 1.5786666666666667,
+    "targets": [
+      {
+        "word": "плачу",
+        "word_index": 1,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "02",
+    "label": "A2",
+    "text": "Я плачу за билет.",
+    "audio": "02.wav",
+    "sha256": "6210a431a9e28bbed2c5a95f86f67c6f0c271992ff3fd410b321f0d2312cd9b2",
+    "seconds": 1.6853333333333333,
+    "targets": [
+      {
+        "word": "плачу",
+        "word_index": 1,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "03",
+    "label": "A3",
+    "text": "На стене полки.",
+    "audio": "03.wav",
+    "sha256": "66e3db80641d99704eaaf6a6f86b237e338b75ad66da9fafd716293743632065",
+    "seconds": 1.5253333333333334,
+    "targets": [
+      {
+        "word": "полки",
+        "word_index": 2,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "04",
+    "label": "A4",
+    "text": "На параде полки.",
+    "audio": "04.wav",
+    "sha256": "cfcfe0c52f82ff3ca3ed3854930053f8e4c4d0c28b7ad8b9134328005050a0ef",
+    "seconds": 1.632,
+    "targets": [
+      {
+        "word": "полки",
+        "word_index": 2,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "05",
+    "label": "B1",
+    "text": "В мешке мука.",
+    "audio": "05.wav",
+    "sha256": "79d079c14ba7c5a0a10d14d1aa8c9100e44460ee95bfd06d8d1a68b9faa98dc9",
+    "seconds": 1.312,
+    "targets": [
+      {
+        "word": "мука",
+        "word_index": 2,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "06",
+    "label": "B2",
+    "text": "Жизнь как мука.",
+    "audio": "06.wav",
+    "sha256": "6ee0bad9b7d68f9351676cda4d9bcc4705fbf72260541cc5adf222791585217a",
+    "seconds": 1.472,
+    "targets": [
+      {
+        "word": "мука",
+        "word_index": 2,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "07",
+    "label": "B3",
+    "text": "В зале орган.",
+    "audio": "07.wav",
+    "sha256": "7e117d3f6ea19e08a398d7ec8bc59cc7eb071a7071de801c1f098dfc6092c2df",
+    "seconds": 1.312,
+    "targets": [
+      {
+        "word": "орган",
+        "word_index": 2,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "08",
+    "label": "B4",
+    "text": "Сердце это орган.",
+    "audio": "08.wav",
+    "sha256": "deb75ff7159f2cf5b7f6e8874476570364dab36caf139bca56656989caa567aa",
+    "seconds": 1.792,
+    "targets": [
+      {
+        "word": "орган",
+        "word_index": 2,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "09",
+    "label": "C1",
+    "text": "Мы делаем выбор.",
+    "audio": "09.wav",
+    "sha256": "52e4033c1104063cf1058606e0a5ff0e4cd1aea39909ea6b86c91031dd9b1b97",
+    "seconds": 1.632,
+    "targets": [
+      {
+        "word": "делаем",
+        "word_index": 1,
+        "options": [
+          "дЕлаем",
+          "делАем",
+          "делаЕм"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "10",
+    "label": "C2",
+    "text": "Навык важен.",
+    "audio": "10.wav",
+    "sha256": "f2dcf083221ce8177c5bd6e3866dae08fd9beedd6bce80ad89a016040e3b979a",
+    "seconds": 1.2586666666666666,
+    "targets": [
+      {
+        "word": "навык",
+        "word_index": 0,
+        "options": [
+          "нАвык",
+          "навЫк"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "11",
+    "label": "C3",
+    "text": "Барсуки спят.",
+    "audio": "11.wav",
+    "sha256": "cbd65e498020b9a983e7e84c2f83fb4c17bff55a6ed53d18c364acb248fb47d3",
+    "seconds": 1.312,
+    "targets": [
+      {
+        "word": "барсуки",
+        "word_index": 0,
+        "options": [
+          "бАрсуки",
+          "барсУки",
+          "барсукИ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "12",
+    "label": "C4",
+    "text": "Он голоден.",
+    "audio": "12.wav",
+    "sha256": "564e9e60758d8b43137e996c11f2e0a304974ed7e9944844032d55a2bd2705b5",
+    "seconds": 1.0986666666666667,
+    "targets": [
+      {
+        "word": "голоден",
+        "word_index": 1,
+        "options": [
+          "гОлоден",
+          "голОден",
+          "голодЕн"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "13",
+    "label": "C5",
+    "text": "Встретил нахала.",
+    "audio": "13.wav",
+    "sha256": "9d9160cf22c1848958d4d8ed2e59fe460fa8c6320ce19f6f02df176f98f68450",
+    "seconds": 1.6853333333333333,
+    "targets": [
+      {
+        "word": "нахала",
+        "word_index": 1,
+        "options": [
+          "нАхала",
+          "нахАла",
+          "нахалА"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "14",
+    "label": "C6",
+    "text": "Понял намерение.",
+    "audio": "14.wav",
+    "sha256": "aaa6f2c118519f1facf9901a28d40ef22a36e0afa993f5b47dca2c6fab90e4db",
+    "seconds": 1.6853333333333333,
+    "targets": [
+      {
+        "word": "намерение",
+        "word_index": 1,
+        "options": [
+          "нАмерение",
+          "намЕрение",
+          "намерЕние",
+          "намеренИе",
+          "намерениЕ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "15",
+    "label": "D1",
+    "text": "В мешке мука.",
+    "audio": "15.wav",
+    "sha256": "e0fe357144c8612afde45317e72da9643d0f00ad4691e708b64f81b34c22eee7",
+    "seconds": 1.312,
+    "targets": [
+      {
+        "word": "мука",
+        "word_index": 2,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "16",
+    "label": "D2",
+    "text": "Жизнь как мука.",
+    "audio": "16.wav",
+    "sha256": "88dcd11d7910588f86892961e1067d8d2f6e82ff542d749e3aab971efa3820f0",
+    "seconds": 1.472,
+    "targets": [
+      {
+        "word": "мука",
+        "word_index": 2,
+        "options": [
+          "мУка",
+          "мукА"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "17",
+    "label": "D3",
+    "text": "В зале орган.",
+    "audio": "17.wav",
+    "sha256": "5ded883ce22c8a69c562918bf7d105d4b3a01b2163aa04c1dc73e480f57c8b98",
+    "seconds": 1.312,
+    "targets": [
+      {
+        "word": "орган",
+        "word_index": 2,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "18",
+    "label": "D4",
+    "text": "Сердце это орган.",
+    "audio": "18.wav",
+    "sha256": "5900a780e8c43c3f5d93785919c495b347677ad66539cb587a8174bc6e5e2fe0",
+    "seconds": 1.792,
+    "targets": [
+      {
+        "word": "орган",
+        "word_index": 2,
+        "options": [
+          "Орган",
+          "оргАн"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "19",
+    "label": "E1",
+    "text": "Он звонит.",
+    "audio": "19.wav",
+    "sha256": "932ec6a95b2e03f76a709a94a88df11da7e0deee13c35c28b2cabb409a41b606",
+    "seconds": 1.0026666666666666,
+    "targets": [
+      {
+        "word": "звонит",
+        "word_index": 1,
+        "options": [
+          "звОнит",
+          "звонИт"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "20",
+    "label": "E2",
+    "text": "Вот каталог.",
+    "audio": "20.wav",
+    "sha256": "df42f4ad3c35cdef5c3b509d072ccb6759c42b18e81033ae9a7dfb1cf0b1a843",
+    "seconds": 1.2053333333333334,
+    "targets": [
+      {
+        "word": "каталог",
+        "word_index": 1,
+        "options": [
+          "кАталог",
+          "катАлог",
+          "каталОг"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "21",
+    "label": "E3",
+    "text": "Вот договор.",
+    "audio": "21.wav",
+    "sha256": "34226d0a91e8b1a9b71eab62ca93c2b68655a0b0c430f963993a2cfa61ace918",
+    "seconds": 1.2053333333333334,
+    "targets": [
+      {
+        "word": "договор",
+        "word_index": 1,
+        "options": [
+          "дОговор",
+          "догОвор",
+          "договОр"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "22",
+    "label": "E4",
+    "text": "Торты готовы.",
+    "audio": "22.wav",
+    "sha256": "653481c0bafb260e277a43d07c71bede58521a4fd94b677f303ae53b8bad2188",
+    "seconds": 1.3653333333333333,
+    "targets": [
+      {
+        "word": "торты",
+        "word_index": 0,
+        "options": [
+          "тОрты",
+          "тортЫ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "23",
+    "label": "E5",
+    "text": "Щавель растёт.",
+    "audio": "23.wav",
+    "sha256": "866fda0f556ed6b61d25e8e70c5c24f0992258cb39c83b3ce1f40ef8a0391fd4",
+    "seconds": 1.472,
+    "targets": [
+      {
+        "word": "щавель",
+        "word_index": 0,
+        "options": [
+          "щАвель",
+          "щавЕль"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "24",
+    "label": "E6",
+    "text": "Так красивее.",
+    "audio": "24.wav",
+    "sha256": "c7860f167b550b20edfe0f06a53e83fa85bd01c0ccc6bb37cc56e7ee4b155e72",
+    "seconds": 1.312,
+    "targets": [
+      {
+        "word": "красивее",
+        "word_index": 1,
+        "options": [
+          "крАсивее",
+          "красИвее",
+          "красивЕе",
+          "красивеЕ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "25",
+    "label": "F1",
+    "text": "Я плачу от боли.",
+    "audio": "25.wav",
+    "sha256": "abdab5c0d177ae63b69eaed6e7082bf05e942ec1ff1e7476190e9678ff398b80",
+    "seconds": 1.5786666666666667,
+    "targets": [
+      {
+        "word": "плачу",
+        "word_index": 1,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "26",
+    "label": "F2",
+    "text": "Я плачу за билет.",
+    "audio": "26.wav",
+    "sha256": "cc195ea5af3e272f40235a327f6ea9b97f8b63ffb224e68086544de168a55d7b",
+    "seconds": 1.6853333333333333,
+    "targets": [
+      {
+        "word": "плачу",
+        "word_index": 1,
+        "options": [
+          "плАчу",
+          "плачУ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "27",
+    "label": "F3",
+    "text": "На стене полки.",
+    "audio": "27.wav",
+    "sha256": "0258ef5ba3418994559283d18db813ee4f46b78e73b108c04c8bdf67dde59770",
+    "seconds": 1.5253333333333334,
+    "targets": [
+      {
+        "word": "полки",
+        "word_index": 2,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  },
+  {
+    "id": "28",
+    "label": "F4",
+    "text": "На параде полки.",
+    "audio": "28.wav",
+    "sha256": "ce6cf5dcb301088b3ef3f28f323b405d1ae95cf0fd6735d37aedddabf282d660",
+    "seconds": 1.632,
+    "targets": [
+      {
+        "word": "полки",
+        "word_index": 2,
+        "options": [
+          "пОлки",
+          "полкИ"
+        ]
+      }
+    ],
+    "run": 47427389416,
+    "test": "CPU-STRESS-03"
+  }
+]
