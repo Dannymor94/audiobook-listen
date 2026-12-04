@@ -1,0 +1,164 @@
+<!doctype html><html lang="ru" data-palette="blue"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Audiobook Lab — тест №2</title><style>
+:root{color-scheme:light;--bg:#f4f5f8;--panel:#fff;--text:#202630;--muted:#626b79;--line:#dce1e8;--accent:#2458a6;--soft:#eaf1ff;--success:#23694f;--shadow:0 6px 24px #172f5810}html[data-theme=dark]{color-scheme:dark;--bg:#141820;--panel:#1d2330;--text:#f2f4f8;--muted:#a9b5c5;--line:#354052;--accent:#a9c8ff;--soft:#263b60;--success:#8ed6b2;--shadow:none}@media(prefers-color-scheme:dark){html:not([data-theme=light]){color-scheme:dark;--bg:#141820;--panel:#1d2330;--text:#f2f4f8;--muted:#a9b5c5;--line:#354052;--accent:#a9c8ff;--soft:#263b60;--success:#8ed6b2;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:900px;margin:auto;padding:20px 20px 110px}button,a,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}button{border:1px solid var(--line);border-radius:11px;background:var(--panel);min-height:44px;padding:10px 15px}button:disabled{opacity:.5;cursor:default}a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-.03em}.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}.muted{color:var(--muted);font-size:14px}.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;letter-spacing:-.04em;margin:20px 0 8px}h2{font-size:20px;letter-spacing:-.02em;margin:0}p{margin:8px 0}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:24px 0 20px;overflow-x:auto}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;flex:1}.tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:14px 0}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.status{font-size:13px;font-weight:650;color:var(--success)}.progress{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 6px}.progress div{height:100%;background:var(--accent);transition:width .2s}.text{font-size:clamp(19px,3vw,23px);line-height:1.45;margin:16px 0;padding:16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0}.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sample{margin:0;min-width:0}.letter{font-size:25px;font-weight:750}.player{display:flex;align-items:center;gap:8px;margin:12px 0}.player audio{width:100%;min-width:0;display:block}.replay{width:100%;font-size:14px;margin-bottom:12px}.rating{margin:15px 0}.rating legend{font-weight:650;font-size:14px;padding:0;margin-bottom:8px}.rating fieldset{margin:0;padding:0;border:0;min-width:0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.choices label{cursor:pointer;position:relative;min-width:0}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:9px;font-size:15px}.choices label:last-child{grid-column:1/-1}.choices input:checked+span{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}.complete{border-color:var(--success)}textarea{width:100%;min-height:68px;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.footer{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:12px 20px max(12px,env(safe-area-inset-bottom))}.footer-inner{max-width:860px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.primary{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}.secondary{font-size:14px}.history{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}details{margin-top:16px}summary{cursor:pointer;color:var(--muted);font-size:14px}small{font-size:12px}[hidden]{display:none!important}@media(max-width:620px){main{padding:16px 12px 128px}.panel{padding:16px;border-radius:14px}.samples{grid-template-columns:1fr}.footer-inner{flex-wrap:wrap}.footer-inner .primary{flex:1}.footer-inner>div{flex-basis:100%}.top .muted{display:none}.tabs button{font-size:14px;padding:10px 7px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+html[data-palette=blue]{--accent:#2458a6;--bg:#f4f6fa;--panel:#ffffff;--text:#202630;--muted:#626b79;--line:#dce1e8;--soft:#eaf1ff;--success:#23694f;--shadow:0 6px 24px #172f580d;--on-accent:#ffffff}
+html[data-palette=blue][data-theme=dark]{--accent:#a9c8ff;--bg:#141820;--panel:#1d2330;--text:#f2f4f8;--muted:#a9b5c5;--line:#354052;--soft:#263b60;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}
+@media(prefers-color-scheme:dark){html[data-palette=blue]:not([data-theme=light]){--accent:#a9c8ff;--bg:#141820;--panel:#1d2330;--text:#f2f4f8;--muted:#a9b5c5;--line:#354052;--soft:#263b60;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}}
+html[data-palette=teal]{--accent:#17644e;--bg:#eff6f2;--panel:#ffffff;--text:#20372d;--muted:#536b61;--line:#d2e3da;--soft:#e1f3ea;--success:#23694f;--shadow:0 6px 24px #172f580d;--on-accent:#ffffff}
+html[data-palette=teal][data-theme=dark]{--accent:#8ee0bf;--bg:#101e19;--panel:#192a23;--text:#effaf3;--muted:#a7c6b6;--line:#354d40;--soft:#224738;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}
+@media(prefers-color-scheme:dark){html[data-palette=teal]:not([data-theme=light]){--accent:#8ee0bf;--bg:#101e19;--panel:#192a23;--text:#effaf3;--muted:#a7c6b6;--line:#354d40;--soft:#224738;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}}
+html[data-palette=sand]{--accent:#925014;--bg:#f8f2e8;--panel:#fffdf8;--text:#3d3026;--muted:#756454;--line:#e6dac7;--soft:#faecd6;--success:#23694f;--shadow:0 6px 24px #172f580d;--on-accent:#ffffff}
+html[data-palette=sand][data-theme=dark]{--accent:#ffd09b;--bg:#231b16;--panel:#30251e;--text:#fcf1e4;--muted:#cebaa4;--line:#554238;--soft:#513921;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}
+@media(prefers-color-scheme:dark){html[data-palette=sand]:not([data-theme=light]){--accent:#ffd09b;--bg:#231b16;--panel:#30251e;--text:#fcf1e4;--muted:#cebaa4;--line:#554238;--soft:#513921;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}}
+html[data-palette=plum]{--accent:#7045a1;--bg:#f5f0fa;--panel:#fffcff;--text:#34263f;--muted:#70617d;--line:#e1d6e9;--soft:#f0e5fb;--success:#23694f;--shadow:0 6px 24px #172f580d;--on-accent:#ffffff}
+html[data-palette=plum][data-theme=dark]{--accent:#d9b8ff;--bg:#201725;--panel:#2b2034;--text:#f8efff;--muted:#c6b4d2;--line:#4d3a5b;--soft:#49315d;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}
+@media(prefers-color-scheme:dark){html[data-palette=plum]:not([data-theme=light]){--accent:#d9b8ff;--bg:#201725;--panel:#2b2034;--text:#f8efff;--muted:#c6b4d2;--line:#4d3a5b;--soft:#49315d;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}}
+html[data-palette=rose]{--accent:#a14542;--bg:#faf1ee;--panel:#fffdfc;--text:#442b29;--muted:#7b605b;--line:#ecd9d3;--soft:#fce7df;--success:#23694f;--shadow:0 6px 24px #172f580d;--on-accent:#ffffff}
+html[data-palette=rose][data-theme=dark]{--accent:#ffb9ab;--bg:#271917;--panel:#34231f;--text:#fff1ed;--muted:#d5b6ae;--line:#583c35;--soft:#5b302c;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}
+@media(prefers-color-scheme:dark){html[data-palette=rose]:not([data-theme=light]){--accent:#ffb9ab;--bg:#271917;--panel:#34231f;--text:#fff1ed;--muted:#d5b6ae;--line:#583c35;--soft:#5b302c;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}}
+html[data-palette=slate]{--accent:#414e60;--bg:#eff1f4;--panel:#ffffff;--text:#252d36;--muted:#626b77;--line:#d8dee5;--soft:#e3e8ef;--success:#23694f;--shadow:0 6px 24px #172f580d;--on-accent:#ffffff}
+html[data-palette=slate][data-theme=dark]{--accent:#c3d5ef;--bg:#171b20;--panel:#222830;--text:#f0f3f8;--muted:#b2becd;--line:#3d4753;--soft:#374455;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}
+@media(prefers-color-scheme:dark){html[data-palette=slate]:not([data-theme=light]){--accent:#c3d5ef;--bg:#171b20;--panel:#222830;--text:#f0f3f8;--muted:#b2becd;--line:#3d4753;--soft:#374455;--success:#9fe2b8;--shadow:none;--on-accent:#151a20}}
+
+.palette-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.palette-caption{font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap}.palette-options{display:flex;flex-wrap:wrap;gap:7px;flex:1}.palette-option{display:flex;align-items:center;gap:6px;min-height:40px;padding:7px 10px;border-radius:9px;font-size:12px;border-color:transparent;background:transparent;color:var(--muted)}.palette-option[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--text);font-weight:700}.swatch{display:block;width:17px;height:17px;flex:none;border-radius:50%;background:var(--swatch);border:1px solid #0002;box-shadow:0 0 0 1px var(--panel)}.primary{color:var(--on-accent,#fff)}.mark{border:1px solid var(--line)}.choices input:checked+span{box-shadow:inset 0 0 0 1px var(--accent)}@media(max-width:620px){.palette-panel{gap:7px;padding:10px}.palette-caption{flex-basis:100%}.palette-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.palette-option{min-width:0;min-height:44px;padding:6px;justify-content:center;gap:5px;font-size:11.5px}.swatch{width:14px;height:14px}.top #theme{font-size:13px;padding:8px 10px}}
+.footer-inner{flex-wrap:wrap}.footer-inner .primary{min-width:120px}@media(max-width:620px){main{padding-bottom:176px}.footer-inner{gap:6px}.footer-inner button{padding:9px 10px}.footer-inner #next{flex:1;min-width:120px}.footer-inner #export{flex:0 0 auto}.footer-inner #publish{flex:1;min-width:100px}}.submission{border-left:4px solid var(--accent)}.submission[data-status=success]{border-left-color:var(--success)}.submission[data-status=success] #submissionBadge{color:var(--success);font-weight:700}.submission-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.submission-actions a{padding:10px 0}.submission-actions button{font-size:14px}#submitFooter{font-weight:650}#submitFooter[data-status=success]{color:var(--success)}@media(max-width:620px){main{padding-bottom:210px}}#footerActions{flex:1 0 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}#footerActions a{font-weight:650;text-decoration:underline;padding:4px 0}#footerActions button{font-size:12px;min-height:36px;padding:4px 9px}#submitFooter{display:block;max-width:100%;overflow-wrap:anywhere}#submitFooter[data-status=error]{color:var(--text);font-weight:700}#publish[data-state=confirmed]{background:var(--soft);border-color:var(--success);color:var(--success)}@media(max-width:620px){main{padding-bottom:260px}.footer{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.footer-inner{gap:6px}.footer-inner>div:first-child{flex-basis:100%}#footerActions{gap:8px}#submitFooter{font-size:13px}}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0}.step{padding:9px 5px;min-width:0;font-size:13px}.step[aria-current=true]{border:2px solid var(--accent);background:var(--soft);font-weight:700}.step.done{border-color:var(--success)}.expanded label:last-child,.expanded label:nth-last-child(2){grid-column:1/-1}.expanded label{min-width:0}.expanded span{overflow-wrap:anywhere}.navrow{display:flex;justify-content:space-between;gap:12px}.navrow button{flex:1}.footer-inner{flex-wrap:wrap}.footer-inner #status{flex-basis:100%;font-weight:650}#status[data-kind=success]{color:var(--success)}#status[data-kind=error]{color:var(--text);border-left:3px solid #c46b48;padding-left:9px}#publish[data-confirmed=true]{background:var(--soft);border-color:var(--success);color:var(--success)}.footer-inner a{font-size:14px}.text strong{font-weight:750}.primary{color:var(--on-accent,#fff)}@media(max-width:620px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-inner>div:first-child{flex-basis:100%}.footer-inner #publish{flex:1}main{padding-bottom:220px}}
+</style></head><body><main><div class="top"><div class="brand">Audiobook Lab · Ударения</div><a href="./">К главной</a></div><h1>Расширенный тест №2</h1><p class="muted">ESpeech RL-V2 · 6 образцов · 28 ударений. Синтетический референс, не голос автора. Отмечайте именно то, что услышали; эталон скрыт в интерфейсе.</p><section id="waiting" class="panel"><h2>Проверка готовности</h2><p id="loadState" role="status">Загружаем манифест…</p><button id="refresh" class="primary" type="button">Проверить результаты</button><p><a href="https://github.com/Dannymor94/audiobook-listen/actions" target="_blank" rel="noopener noreferrer">Статус синтеза в GitHub Actions</a></p></section><section id="review" hidden><div class="panel"><div class="headrow"><span id="run" class="eyebrow"></span><strong id="percent">0%</strong></div><span id="count" class="muted">0 из 28</span><div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0"><div id="bar" style="width:0%"></div></div><nav id="steps" class="steps" aria-label="Образцы"></nav></div><article class="panel"><h2 id="sampleTitle"></h2><div class="text" id="sampleText"></div><div class="player"><audio id="player" controls preload="metadata"></audio></div><p id="audioMessage" class="muted" role="status"></p><button id="retryAudio" hidden type="button">Повторить загрузку</button><button id="replay" class="replay" type="button">Прослушать с начала</button><div id="questions"></div><div class="navrow"><button id="prev" type="button">Предыдущий</button><button id="next" type="button">Следующий</button></div></article><div class="panel"><label for="note">Примечание (необязательно)</label><textarea id="note" maxlength="160" placeholder="Например, неестественная пауза или пропуск слова"></textarea><p class="muted">Оценки и примечание публикуются в открытом GitHub. Не добавляйте личные данные.</p></div></section></main><footer id="footer" class="footer" hidden><div class="footer-inner"><div><strong>Проверка ударений</strong><br><span id="storage" class="muted"></span></div><button id="publish" class="primary" type="button">В GitHub</button><div id="status" role="status" aria-live="polite"></div><a id="issueLink" hidden target="_blank" rel="noopener noreferrer"></a><button id="check" hidden type="button">Проверить</button><button id="cancel" hidden type="button">Отменить ожидание</button></div></footer><script>
+const $=id=>document.getElementById(id);
+const base='https://raw.githubusercontent.com/Dannymor94/audiobook-listen/lab-results/tests/cpu-stress-02/';
+let manifest=null,index=0,localKey='',draft={heard:{},note:''},pending=null,receipt=null,verified=new Map(),loadGeneration=0,busy=false,poll=null,polls=0,checking=false,lastCheck=0,blockUntil=0,notice='';
+const good=/^[a-f0-9]{64}$/;
+function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node}
+function isInt(n){return Number.isSafeInteger(n)&&n>0}
+function validateManifest(m,run){
+ if(m?.test!=='CPU-STRESS-02'||m.model!=='ESpeech RL-V2'||m.workflow_run!==run||m.status!=='GENERATED_UNRATED'||m.total_targets!==28||!Array.isArray(m.samples)||m.samples.length!==6)return false;
+ const ids=new Set(),labels=new Set();let total=0;
+ for(const s of m.samples){
+  if(!/^0[1-6]$/.test(s.id)||ids.has(s.id)||! /^[A-F]$/.test(s.label)||labels.has(s.label)||s.audio!==s.id+'.wav'||!good.test(s.sha256)||typeof s.text!=='string'||s.text.length>300||!Number.isFinite(s.seconds)||s.seconds<=.5||s.seconds>=20||!Array.isArray(s.targets)||s.targets.length!==(Number(s.id)<=4?4:6))return false;
+  ids.add(s.id);labels.add(s.label);const words=s.text.match(/[А-Яа-яЁё]+/g)||[];let last=-1;
+  for(const t of s.targets){
+   if(!Number.isInteger(t.word_index)||t.word_index<=last||words[t.word_index]?.toLowerCase()!==t.word||!Array.isArray(t.options)||t.options.length<2||t.options.length>6||t.options.some(o=>typeof o!=='string'||o.toLowerCase()!==t.word)||Object.hasOwn(t,'expected'))return false;
+   last=t.word_index;total++;
+  }
+ }return total===28;
+}
+function allowed(s,i,v){return typeof v==='string'&&(v==='?'||v==='X'||(/^[1-6]$/.test(v)&&Number(v)<=s.targets[i].options.length))}
+function value(s,i){const v=draft.heard[s.id]?.[i];return allowed(s,i,v)?v:''}
+function filled(s){return s.targets.filter((t,i)=>value(s,i)).length}
+function count(){return manifest?manifest.samples.reduce((a,s)=>a+filled(s),0):0}
+function fingerprint(data){return JSON.stringify([data.test,data.workflow_run,data.model,data.ratings,data.note])}
+function payload(){return {test:'CPU-STRESS-02',workflow_run:manifest.workflow_run,model:manifest.model,acoustic_verified:false,ratings:manifest.samples.map(s=>({id:s.id,sha256:s.sha256,heard:s.targets.map((_,i)=>value(s,i))})),note:draft.note}}
+function matches(){return !!receipt&&count()===28&&receipt.fingerprint===fingerprint(payload())}
+function store(){if(!localKey)return;try{localStorage.setItem(localKey,JSON.stringify({draft,pending,receipt,index}));$('storage').textContent='Черновик сохранён'}catch(e){$('storage').textContent='Локальное сохранение недоступно'}}
+function restore(){try{const x=JSON.parse(localStorage.getItem(localKey)||'null');if(!x)return;if(x.draft?.heard&&typeof x.draft.heard==='object')draft={heard:x.draft.heard,note:typeof x.draft.note==='string'?x.draft.note.slice(0,160):''};if(x.pending?.data?.test==='CPU-STRESS-02'&&x.pending.data.workflow_run===manifest.workflow_run&&typeof x.pending.data.submission_id==='string'&&typeof x.pending.url==='string'&&x.pending.url.startsWith('https://github.com/Dannymor94/audiobook-listen/issues/new?'))pending=x.pending;if(x.receipt&&isInt(x.receipt.number)&&typeof x.receipt.fingerprint==='string')receipt=x.receipt;if(Number.isInteger(x.index)&&x.index>=0&&x.index<6)index=x.index}catch(e){}}
+function message(txt,kind='idle'){notice=txt;$('status').textContent=txt;$('status').dataset.kind=kind}
+async function json(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:c.signal});if(!r.ok){const e=Error('HTTP '+r.status);e.status=r.status;throw e}return await r.json()}finally{clearTimeout(timer)}}
+function sync(){
+ if(!manifest)return;
+ const n=count(),s=manifest.samples[index];
+ $('count').textContent=n+' из 28';$('percent').textContent=Math.round(n/28*100)+'%';$('bar').style.width=n/28*100+'%';$('progress').setAttribute('aria-valuenow',n);
+ $('steps').replaceChildren();manifest.samples.forEach((v,i)=>{const b=el('button',v.label+' · '+filled(v)+'/'+v.targets.length);b.type='button';b.className='step';b.setAttribute('aria-current',String(i===index));if(filled(v)===v.targets.length)b.classList.add('done');b.onclick=()=>openSample(i);$('steps').append(b)});
+ $('prev').disabled=index===0;$('next').disabled=index===5;
+ $('publish').textContent=pending?'Проверить отправку':matches()?'Опубликовано #'+receipt.number:n===28?'В GitHub':'В GitHub · '+n+'/28';
+ $('publish').dataset.confirmed=String(matches()&&!pending);
+ $('check').hidden=!pending;$('check').disabled=checking||Date.now()<blockUntil;$('cancel').hidden=!pending;$('cancel').disabled=checking;
+ const link=$('issueLink');link.hidden=!pending&&!receipt;link.href=pending?pending.url:receipt?'https://github.com/Dannymor94/audiobook-listen/issues/'+receipt.number:'#';link.textContent=pending?'Открыть форму GitHub':receipt?'Запись #'+receipt.number:'';
+ if(pending&&!notice)message('Подтвердите Create issue в отдельной вкладке и вернитесь.','pending');
+ else if(!pending&&matches())message('Оценки опубликованы · #'+receipt.number,'success');
+ else if(!pending&&!notice)message(n===28?'Все оценки готовы.':'Отметьте услышанные ударения.','idle');
+ for(const b of document.querySelectorAll('#questions input'))b.disabled=!!pending||!verified.has(s.id);
+ $('note').disabled=!!pending;
+ store();
+}
+async function loadAudio(s,g){
+ $('audioMessage').textContent='Проверяем контрольную сумму аудио…';$('retryAudio').hidden=true;$('player').removeAttribute('src');$('player').load();
+ try{
+  if(!verified.has(s.id)){
+   const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);
+   try{const r=await fetch(base+manifest.workflow_run+'/'+s.audio,{cache:'no-store',credentials:'omit',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);
+    const buf=await r.arrayBuffer();if(buf.byteLength<44||buf.byteLength>=1000000)throw Error('Неверный размер WAV');
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(hash!==s.sha256)throw Error('Контрольная сумма не совпала');
+    verified.set(s.id,URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));
+   }finally{clearTimeout(timer)}
+  }
+  if(g!==loadGeneration)return;
+  $('player').src=verified.get(s.id);$('audioMessage').textContent='WAV проверен · '+s.seconds.toFixed(1)+' с';sync();
+ }catch(e){if(g===loadGeneration){$('audioMessage').textContent='Не удалось загрузить WAV: '+(e.message||'ошибка сети');$('retryAudio').hidden=false;sync()}}
+}
+function openSample(i){
+ if(!manifest||i<0||i>5)return;
+ $('player').pause();index=i;const s=manifest.samples[i],g=++loadGeneration;
+ $('sampleTitle').textContent='Образец '+s.label+' · '+(i+1)+'/6';
+ const text=$('sampleText');text.replaceChildren();let j=0;const marks=new Set(s.targets.map(t=>t.word_index));for(const part of s.text.split(/([А-Яа-яЁё]+)/)){if(/^[А-Яа-яЁё]+$/.test(part)){text.append(marks.has(j)?el('strong',part):document.createTextNode(part));j++}else text.append(document.createTextNode(part))}
+ const q=$('questions');q.replaceChildren();
+ s.targets.forEach((t,k)=>{
+  const box=el('div',undefined,'rating'),fs=el('fieldset'),lg=el('legend',(k+1)+'. '+t.word);fs.append(lg);const choices=el('div',undefined,'choices expanded');
+  const variants=t.options.map((x,j)=>[String(j+1),x]).concat([['?','Не разобрал'],['X','Другое слово / пропуск']]);
+  for(const [v,label] of variants){const l=el('label'),inp=el('input');inp.type='radio';inp.name='target-'+k;inp.value=v;inp.checked=value(s,k)===v;inp.disabled=!!pending||!verified.has(s.id);inp.onchange=()=>{(draft.heard[s.id]??={})[k]=v;notice='';sync()};l.append(inp,el('span',label));choices.append(l)}
+  fs.append(choices);box.append(fs);q.append(box);
+ });
+ sync();loadAudio(s,g);
+}
+function exactReceipt(issue,data){
+ if(issue?.pull_request||issue?.user?.login?.toLowerCase()!=='dannymor94'||!isInt(issue.number)||typeof issue.body!=='string')return false;
+ const m=issue.body.match(/\x60{3}json\s*\r?\n([\s\S]*?)\r?\n\x60{3}/);if(!m)return false;
+ try{const d=JSON.parse(m[1]);return d.submission_id===data.submission_id&&d.created_at===data.created_at&&fingerprint(d)===fingerprint(data)}catch(e){return false}
+}
+function schedule(){clearTimeout(poll);if(pending&&polls<6&&!document.hidden)poll=setTimeout(()=>check(false),15000)}
+async function check(manual){
+ if(!pending||checking)return;
+ if(Date.now()<blockUntil){message('GitHub ограничил запросы. Проверка доступна позже.','error');return}
+ if((!manual&&polls>=6)||Date.now()-lastCheck<3000)return;
+ clearTimeout(poll);checking=true;polls++;lastCheck=Date.now();const current=pending;
+ message('Проверяем запись GitHub…','pending');sync();
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+ try{
+  const r=await fetch('https://api.github.com/repos/Dannymor94/audiobook-listen/issues?state=all&creator=Dannymor94&sort=created&direction=desc&per_page=30',{cache:'no-store',credentials:'omit',signal:c.signal});
+  if(r.status===403||r.status===429){blockUntil=Math.max(Date.now()+60000,Number(r.headers.get('x-ratelimit-reset'))*1000||0,Date.now()+(Number(r.headers.get('retry-after'))||0)*1000);throw Error('лимит GitHub API')}
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const items=await r.json();if(!Array.isArray(items))throw Error('неверный ответ GitHub');
+  if(current!==pending)return;
+  const found=items.find(i=>exactReceipt(i,current.data));
+  if(found){receipt={number:found.number,fingerprint:fingerprint(current.data)};pending=null;notice='';message('Оценки опубликованы · #'+found.number,'success')}
+  else message(polls<6?'Публикация ещё не найдена. Подтвердите Create issue.':'Публикация не подтверждена. Нажмите «Проверить», если уже отправили.','pending');
+ }catch(e){polls=6;message('Не удалось подтвердить публикацию. Оценки сохранены. '+(e.name==='AbortError'?'Тайм-аут.':e.message),'error')}
+ finally{clearTimeout(timer);checking=false;sync();schedule();if(blockUntil>Date.now())setTimeout(sync,Math.min(blockUntil-Date.now()+100,2147483647))}
+}
+$('publish').onclick=()=>{
+ if(!manifest)return;
+ if(pending){check(true);return}if(matches()){sync();return}
+ if(count()!==28){const i=manifest.samples.findIndex(s=>filled(s)<s.targets.length);message('Сначала отметьте все 28 ударений.','idle');openSample(i);return}
+ let data=payload();try{data.submission_id=crypto.randomUUID()}catch(e){message('Откройте страницу через HTTPS.','error');return}
+ data.created_at=new Date().toISOString();
+ const fence=String.fromCharCode(96).repeat(3),body='Публичный тест ударений. Результат прослушивания, не автоматический вердикт.\n\n'+fence+'json\n'+JSON.stringify(data)+'\n'+fence;
+ const url='https://github.com/Dannymor94/audiobook-listen/issues/new?title='+encodeURIComponent('[RATING] CPU-STRESS-02 — ESpeech RL-V2')+'&body='+encodeURIComponent(body);
+ if(url.length>7500){message('Сократите примечание для отправки.','error');return}
+ pending={data,url};polls=0;lastCheck=0;message('Подтвердите Create issue в отдельной вкладке. Если она заблокирована, используйте ссылку.','pending');sync();
+ try{window.open(url,'_blank','noopener,noreferrer')}catch(e){message('Откройте форму по ссылке.','pending')}
+ schedule();
+};
+$('check').onclick=()=>check(true);
+$('cancel').onclick=()=>{if(!checking&&pending&&confirm('Прекратить проверку? Запись, уже созданная в GitHub, останется.')){clearTimeout(poll);pending=null;notice='';message('Черновик сохранён.','idle');sync()}};
+$('prev').onclick=()=>openSample(index-1);$('next').onclick=()=>openSample(index+1);
+$('retryAudio').onclick=()=>openSample(index);$('replay').onclick=()=>{const p=$('player');if(p.src){p.currentTime=0;p.play().catch(()=>{ $('audioMessage').textContent='Нажмите Play на аудиопроигрывателе.'})}};
+$('note').oninput=()=>{draft.note=$('note').value.slice(0,160);notice='';sync()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(poll);else if(pending&&polls<6)check(false)});
+window.addEventListener('focus',()=>{if(pending&&polls<6&&!document.hidden)check(false)});
+function theme(){let t='auto',p='blue';try{t=localStorage.getItem('lab-theme')||'auto';p=localStorage.getItem('lab-palette')||'blue'}catch(e){}if(['blue','teal','sand','plum','rose','slate'].includes(p))document.documentElement.dataset.palette=p;if(['light','dark'].includes(t))document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme')}
+theme();
+async function load(){
+ if(busy||manifest)return;busy=true;$('refresh').disabled=true;$('loadState').textContent='Проверяем наличие готовых записей…';
+ try{
+  const latest=await json(base+'latest.json?ts='+Date.now());if(latest.test!=='CPU-STRESS-02'||!isInt(latest.workflow_run))throw Error('Неверный указатель теста');
+  const m=await json(base+latest.workflow_run+'/manifest.json');if(!validateManifest(m,latest.workflow_run))throw Error('Манифест не прошёл проверку');
+  manifest=m;localKey='lab-stress02-'+m.workflow_run+'-'+m.samples.map(s=>s.sha256).join('-');restore();$('note').value=draft.note;$('waiting').hidden=true;$('review').hidden=false;$('footer').hidden=false;$('run').textContent='GitHub Actions · #'+m.workflow_run;
+  openSample(index);if(pending)schedule();
+ }catch(e){$('loadState').textContent=e.status===404?'Готовые записи ещё не опубликованы. Проверьте статус синтеза и повторите проверку.':'Не удалось получить результаты: '+(e.message||'ошибка сети');$('waiting').hidden=false}
+ finally{busy=false;$('refresh').disabled=false}
+}
+$('refresh').onclick=load;
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(!$('footer').hidden)document.querySelector('main').style.paddingBottom=($('footer').getBoundingClientRect().height+24)+'px'}).observe($('footer'));
+load();
+</script></body></html>
