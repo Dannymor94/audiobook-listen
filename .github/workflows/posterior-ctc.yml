@@ -1,0 +1,42 @@
+name: Reuse acoustic posteriors for CTC diagnostic
+on:
+  push:
+    branches: [main]
+    paths: ['lab/posterior_ctc.py', '.github/workflows/posterior-ctc.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: posterior-ctc-diagnostic
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'Compare frozen acoustic posterior hypotheses'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-acoustic-baseline
+          run-id: 47693339426
+          github-token: ${{ github.token }}
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          timeout 60s python -m pip install numpy==2.2.6
+          curl -fsSL --max-time 30 https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft/resolve/2c733782da5604684829819a5eb744c193fe9398/vocab.json -o vocab.json
+          python lab/posterior_ctc.py --selftest
+          timeout 60s python -u lab/posterior_ctc.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: posterior-ctc-diagnostic
+          path: ctc-result.json
+          if-no-files-found: warn
+          retention-days: 14
