@@ -1,0 +1,57 @@
+name: Public acoustic stress baseline
+on:
+  push:
+    branches: [main]
+    paths: ['lab/acoustic_baseline.py', '.github/workflows/acoustic-baseline.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: public-acoustic-baseline
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'Run bounded public acoustic stress baseline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      CUDA_VISIBLE_DEVICES: ""
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+      PIP_NO_CACHE_DIR: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: aedfc42f31d86164eb7ecebaf4c0b998a1c762ec
+          path: published
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lexical-qc-public
+          run-id: 47428545490
+          github-token: ${{ github.token }}
+          path: lexical
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate pure baseline logic
+        run: python lab/acoustic_baseline.py --selftest
+      - name: Install bounded CPU dependencies
+        run: |
+          timeout 150s python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          timeout 120s python -m pip install "numpy==2.2.6" "transformers==4.57.3" scipy
+      - name: Measure existing public recordings
+        run: timeout --kill-after=10s 360s python -u lab/acoustic_baseline.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-acoustic-baseline
+          path: detector-result/
+          if-no-files-found: warn
+          retention-days: 14
