@@ -1,0 +1,493 @@
+{
+  "schema": 1,
+  "test": "AUDITION-SESSION-01",
+  "issue": 4,
+  "stress_run": 47427389416,
+  "quality_run": 47428545490,
+  "model": "ESpeech RL-V2",
+  "scope": "Owner listening; public synthetic reference; not independently adjudicated",
+  "stress": {
+    "match": 19,
+    "total": 28,
+    "normative_context_match": 13,
+    "normative_context_total": 20,
+    "pairs_both_match": 5,
+    "pairs_total": 8
+  },
+  "rows": [
+    {
+      "id": "01",
+      "sha256": "82022cab9ac28531fcf79bf5a74946b70b76c1348654fbcaca60499afd62539d",
+      "text": "Я плачу от боли.",
+      "word": "плачу",
+      "expected": 2,
+      "heard": 1,
+      "expected_form": "плачУ",
+      "heard_form": "плАчу",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "02",
+      "sha256": "6210a431a9e28bbed2c5a95f86f67c6f0c271992ff3fd410b321f0d2312cd9b2",
+      "text": "Я плачу за билет.",
+      "word": "плачу",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "плАчу",
+      "heard_form": "плАчу",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "03",
+      "sha256": "66e3db80641d99704eaaf6a6f86b237e338b75ad66da9fafd716293743632065",
+      "text": "На стене полки.",
+      "word": "полки",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "полкИ",
+      "heard_form": "полкИ",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "04",
+      "sha256": "cfcfe0c52f82ff3ca3ed3854930053f8e4c4d0c28b7ad8b9134328005050a0ef",
+      "text": "На параде полки.",
+      "word": "полки",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "пОлки",
+      "heard_form": "пОлки",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "05",
+      "sha256": "79d079c14ba7c5a0a10d14d1aa8c9100e44460ee95bfd06d8d1a68b9faa98dc9",
+      "text": "В мешке мука.",
+      "word": "мука",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "мукА",
+      "heard_form": "мукА",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "06",
+      "sha256": "6ee0bad9b7d68f9351676cda4d9bcc4705fbf72260541cc5adf222791585217a",
+      "text": "Жизнь как мука.",
+      "word": "мука",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "мУка",
+      "heard_form": "мУка",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "07",
+      "sha256": "7e117d3f6ea19e08a398d7ec8bc59cc7eb071a7071de801c1f098dfc6092c2df",
+      "text": "В зале орган.",
+      "word": "орган",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "оргАн",
+      "heard_form": "оргАн",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "08",
+      "sha256": "deb75ff7159f2cf5b7f6e8874476570364dab36caf139bca56656989caa567aa",
+      "text": "Сердце это орган.",
+      "word": "орган",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "Орган",
+      "heard_form": "Орган",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "09",
+      "sha256": "52e4033c1104063cf1058606e0a5ff0e4cd1aea39909ea6b86c91031dd9b1b97",
+      "text": "Мы делаем выбор.",
+      "word": "делаем",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "дЕлаем",
+      "heard_form": "дЕлаем",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "10",
+      "sha256": "f2dcf083221ce8177c5bd6e3866dae08fd9beedd6bce80ad89a016040e3b979a",
+      "text": "Навык важен.",
+      "word": "навык",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "нАвык",
+      "heard_form": "нАвык",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "11",
+      "sha256": "cbd65e498020b9a983e7e84c2f83fb4c17bff55a6ed53d18c364acb248fb47d3",
+      "text": "Барсуки спят.",
+      "word": "барсуки",
+      "expected": 3,
+      "heard": 1,
+      "expected_form": "барсукИ",
+      "heard_form": "бАрсуки",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "12",
+      "sha256": "564e9e60758d8b43137e996c11f2e0a304974ed7e9944844032d55a2bd2705b5",
+      "text": "Он голоден.",
+      "word": "голоден",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "гОлоден",
+      "heard_form": "гОлоден",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "13",
+      "sha256": "9d9160cf22c1848958d4d8ed2e59fe460fa8c6320ce19f6f02df176f98f68450",
+      "text": "Встретил нахала.",
+      "word": "нахала",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "нахАла",
+      "heard_form": "нахАла",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "14",
+      "sha256": "aaa6f2c118519f1facf9901a28d40ef22a36e0afa993f5b47dca2c6fab90e4db",
+      "text": "Понял намерение.",
+      "word": "намерение",
+      "expected": 2,
+      "heard": 1,
+      "expected_form": "намЕрение",
+      "heard_form": "нАмерение",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "15",
+      "sha256": "e0fe357144c8612afde45317e72da9643d0f00ad4691e708b64f81b34c22eee7",
+      "text": "В мешке мука.",
+      "word": "мука",
+      "expected": 1,
+      "heard": 2,
+      "expected_form": "мУка",
+      "heard_form": "мукА",
+      "split": "development",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "16",
+      "sha256": "88dcd11d7910588f86892961e1067d8d2f6e82ff542d749e3aab971efa3820f0",
+      "text": "Жизнь как мука.",
+      "word": "мука",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "мукА",
+      "heard_form": "мукА",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "17",
+      "sha256": "5ded883ce22c8a69c562918bf7d105d4b3a01b2163aa04c1dc73e480f57c8b98",
+      "text": "В зале орган.",
+      "word": "орган",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "Орган",
+      "heard_form": "Орган",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "18",
+      "sha256": "5900a780e8c43c3f5d93785919c495b347677ad66539cb587a8174bc6e5e2fe0",
+      "text": "Сердце это орган.",
+      "word": "орган",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "оргАн",
+      "heard_form": "оргАн",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "19",
+      "sha256": "932ec6a95b2e03f76a709a94a88df11da7e0deee13c35c28b2cabb409a41b606",
+      "text": "Он звонит.",
+      "word": "звонит",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "звонИт",
+      "heard_form": "звонИт",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "20",
+      "sha256": "df42f4ad3c35cdef5c3b509d072ccb6759c42b18e81033ae9a7dfb1cf0b1a843",
+      "text": "Вот каталог.",
+      "word": "каталог",
+      "expected": 3,
+      "heard": 1,
+      "expected_form": "каталОг",
+      "heard_form": "кАталог",
+      "split": "development",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "21",
+      "sha256": "34226d0a91e8b1a9b71eab62ca93c2b68655a0b0c430f963993a2cfa61ace918",
+      "text": "Вот договор.",
+      "word": "договор",
+      "expected": 3,
+      "heard": 1,
+      "expected_form": "договОр",
+      "heard_form": "дОговор",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "22",
+      "sha256": "653481c0bafb260e277a43d07c71bede58521a4fd94b677f303ae53b8bad2188",
+      "text": "Торты готовы.",
+      "word": "торты",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "тОрты",
+      "heard_form": "тОрты",
+      "split": "development",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "23",
+      "sha256": "866fda0f556ed6b61d25e8e70c5c24f0992258cb39c83b3ce1f40ef8a0391fd4",
+      "text": "Щавель растёт.",
+      "word": "щавель",
+      "expected": 2,
+      "heard": 1,
+      "expected_form": "щавЕль",
+      "heard_form": "щАвель",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "24",
+      "sha256": "c7860f167b550b20edfe0f06a53e83fa85bd01c0ccc6bb37cc56e7ee4b155e72",
+      "text": "Так красивее.",
+      "word": "красивее",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "красИвее",
+      "heard_form": "красИвее",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "25",
+      "sha256": "abdab5c0d177ae63b69eaed6e7082bf05e942ec1ff1e7476190e9678ff398b80",
+      "text": "Я плачу от боли.",
+      "word": "плачу",
+      "expected": 1,
+      "heard": 2,
+      "expected_form": "плАчу",
+      "heard_form": "плачУ",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "26",
+      "sha256": "cc195ea5af3e272f40235a327f6ea9b97f8b63ffb224e68086544de168a55d7b",
+      "text": "Я плачу за билет.",
+      "word": "плачу",
+      "expected": 2,
+      "heard": 1,
+      "expected_form": "плачУ",
+      "heard_form": "плАчу",
+      "split": "heldout",
+      "match": false,
+      "source_run": 47420707660
+    },
+    {
+      "id": "27",
+      "sha256": "0258ef5ba3418994559283d18db813ee4f46b78e73b108c04c8bdf67dde59770",
+      "text": "На стене полки.",
+      "word": "полки",
+      "expected": 1,
+      "heard": 1,
+      "expected_form": "пОлки",
+      "heard_form": "пОлки",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47420707660
+    },
+    {
+      "id": "28",
+      "sha256": "ce6cf5dcb301088b3ef3f28f323b405d1ae95cf0fd6735d37aedddabf282d660",
+      "text": "На параде полки.",
+      "word": "полки",
+      "expected": 2,
+      "heard": 2,
+      "expected_form": "полкИ",
+      "heard_form": "полкИ",
+      "split": "heldout",
+      "match": true,
+      "source_run": 47427389416
+    }
+  ],
+  "pairs": [
+    {
+      "ids": [
+        "01",
+        "25"
+      ],
+      "word": "плачу",
+      "changed": true,
+      "both_match": false,
+      "both_reversed": true
+    },
+    {
+      "ids": [
+        "02",
+        "26"
+      ],
+      "word": "плачу",
+      "changed": false,
+      "both_match": false,
+      "both_reversed": false
+    },
+    {
+      "ids": [
+        "03",
+        "27"
+      ],
+      "word": "полки",
+      "changed": true,
+      "both_match": true,
+      "both_reversed": false
+    },
+    {
+      "ids": [
+        "04",
+        "28"
+      ],
+      "word": "полки",
+      "changed": true,
+      "both_match": true,
+      "both_reversed": false
+    },
+    {
+      "ids": [
+        "05",
+        "15"
+      ],
+      "word": "мука",
+      "changed": false,
+      "both_match": false,
+      "both_reversed": false
+    },
+    {
+      "ids": [
+        "06",
+        "16"
+      ],
+      "word": "мука",
+      "changed": true,
+      "both_match": true,
+      "both_reversed": false
+    },
+    {
+      "ids": [
+        "07",
+        "17"
+      ],
+      "word": "орган",
+      "changed": true,
+      "both_match": true,
+      "both_reversed": false
+    },
+    {
+      "ids": [
+        "08",
+        "18"
+      ],
+      "word": "орган",
+      "changed": true,
+      "both_match": true,
+      "both_reversed": false
+    }
+  ],
+  "quality": [
+    {
+      "id": "Q01",
+      "sha256": "a883385b7981f981fad05cfdaa29474e6da4d3afb541662fced2c574c5dc7500",
+      "seconds": 9.994666666666667,
+      "ratings": {
+        "lexical": "all_words",
+        "pace": "comfortable",
+        "natural": "natural",
+        "voice": "stable",
+        "pause": "appropriate"
+      }
+    },
+    {
+      "id": "Q02",
+      "sha256": "8f949e21c1d409b0191711ef16ea627755396344fc88dea41b4e563862a171be",
+      "seconds": 12.992,
+      "ratings": {
+        "lexical": "all_words",
+        "pace": "comfortable",
+        "natural": "uncertain",
+        "voice": "stable",
+        "pause": "appropriate"
+      }
+    }
+  ],
+  "detector_calibrated": false,
+  "release_ready": false
+}
