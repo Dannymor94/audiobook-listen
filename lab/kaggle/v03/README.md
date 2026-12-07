@@ -7,3 +7,6 @@ Dependency closure checked in fresh CPU overlay and again on GPU before import. 
 
 ## R3 — Kaggle MISSING_ESPEAK recovery
 Owner CPU audit 17/17 passed in actual Kaggle. CPU preparation stopped before model download because eSpeak missing. R3 checks existing binary, otherwise installs distribution espeak-ng via apt-get (noninteractive, two 120s caps, no retry). Prior incomplete output directory retained under .failed-bundle-v03-*; new unique staging root and atomic final rename, existing verified final reused. No GPU, private data, or model download until speaker available. Unit tests mock apt; actual Kaggle package permissions/network still unverified.
+
+## R4 — Python ABI compatibility
+Actual Kaggle R3 log confirms SPEAKER_READY and previous partial preserved; Python 3.13 rejected NumPy 1.26.4 before model fetch. NumPy official 2.2.6 supports Python 3.10–3.13. Select 2.2.6 on 3.13 and keep 1.26.4 on 3.11/3.12; reject other ABIs. Record exact pin and check GPU before use. Qwen depends on sox, whose PyPI release 1.5.0 is source-only; narrowly allow that sdist, verify resolver SHA, build offline without build isolation or dependencies, record resulting wheel SHA and tool versions. Actual sox build and full native dependency import on Kaggle still pending. No new GPU authorization.

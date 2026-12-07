@@ -13,6 +13,11 @@ PHRASES=("На холме стоял замок, а на двери висел �
 "Я открыл каталог и внимательно прочитал договор.",
 "Мы делаем выбор и постепенно осваиваем новый навык.")
 REF_TEXT="Сегодня тихое утро. Мы смотрим на реку. На берегу растут деревья."
+def numpy_pin(version):
+    v=tuple(version[:2])
+    if v in ((3,11),(3,12)):return "1.26.4"
+    if v==(3,13):return "2.2.6"
+    raise ValueError("UNQUALIFIED_PYTHON:"+str(v))
 def require(ok, msg):
     if not ok: raise ValueError(msg)
 def sha(p):

@@ -92,4 +92,9 @@ class Tests(unittest.TestCase):
         stage,final=stage_root(self.root)
         self.assertEqual(final,old);self.assertFalse(old.exists());self.assertTrue(stage.is_dir())
         self.assertEqual(list(self.root.glob(".failed-bundle-v03-*/proof"))[0].read_text(),"preserve")
+    def test_numpy_abi_pin(self):
+        self.assertEqual(numpy_pin((3,11,9)),"1.26.4")
+        self.assertEqual(numpy_pin((3,12,1)),"1.26.4")
+        self.assertEqual(numpy_pin((3,13,2)),"2.2.6")
+        with self.assertRaises(ValueError):numpy_pin((3,14,0))
 if __name__=="__main__":unittest.main()

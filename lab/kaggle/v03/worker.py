@@ -20,7 +20,7 @@ def main():
     from qwen_tts import Qwen3TTSModel
     from qwen_tts.inference.qwen3_tts_model import VoiceClonePromptItem
     require(torch.cuda.is_available() and torch.cuda.device_count()==1,"CUDA_NOT_READY")
-    require(im.version("qwen-tts")=="0.1.1" and im.version("transformers")=="4.57.3" and im.version("numpy")=="1.26.4","DEPENDENCY_MISMATCH")
+    require(im.version("qwen-tts")=="0.1.1" and im.version("transformers")=="4.57.3" and im.version("numpy")==m["numpy_version"]==numpy_pin(sys.version_info),"DEPENDENCY_MISMATCH")
     free,total=torch.cuda.mem_get_info()
     require(free>= (12 if a.dtype=="float32" else 8)*2**30,"GPU_MEMORY_PREFLIGHT")
     env={"python":sys.version.split()[0],"torch":torch.__version__,"cuda":torch.version.cuda,"gpu":torch.cuda.get_device_name(0),"qwen":im.version("qwen-tts"),"transformers":im.version("transformers"),"numpy":im.version("numpy"),"soundfile":im.version("soundfile")}
