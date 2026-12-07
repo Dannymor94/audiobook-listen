@@ -1,0 +1,35 @@
+name: Kaggle V0.3 public CPU contract tests
+on:
+  push:
+    branches: [research/kaggle-pilot-v03]
+    paths: ['lab/kaggle/v03/**', '.github/workflows/kaggle-v03-check.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          cd lab/kaggle/v03
+          python -m compileall -q .
+          python -m unittest -v test_pilot.py
+          python - <<'PY'
+          import ast,json
+          from pathlib import Path
+          n=json.loads(Path("Kaggle_Audiobook_Pilot_V03.ipynb").read_text())
+          cells=[c["source"] for c in n["cells"] if c["cell_type"]=="code"]
+          for c in cells:ast.parse(c)
+          ns={}
+          exec(cells[0],ns)
+          for name,content in ns["SOURCES"].items():
+              assert Path(name).read_text()==content
+          exec(cells[1],ns)
+          print("NOTEBOOK_DEFAULT_PASS")
+          PY

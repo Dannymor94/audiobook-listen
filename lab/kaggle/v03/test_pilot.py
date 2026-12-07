@@ -1,0 +1,56 @@
+import tempfile,unittest,sys,time,wave,os
+from pathlib import Path
+from core import *
+from controller import proposed_command
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.out=self.root/"checkpoint"
+        self.plan=plan_for("a"*64,"b"*64,{"test":True},"float32")
+        transaction(self.out,"plan",{"plan.json":lambda p:write_json(p,self.plan)},identity(self.plan,"plan"))
+    def tearDown(self):self.tmp.cleanup()
+    def voice(self):
+        transaction(self.out,"voice",{"voice.pt":lambda p:p.write_bytes(b"synthetic-test")},identity(self.plan,"voice"))
+        return sha(self.out/"voice/voice.pt")
+    def chunk(self):
+        v=self.voice()
+        def wav(p):
+            with wave.open(str(p),"wb") as w:w.setparams((1,2,24000,2400,"NONE","not compressed"));w.writeframes(b"\x01\x00"*2400)
+        transaction(self.out,"0001",{"audio.wav":wav,"metrics.json":lambda p:write_json(p,{"frames":2400,"elapsed":1.0,"text_sha256":self.plan["phrases"][0]["sha256"]})},identity(self.plan,"chunk","0001",v))
+    def test_resume_restore(self):
+        self.chunk();d=self.root/"new";restore(self.out,d,self.plan,digest(inventory(self.out)));self.assertEqual(scan(self.out,self.plan),scan(d,self.plan))
+    def test_partial_is_not_committed(self):
+        def fail(p):p.write_bytes(b"half");raise RuntimeError("interrupt")
+        with self.assertRaises(RuntimeError):transaction(self.out,"voice",{"voice.pt":fail},identity(self.plan,"voice"))
+        self.assertEqual(scan(self.out,self.plan),(None,{}));self.voice();self.assertIsNotNone(scan(self.out,self.plan)[0])
+    def test_corruption(self):
+        self.chunk();(self.out/"0001/audio.wav").write_bytes(b"broken")
+        with self.assertRaises(ValueError):scan(self.out,self.plan)
+    def test_wrong_checkpoint(self):
+        self.chunk()
+        with self.assertRaises(ValueError):restore(self.out,self.root/"new",self.plan,"0"*64)
+    def test_changed_dtype(self):
+        self.chunk()
+        with self.assertRaises(ValueError):scan(self.out,plan_for("a"*64,"b"*64,{"test":True},"float16"))
+    def test_no_overwrite(self):
+        self.voice()
+        with self.assertRaises(ValueError):self.voice()
+    def test_symlink(self):
+        (self.out/"rogue").symlink_to(self.out/"plan")
+        with self.assertRaises(ValueError):inventory(self.out)
+    def test_unexpected_entry(self):
+        (self.out/"other").mkdir()
+        with self.assertRaises(ValueError):scan(self.out,self.plan)
+    def test_timeout(self):
+        with self.assertRaises(TimeoutError):bounded([sys.executable,"-c","import time;time.sleep(30)"],.15)
+    def test_api_block(self):
+        with self.assertRaises(ValueError):proposed_command(".", "NvidiaTeslaT4",600,{"allowed":True,"reserved_seconds":1200})
+        with self.assertRaises(ValueError):proposed_command(".", "NvidiaL4X1",600,{"allowed":False})
+    def test_api_timeout(self):
+        with self.assertRaises(ValueError):proposed_command(".", "NvidiaL4X1",601,{"allowed":True,"reserved_seconds":601})
+        self.assertEqual(proposed_command(".", "NvidiaL4X1",600,{"allowed":True,"reserved_seconds":600})[-2:],["--timeout","600"])
+    def test_bundle_rejects_replaced_fixture(self):
+        b=self.root/"bundle";b.mkdir();(b/"model").mkdir();(b/"model/config.json").write_text("{}");(b/"model/a.safetensors").write_bytes(b"test");(b/"reference.wav").write_bytes(b"fixture")
+        m={"policy":POLICY,"model":MODEL,"revision":REV,"ref_text_sha256":digest(REF_TEXT),"files":inventory(b)}
+        write_json(b/"bundle.json",m);h=sha(b/"bundle.json");verify_bundle(b,h);(b/"reference.wav").write_bytes(b"other")
+        with self.assertRaises(ValueError):verify_bundle(b,h)
+if __name__=="__main__":unittest.main()
