@@ -47,3 +47,8 @@ def fetch(cache,receipt):
     files=verify(root,items)
     write_json(receipt,{"model":MODEL,"revision":REV,"files":files,"source":"hf_pinned_revision","ephemeral":True})
     return root
+
+if __name__=="__main__":
+    import sys
+    root=fetch(Path(sys.argv[1]),Path(sys.argv[2]))
+    write_json(Path(sys.argv[3]),{"path":str(root)})

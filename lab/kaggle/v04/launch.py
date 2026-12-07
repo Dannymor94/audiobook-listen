@@ -13,17 +13,20 @@ def execute_pipeline(tmp,out):
     sys.dont_write_bytecode=True
     src=Path(__file__).parent;runtime=tmp/"runtime"
     # All stages share outer 510s watchdog; no independent retry or CPU fallback.
-    bounded([sys.executable,str(src/"gpu_prepare.py"),str(runtime)],180)
-    from model_fetch import fetch
+    # Children must inherit the outer supervisor process group.
+    subprocess.run([sys.executable,str(src/"gpu_prepare.py"),str(runtime)],check=True,timeout=180)
     receipt=tmp/"model-receipt.json"
-    model=fetch(tmp/"hf-cache",receipt)
-    bounded([sys.executable,str(src/"gpu_worker.py"),"--runtime",str(runtime),"--model",str(model),"--model-receipt",str(receipt),"--out",str(out),"--max-chunks","1"],300)
+    env=dict(os.environ,PYTHONPATH=str(runtime/"overlay"),PYTHONDONTWRITEBYTECODE="1")
+    subprocess.run([sys.executable,str(src/"model_fetch.py"),str(tmp/"hf-cache"),str(receipt),str(tmp/"model-path.json")],check=True,timeout=120,env=env)
+    model=read_json(tmp/"model-path.json")["path"]
+    subprocess.run([sys.executable,str(src/"gpu_worker.py"),"--runtime",str(runtime),"--model",str(model),"--model-receipt",str(receipt),"--out",str(out),"--max-chunks","1"],check=True,timeout=300,env=env)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--mode",choices=("audit","worker","public-gpu"),default="audit");p.add_argument("--tmp");p.add_argument("--out")
     a=p.parse_args()
     if a.mode=="audit":
         print("V04_AUDIT",json.dumps(contract(),sort_keys=True));return
     if a.mode=="worker":
+        require(os.environ.get("AUDIOBOOK_PUBLIC_GPU_ENTRY")=="reviewed-controller-only","SUBMISSION_DISABLED")
         require(a.tmp and a.out,"WORKER_PATHS")
         execute_pipeline(Path(a.tmp),Path(a.out));return
     require(os.environ.get("AUDIOBOOK_PUBLIC_GPU_ENTRY")=="reviewed-controller-only","SUBMISSION_DISABLED")

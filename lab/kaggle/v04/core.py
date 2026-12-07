@@ -124,16 +124,23 @@ def bounded(argv,seconds,env=None):
     require(0<seconds<=1800,"TIME_BOUND")
     start=time.monotonic()
     p=subprocess.Popen(argv,env=env,start_new_session=True)
+    def kill_group(sig):
+        try:os.killpg(p.pid,sig)
+        except ProcessLookupError:pass
     try:
         rc=p.wait(timeout=seconds)
     except subprocess.TimeoutExpired:
-        try:os.killpg(p.pid,signal.SIGTERM)
-        except ProcessLookupError:pass
+        kill_group(signal.SIGTERM)
         try:p.wait(timeout=5)
         except subprocess.TimeoutExpired:pass
-        try:os.killpg(p.pid,signal.SIGKILL)
-        except ProcessLookupError:pass
+        kill_group(signal.SIGKILL)
         p.wait()
         raise TimeoutError("WORKER_DEADLINE")
+    except BaseException:
+        kill_group(signal.SIGKILL);p.wait()
+        raise
+    # Clean up any inherited-group descendants even if the direct child exited
+    # normally or an inner subprocess timed out. No provider-stop claim.
+    kill_group(signal.SIGKILL)
     require(rc==0,"WORKER_FAILED:"+str(rc))
     return time.monotonic()-start
