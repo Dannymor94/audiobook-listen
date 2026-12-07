@@ -1,0 +1,49 @@
+name: K04 small checkpoint transport and public contracts
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          cd lab/kaggle/v04
+          python -m compileall -q .
+          ROUNDTRIP_DIR="${RUNNER_TEMP}/roundtrip" python -m unittest -v test_v04.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k04-public-checkpoint
+          path: ${{ runner.temp }}/roundtrip/
+          retention-days: 7
+          if-no-files-found: error
+  restore:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: k04-public-checkpoint
+          path: ${{ runner.temp }}/roundtrip
+      - run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from core import *
+          from checkpoint import unpack
+          p=Path(os.environ["RUNNER_TEMP"])/"roundtrip"
+          r=read_json(p/"checkpoint-receipt.json");plan=read_json(p/"plan.json")
+          unpack(p/"checkpoint.zip",r,plan,p/"restored")
+          assert scan(p/"restored",plan)[1].keys()=={"0001"}
+          print("INDEPENDENT_RUNNER_RESTORE_PASS",r["archive_sha256"])
+          PY
