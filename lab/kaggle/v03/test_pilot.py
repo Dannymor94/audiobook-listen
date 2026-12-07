@@ -2,6 +2,8 @@ import tempfile,unittest,sys,time,wave,os
 from pathlib import Path
 from core import *
 from controller import proposed_command
+from supervisor import supervise
+import fcntl
 class Tests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.out=self.root/"checkpoint"
@@ -53,4 +55,21 @@ class Tests(unittest.TestCase):
         m={"policy":POLICY,"model":MODEL,"revision":REV,"ref_text_sha256":digest(REF_TEXT),"files":inventory(b)}
         write_json(b/"bundle.json",m);h=sha(b/"bundle.json");verify_bundle(b,h);(b/"reference.wav").write_bytes(b"other")
         with self.assertRaises(ValueError):verify_bundle(b,h)
+    def test_partial_restore(self):
+        self.chunk();partial=self.out/".partial-0002-test";partial.mkdir();(partial/"audio.wav").write_bytes(b"partial")
+        d=self.root/"restored";restore(self.out,d,self.plan,digest(inventory(self.out)))
+        self.assertEqual(len(scan(d,self.plan)[1]),1);self.assertFalse((d/partial.name).exists());self.assertTrue(partial.exists())
+    def test_supervisor_timeout_receipt(self):
+        self.chunk()
+        def fake(argv,seconds):raise TimeoutError()
+        r=supervise([],self.out,1,runner=fake)
+        self.assertEqual(r["worker_state"],"WORKER_TIMEOUT");self.assertFalse(r["provider_stopped"]);self.assertEqual(r["committed_chunks"],1)
+    def test_supervisor_lock(self):
+        with (self.root/"checkpoint.lock").open("a") as f:
+            fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            with self.assertRaises(ValueError):supervise([],self.out,1,runner=lambda a,b:None)
+    def test_supervisor_bound(self):
+        with self.assertRaises(ValueError):supervise([],self.out,541,runner=lambda a,b:None)
+    def test_traversal_filename(self):
+        with self.assertRaises(ValueError):transaction(self.out,"voice",{"..":lambda p:None},identity(self.plan,"voice"))
 if __name__=="__main__":unittest.main()

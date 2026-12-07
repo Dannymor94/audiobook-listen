@@ -13,7 +13,9 @@ def main():
     require(m["base"]=={k:im.version(k) for k in ("torch","torchaudio")},"BASE_VERSION")
     sys.path.insert(0,str(bundle/"overlay"));os.environ["CUDA_VISIBLE_DEVICES"]="0"
     os.environ["HF_HUB_OFFLINE"]="1";os.environ["TRANSFORMERS_OFFLINE"]="1";os.environ["TORCH_FORCE_WEIGHTS_ONLY_LOAD"]="1"
-    os.environ["PYTHONDONTWRITEBYTECODE"]="1"
+    os.environ["PYTHONDONTWRITEBYTECODE"]="1";sys.dont_write_bytecode=True
+    from dependency_inventory import closure
+    require(closure()==m["dependency_closure"],"TRANSITIVE_DEPENDENCY_MISMATCH")
     import torch,numpy as np,soundfile as sf
     from qwen_tts import Qwen3TTSModel
     from qwen_tts.inference.qwen3_tts_model import VoiceClonePromptItem
@@ -22,7 +24,7 @@ def main():
     free,total=torch.cuda.mem_get_info()
     require(free>= (12 if a.dtype=="float32" else 8)*2**30,"GPU_MEMORY_PREFLIGHT")
     env={"python":sys.version.split()[0],"torch":torch.__version__,"cuda":torch.version.cuda,"gpu":torch.cuda.get_device_name(0),"qwen":im.version("qwen-tts"),"transformers":im.version("transformers"),"numpy":im.version("numpy"),"soundfile":im.version("soundfile")}
-    source_sha=digest({k:sha(Path(__file__).parent/k) for k in ("core.py","worker.py")})
+    source_sha=digest({k:sha(Path(__file__).parent/k) for k in ("core.py","worker.py","dependency_inventory.py")})
     plan=plan_for(a.bundle_sha,source_sha,env,a.dtype);out=Path(a.out)
     out.parent.mkdir(parents=True,exist_ok=True)
     if a.restore:

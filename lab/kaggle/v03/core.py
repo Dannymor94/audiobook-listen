@@ -61,7 +61,7 @@ def transaction(root,name,payload,identity):
     tmp=Path(tempfile.mkdtemp(prefix=".partial-"+name+"-",dir=root))
     try:
         for filename,writer in payload.items():
-            require(re.fullmatch(r"[a-z0-9_.-]+",filename) is not None and filename!="receipt.json","INVALID_FILENAME")
+            require(re.fullmatch(r"[a-z0-9_.-]+",filename) is not None and filename not in (".","..","receipt.json"),"INVALID_FILENAME")
             p=tmp/filename;writer(p)
             with p.open("rb") as f:os.fsync(f.fileno())
         receipt={"identity":identity,"files":inventory(tmp)}
@@ -81,6 +81,7 @@ def identity(plan,kind,cid=None,voice_sha=None):
     return {"plan_sha256":digest(plan),"kind":kind,"id":cid,"voice_sha256":voice_sha}
 def scan(root,plan):
     root=Path(root)
+    require(root.is_dir() and not root.is_symlink(),"INVALID_CHECKPOINT_ROOT")
     verify_tx(root,"plan",identity(plan,"plan"),{"plan.json"})
     require(read_json(root/"plan/plan.json")==plan,"PLAN_MISMATCH")
     voice=None;done={}
@@ -102,13 +103,18 @@ def scan(root,plan):
 def restore(src,dst,plan,expected_tree_sha):
     src,dst=Path(src),Path(dst)
     require(not dst.exists(),"RESTORE_TARGET_EXISTS")
-    require(digest(inventory(src))==expected_tree_sha,"CHECKPOINT_DIGEST")
+    original=inventory(src)
+    require(digest(original)==expected_tree_sha,"CHECKPOINT_DIGEST")
     scan(src,plan)
     tmp=Path(tempfile.mkdtemp(prefix=".restore-",dir=dst.parent))
     # Only committed entries are carried forward; preserve old partials in source.
     for p in src.iterdir():
         if not p.name.startswith(".partial-"):shutil.copytree(p,tmp/p.name,symlinks=False)
-    scan(tmp,plan);os.rename(tmp,dst);syncdir(dst.parent)
+    scan(tmp,plan)
+    require(inventory(tmp)=={k:v for k,v in original.items() if not k.startswith(".partial-")},"RESTORE_COPY_MISMATCH")
+    require(inventory(src)==original,"SOURCE_CHANGED_DURING_RESTORE")
+    require(not dst.exists(),"RESTORE_TARGET_EXISTS")
+    os.rename(tmp,dst);syncdir(dst.parent)
 def bounded(argv,seconds,env=None):
     require(0<seconds<=1800,"TIME_BOUND")
     start=time.monotonic()

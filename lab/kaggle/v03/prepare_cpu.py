@@ -35,9 +35,10 @@ def main():
     overlay=root/"overlay";overlay.mkdir()
     if lock:subprocess.run([sys.executable,"-m","pip","install","--no-index","--find-links",str(wheelhouse),"--require-hashes","--no-deps","--target",str(overlay),"-r",str(root/"requirements.lock")],check=True,timeout=240)
     # Test import in fresh CPU process; don't mutate base interpreter.
-    env=dict(os.environ,PYTHONPATH=str(overlay),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",CUDA_VISIBLE_DEVICES="")
+    env=dict(os.environ,PYTHONPATH=str(overlay),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",CUDA_VISIBLE_DEVICES="",PYTHONDONTWRITEBYTECODE="1")
     probe="import torch,numpy,soundfile,qwen_tts,transformers; import importlib.metadata as m; assert m.version('qwen-tts')=='0.1.1'; assert m.version('transformers')=='4.57.3'; assert m.version('numpy')=='1.26.4'; print('CPU_IMPORT_PASS')"
     subprocess.run([sys.executable,"-c",probe],env=env,check=True,timeout=90)
+    deps=json.loads(subprocess.check_output([sys.executable,str(Path(__file__).parent/"dependency_inventory.py")],env=env,text=True,timeout=60))
     from huggingface_hub import snapshot_download
     snap=Path(snapshot_download(MODEL,revision=REV,allow_patterns=["*.json","*.safetensors","*.txt","*.model"],max_workers=2))
     require(snap.name==REV,"MODEL_REVISION")
@@ -46,7 +47,7 @@ def main():
     shutil.rmtree(wheelhouse)
     # Python packages may create pycache on import; all retained files are hashed.
     base={k:im.version(k) for k in ("torch","torchaudio")}
-    m={"policy":POLICY,"model":MODEL,"revision":REV,"ref_text_sha256":digest(REF_TEXT),"ref_generator":ref_info,"python":sys.version.split()[0],"machine":platform.machine(),"base":base,"resolved_overlay":resolved,"files":inventory(root)}
+    m={"policy":POLICY,"model":MODEL,"revision":REV,"ref_text_sha256":digest(REF_TEXT),"ref_generator":ref_info,"python":sys.version.split()[0],"machine":platform.machine(),"base":base,"resolved_overlay":resolved,"dependency_closure":deps,"files":inventory(root)}
     write_json(root/"bundle.json",m)
     verify_bundle(root,sha(root/"bundle.json"))
     print("BUNDLE_READY",root,sha(root/"bundle.json"),flush=True)
