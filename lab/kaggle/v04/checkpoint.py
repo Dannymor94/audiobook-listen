@@ -8,14 +8,15 @@ def pack(src,out,plan):
     require(plan["scope"]=="public_fixture","PUBLIC_ONLY")
     _,done=scan(src,plan)
     require(bool(done),"NO_COMPLETED_CHUNKS")
-    files={k:v for k,v in inventory(src).items() if not k.startswith(".partial-")}
+    original=inventory(src)
+    files={k:v for k,v in original.items() if not k.startswith(".partial-")}
     require(sum((src/k).stat().st_size for k in files)<=MAX_BYTES,"CHECKPOINT_SIZE")
     require(not out.exists(),"ARCHIVE_EXISTS")
     tmp=out.with_suffix(".part")
     require(not tmp.exists(),"PARTIAL_ARCHIVE_EXISTS")
     with zipfile.ZipFile(tmp,"x",compression=zipfile.ZIP_DEFLATED) as z:
         for k in sorted(files):z.write(src/k,k)
-    require(inventory(src)=={**inventory(src),**files},"SOURCE_CHANGED")
+    require(inventory(src)==original,"SOURCE_CHANGED")
     verify_archive(tmp,files)
     os.replace(tmp,out);syncdir(out.parent)
     return {"archive_sha256":sha(out),"files":files,"plan_sha256":digest(plan),"committed_chunks":len(done)}
