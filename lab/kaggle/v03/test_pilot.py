@@ -2,6 +2,7 @@ import tempfile,unittest,sys,time,wave,os
 from pathlib import Path
 from core import *
 from controller import proposed_command
+from prepare_cpu import ensure_speaker,stage_root
 from supervisor import supervise
 import fcntl
 class Tests(unittest.TestCase):
@@ -72,4 +73,23 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):supervise([],self.out,541,runner=lambda a,b:None)
     def test_traversal_filename(self):
         with self.assertRaises(ValueError):transaction(self.out,"voice",{"..":lambda p:None},identity(self.plan,"voice"))
+    def test_existing_speaker_no_install(self):
+        def fail(*a,**k):self.fail("unexpected installation")
+        self.assertEqual(ensure_speaker(which=lambda x:"/usr/bin/espeak" if x=="espeak" else None,run=fail),"/usr/bin/espeak")
+    def test_missing_speaker_bounded_install(self):
+        calls=[]
+        def which(x):
+            if x=="apt-get":return "/usr/bin/apt-get"
+            if x=="espeak-ng" and len(calls)==2:return "/usr/bin/espeak-ng"
+        def run(argv,**kw):calls.append((argv,kw))
+        self.assertEqual(ensure_speaker(which=which,run=run,euid=lambda:0),"/usr/bin/espeak-ng")
+        self.assertEqual(len(calls),2);self.assertEqual(calls[1][0][-1],"espeak-ng")
+        self.assertTrue(all(k["timeout"]==120 and k["check"] for a,k in calls))
+    def test_missing_speaker_no_privilege(self):
+        with self.assertRaises(ValueError):ensure_speaker(which=lambda x:"/usr/bin/apt-get" if x=="apt-get" else None,euid=lambda:1000)
+    def test_preserve_old_partial_bundle(self):
+        old=self.root/"public-bundle-v03";old.mkdir();(old/"proof").write_text("preserve")
+        stage,final=stage_root(self.root)
+        self.assertEqual(final,old);self.assertFalse(old.exists());self.assertTrue(stage.is_dir())
+        self.assertEqual(list(self.root.glob(".failed-bundle-v03-*/proof"))[0].read_text(),"preserve")
 if __name__=="__main__":unittest.main()

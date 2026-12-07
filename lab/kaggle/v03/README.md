@@ -4,3 +4,6 @@ GPU child must be supervised by core.bounded with <=540s; provider API push must
 
 ## Hardening R2
 Dependency closure checked in fresh CPU overlay and again on GPU before import. This intentionally rejects incompatible Kaggle CPU/GPU images; real compatibility still pending. Supervisor serializes a checkpoint path with flock, kills isolated child on deadline, preserves completed checkpoint and emits separate receipt on timeout/failure. It never asserts provider session is stopped. Restore checks destination byte inventory and rechecks source. No executable GPU entry exposed in imported notebook, no live submission. Next unblock via canonical ledger and verified single-GPU route or reviewed policy extension for T4x2 with authoritative quota accounting.
+
+## R3 — Kaggle MISSING_ESPEAK recovery
+Owner CPU audit 17/17 passed in actual Kaggle. CPU preparation stopped before model download because eSpeak missing. R3 checks existing binary, otherwise installs distribution espeak-ng via apt-get (noninteractive, two 120s caps, no retry). Prior incomplete output directory retained under .failed-bundle-v03-*; new unique staging root and atomic final rename, existing verified final reused. No GPU, private data, or model download until speaker available. Unit tests mock apt; actual Kaggle package permissions/network still unverified.

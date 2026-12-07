@@ -3,18 +3,47 @@ import sys,os,shutil,subprocess,platform,importlib.metadata as im
 from pathlib import Path
 from urllib.parse import urlparse
 from core import *
+def ensure_speaker(which=shutil.which,run=subprocess.run,euid=os.geteuid):
+    speaker=which("espeak-ng") or which("espeak")
+    if speaker:return speaker
+    require(which("apt-get"),"APT_UNAVAILABLE")
+    prefix=[] if euid()==0 else ["sudo","-n"]
+    require(not prefix or which("sudo"),"NO_NONINTERACTIVE_PACKAGE_INSTALL")
+    env=dict(os.environ,DEBIAN_FRONTEND="noninteractive")
+    run(prefix+["apt-get","-o","Acquire::Retries=0","-o","Acquire::http::Timeout=20","-o","Acquire::https::Timeout=20","update"],check=True,timeout=120,env=env)
+    run(prefix+["apt-get","-o","Acquire::Retries=0","-o","Acquire::http::Timeout=20","-o","Acquire::https::Timeout=20","install","-y","--no-install-recommends","espeak-ng"],check=True,timeout=120,env=env)
+    speaker=which("espeak-ng") or which("espeak")
+    require(speaker,"MISSING_ESPEAK_AFTER_INSTALL")
+    return speaker
+def stage_root(parent):
+    parent=Path(parent)
+    final=parent/"public-bundle-v03"
+    require(not final.is_symlink(),"INVALID_BUNDLE_ROOT")
+    if final.exists():
+        require(final.is_dir(),"INVALID_BUNDLE_ROOT")
+        if (final/"bundle.json").exists():
+            verify_bundle(final,sha(final/"bundle.json"))
+            print("BUNDLE_EXISTS",final,sha(final/"bundle.json"),flush=True)
+            return None,final
+        # Retain earlier incomplete output (including the old empty directory).
+        require(not any(p.is_symlink() for p in final.rglob("*")),"UNSAFE_PARTIAL")
+        archived=Path(tempfile.mkdtemp(prefix=".failed-bundle-v03-",dir=parent))
+        archived.rmdir()
+        os.rename(final,archived)
+        print("PREVIOUS_PARTIAL_PRESERVED",archived,flush=True)
+    return Path(tempfile.mkdtemp(prefix=".building-bundle-v03-",dir=parent)),final
 def main():
     require(not Path("/dev/nvidia0").exists(),"CPU_ONLY")
     require(not any(Path("/kaggle/input").iterdir()),"DETACH_ALL_INPUTS")
-    root=Path("/kaggle/working/public-bundle-v03")
-    require(not root.exists(),"NEW_BUNDLE_REQUIRED")
-    root.mkdir()
-    speaker=shutil.which("espeak-ng") or shutil.which("espeak")
-    require(speaker,"MISSING_ESPEAK")
+    # Resolve missing system dependency before any model download.
+    speaker=ensure_speaker()
+    root,final=stage_root("/kaggle/working")
+    if root is None:return
+    print("SPEAKER_READY",speaker,flush=True)
     subprocess.run([speaker,"-v","ru","-s","150","-w",str(root/"reference.wav"),REF_TEXT],check=True,timeout=30)
     ref_info=subprocess.check_output([speaker,"--version"],text=True,timeout=10).splitlines()[0]
     # Resolve only dependencies missing/different from the preinstalled CPU image.
-    report=root.parent/"resolution-v03.json"
+    report=root.parent/(root.name+"-resolution.json")
     subprocess.run([sys.executable,"-m","pip","install","--dry-run","--only-binary=:all:","--report",str(report),"qwen-tts==0.1.1","transformers==4.57.3","numpy==1.26.4","soundfile==0.13.1"],check=True,timeout=240)
     entries=read_json(report)["install"]
     wheelhouse=root/"wheels";wheelhouse.mkdir()
@@ -50,5 +79,8 @@ def main():
     m={"policy":POLICY,"model":MODEL,"revision":REV,"ref_text_sha256":digest(REF_TEXT),"ref_generator":ref_info,"python":sys.version.split()[0],"machine":platform.machine(),"base":base,"resolved_overlay":resolved,"dependency_closure":deps,"files":inventory(root)}
     write_json(root/"bundle.json",m)
     verify_bundle(root,sha(root/"bundle.json"))
-    print("BUNDLE_READY",root,sha(root/"bundle.json"),flush=True)
+    require(not final.exists(),"BUNDLE_TARGET_EXISTS")
+    os.rename(root,final);syncdir(final.parent)
+    verify_bundle(final,sha(final/"bundle.json"))
+    print("BUNDLE_READY",final,sha(final/"bundle.json"),flush=True)
 if __name__=="__main__":main()
