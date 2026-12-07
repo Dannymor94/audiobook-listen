@@ -3,7 +3,7 @@ import hashlib,json,os,re,shutil,signal,subprocess,tempfile,time,wave
 from pathlib import Path
 from datetime import datetime,timezone
 
-POLICY="kaggle-public-pilot-v03"
+POLICY="kaggle-public-pilot-v04"
 MODEL="Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 REV="fd4b254389122332181a7c3db7f27e918eec64e3"
 PHRASES=("На холме стоял замок, а на двери висел замок.",

@@ -15,7 +15,7 @@ jobs:
       - run: |
           cd lab/kaggle/v04
           python -m compileall -q .
-          ROUNDTRIP_DIR="${RUNNER_TEMP}/roundtrip" python -m unittest -v test_v04.py
+          ROUNDTRIP_DIR="${RUNNER_TEMP}/roundtrip" python -m unittest -v test_v04.py test_integration.py
       - uses: actions/upload-artifact@v4
         with:
           name: k04-public-checkpoint
