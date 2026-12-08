@@ -2,7 +2,7 @@ import tempfile,unittest,wave,zipfile
 from pathlib import Path
 from core import *
 from checkpoint import pack,unpack,verify_archive
-from api_plan import prepare,output_command
+from api_plan import prepare,output_command,verify_download
 from model_fetch import git_blob,verify
 class V04(unittest.TestCase):
     def setUp(self):
@@ -46,10 +46,44 @@ class V04(unittest.TestCase):
         self.assertTrue(read_json(self.root/"job/kernel-metadata.json")["is_private"])
     def test_unversioned_output_rejected(self):
         with self.assertRaises(ValueError):output_command("demo/test",self.root/"out")
-    def test_export_fixture(self):
-        # CI transport only; an independent job verifies and restores the archive.
-        target=Path(os.environ["ROUNDTRIP_DIR"]) if "ROUNDTRIP_DIR" in os.environ else self.root/"export"
+    def _download_fixture(self,target):
         target.mkdir(exist_ok=True)
         r=pack(self.src,target/"checkpoint.zip",self.plan)
         write_json(target/"checkpoint-receipt.json",r);write_json(target/"plan.json",self.plan)
+        write_json(target/"supervisor-receipt.json",{"committed_chunks":r["committed_chunks"],"worker_state":"WORKER_EXIT_OK","provider_stopped":False})
+        return target
+    def test_download_pattern_exact_files(self):
+        pattern=output_command("demo/test/1",self.root/"out")[-1]
+        for name in ("checkpoint.zip","checkpoint-receipt.json","supervisor-receipt.json","plan.json"):
+            self.assertIsNotNone(re.fullmatch(pattern,name))
+        for name in ("plan.json.bak","model.safetensors","x/plan.json"):
+            self.assertIsNone(re.fullmatch(pattern,name))
+    def test_verify_download(self):
+        folder=self._download_fixture(self.root/"download")
+        result=verify_download(folder,digest(self.plan),self.root/"restored")
+        self.assertEqual(result["committed_chunks"],1)
+        self.assertFalse(result["provider_terminal_verified"])
+        self.assertEqual(inventory(self.root/"restored"),inventory(self.src))
+    def test_missing_download_plan(self):
+        folder=self._download_fixture(self.root/"download")
+        (folder/"plan.json").unlink()
+        with self.assertRaisesRegex(ValueError,"DOWNLOAD_INVENTORY"):
+            verify_download(folder,digest(self.plan),self.root/"restored")
+        self.assertFalse((self.root/"restored").exists())
+    def test_independent_plan_mismatch(self):
+        folder=self._download_fixture(self.root/"download")
+        with self.assertRaisesRegex(ValueError,"EXPECTED_PLAN_MISMATCH"):
+            verify_download(folder,"f"*64,self.root/"restored")
+        self.assertFalse((self.root/"restored").exists())
+    def test_mismatched_supervisor_count(self):
+        folder=self._download_fixture(self.root/"download")
+        p=folder/"supervisor-receipt.json";p.unlink()
+        write_json(p,{"committed_chunks":0})
+        with self.assertRaisesRegex(ValueError,"SUPERVISOR_COUNT_MISMATCH"):
+            verify_download(folder,digest(self.plan),self.root/"restored")
+        self.assertFalse((self.root/"restored").exists())
+    def test_export_fixture(self):
+        # CI transport only; an independent job verifies and restores the archive.
+        target=Path(os.environ["ROUNDTRIP_DIR"]) if "ROUNDTRIP_DIR" in os.environ else self.root/"export"
+        self._download_fixture(target)
 if __name__=="__main__":unittest.main()

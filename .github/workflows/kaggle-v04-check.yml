@@ -40,10 +40,10 @@ jobs:
           import os
           from pathlib import Path
           from core import *
-          from checkpoint import unpack
+          from api_plan import verify_download
           p=Path(os.environ["RUNNER_TEMP"])/"roundtrip"
-          r=read_json(p/"checkpoint-receipt.json");plan=read_json(p/"plan.json")
-          unpack(p/"checkpoint.zip",r,plan,p/"restored")
+          plan=plan_for("a"*64,"b"*64,{"test":True},"float32")
+          r=verify_download(p,digest(plan),p/"restored")
           assert scan(p/"restored",plan)[1].keys()=={"0001"}
-          print("INDEPENDENT_RUNNER_RESTORE_PASS",r["archive_sha256"])
+          print("INDEPENDENT_RUNNER_RESTORE_PASS",r["checkpoint_sha256"])
           PY
