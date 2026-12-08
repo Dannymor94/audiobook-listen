@@ -6,11 +6,12 @@ from runtime_bundle import verify_runtime
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--runtime",required=True);p.add_argument("--runtime-sha",required=True);p.add_argument("--model",required=True);p.add_argument("--model-receipt",required=True)
-    p.add_argument("--out",required=True);p.add_argument("--dtype",choices=["float32","float16"],default="float32")
+    p.add_argument("--expected-plan-sha",required=True);p.add_argument("--model-receipt-sha",required=True);p.add_argument("--out",required=True);p.add_argument("--dtype",choices=["float32","float16"],default="float32")
     p.add_argument("--restore");p.add_argument("--restore-sha");p.add_argument("--max-chunks",type=int,default=1)
     a=p.parse_args();require(1<=a.max_chunks<=2,"CHUNK_LIMIT")
     root=Path(a.runtime);m=verify_runtime(root,a.runtime_sha);model_receipt=read_json(a.model_receipt)
     require(m["overlay"]==inventory(root/"overlay") and m["reference_sha256"]==sha(root/"reference.wav"),"RUNTIME_ASSET_MISMATCH")
+    require(digest(model_receipt)==a.model_receipt_sha,"EXPECTED_MODEL_RECEIPT_MISMATCH")
     require(model_receipt["model"]==MODEL and model_receipt["revision"]==REV,"MODEL_IDENTITY")
     model_path=Path(a.model)
     require({p.relative_to(model_path).as_posix() for p in model_path.rglob("*") if p.is_file()}==set(model_receipt["files"]),"MODEL_FILES")
@@ -25,6 +26,7 @@ def main():
     from qwen_tts.inference.qwen3_tts_model import VoiceClonePromptItem
     source_sha=digest({k:sha(Path(__file__).parent/k) for k in ("core.py","gpu_worker.py","gpu_environment.py","dependency_inventory.py","gpu_prepare.py","model_fetch.py","checkpoint.py","launch.py","runtime_bundle.py","api_plan.py")})
     plan=plan_for(digest({"runtime":m,"model":model_receipt}),source_sha,env,a.dtype);out=Path(a.out)
+    require(digest(plan)==a.expected_plan_sha,"EXPECTED_PLAN_MISMATCH")
     out.parent.mkdir(parents=True,exist_ok=True)
     if a.restore:
         require(bool(a.restore_sha),"RESTORE_DIGEST_REQUIRED");restore(a.restore,out,plan,a.restore_sha)

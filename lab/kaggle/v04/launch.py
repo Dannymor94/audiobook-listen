@@ -45,18 +45,21 @@ def prepare_resume(input_root,tmp,source=None,plan_sha=None,archive_sha=None,run
     require(0<=count<len(PHRASES),"RESUME_ALREADY_COMPLETE")
     return digest(inventory(staged)),count
 
-def worker_command(src,tmp,out,restore_sha=None,runtime=None,runtime_sha=None):
+def worker_command(src,tmp,out,restore_sha=None,runtime=None,runtime_sha=None,expected_plan_sha=None,model_receipt_sha=None):
     args=[sys.executable,str(src/"gpu_worker.py"),"--runtime",str(runtime if runtime is not None else tmp/"runtime"),
           "--model",str(read_json(tmp/"model-path.json")["path"]),
           "--model-receipt",str(tmp/"model-receipt.json"),"--out",str(out),"--max-chunks","1"]
     if runtime_sha is not None:args+=["--runtime-sha",runtime_sha]
+    if expected_plan_sha is not None:args+=["--expected-plan-sha",expected_plan_sha]
+    if model_receipt_sha is not None:args+=["--model-receipt-sha",model_receipt_sha]
     if restore_sha is not None:
         args+=["--restore",str(tmp/"verified-resume"),"--restore-sha",restore_sha]
     return args
 
-def execute_pipeline(tmp,out,restore_sha=None,runtime=None,runtime_sha=None):
+def execute_pipeline(tmp,out,restore_sha=None,runtime=None,runtime_sha=None,expected_plan_sha=None,model_receipt_sha=None):
     started=time.monotonic()
     require(runtime is not None and runtime_sha is not None,"PREPARED_RUNTIME_REQUIRED")
+    require(all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) for x in (expected_plan_sha,model_receipt_sha)),"JOB_PINS_REQUIRED")
     if restore_sha is not None:
         require(re.fullmatch(r"[0-9a-f]{64}",restore_sha) and digest(inventory(tmp/"verified-resume"))==restore_sha,"RESTORE_DIGEST")
     require(Path("/dev/nvidia0").exists() and Path("/dev/nvidia1").exists(),"T4_ALLOCATION_REQUIRED")
@@ -71,9 +74,10 @@ def execute_pipeline(tmp,out,restore_sha=None,runtime=None,runtime_sha=None):
     env=dict(os.environ,PYTHONPATH=str(runtime/"overlay"),PYTHONDONTWRITEBYTECODE="1")
     stage_start=time.monotonic()
     subprocess.run([sys.executable,str(src/"model_fetch.py"),str(tmp/"hf-cache"),str(receipt),str(tmp/"model-path.json")],check=True,timeout=stage_budget("model",started),env=env)
+    require(digest(read_json(receipt))==model_receipt_sha,"EXPECTED_MODEL_RECEIPT_MISMATCH")
     print("STAGE_SECONDS model",time.monotonic()-stage_start,flush=True)
     stage_start=time.monotonic()
-    subprocess.run(worker_command(src,tmp,out,restore_sha,runtime,runtime_sha),check=True,timeout=stage_budget("worker",started),env=env)
+    subprocess.run(worker_command(src,tmp,out,restore_sha,runtime,runtime_sha,expected_plan_sha,model_receipt_sha),check=True,timeout=stage_budget("worker",started),env=env)
     print("STAGE_SECONDS worker",time.monotonic()-stage_start,flush=True)
 def export_checkpoint(out,target,e):
     """Export a verified voice-only or audio checkpoint; always attempt receipt."""
@@ -99,20 +103,21 @@ def export_checkpoint(out,target,e):
         write_json(target/"supervisor-receipt.json",e)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--mode",choices=("audit","worker","public-gpu"),default="audit");p.add_argument("--tmp");p.add_argument("--out");p.add_argument("--resume-source");p.add_argument("--resume-plan-sha");p.add_argument("--resume-archive-sha");p.add_argument("--restore-sha");p.add_argument("--runtime-source");p.add_argument("--runtime-sha")
+    p=argparse.ArgumentParser();p.add_argument("--mode",choices=("audit","worker","public-gpu"),default="audit");p.add_argument("--tmp");p.add_argument("--out");p.add_argument("--resume-source");p.add_argument("--resume-plan-sha");p.add_argument("--resume-archive-sha");p.add_argument("--restore-sha");p.add_argument("--runtime-source");p.add_argument("--runtime-sha");p.add_argument("--expected-plan-sha");p.add_argument("--model-receipt-sha")
     a=p.parse_args()
     if a.mode=="audit":
         print("V04_AUDIT",json.dumps(contract(),sort_keys=True));return
     if a.mode=="worker":
         require(os.environ.get("AUDIOBOOK_PUBLIC_GPU_ENTRY")=="reviewed-controller-only","SUBMISSION_DISABLED")
         require(a.tmp and a.out,"WORKER_PATHS")
-        require(not any((a.resume_source,a.resume_plan_sha,a.resume_archive_sha,a.runtime_source)),"WORKER_RESUME_ARGUMENTS")
+        require(not any((a.resume_source,a.resume_plan_sha,a.resume_archive_sha)),"WORKER_RESUME_ARGUMENTS")
         require(a.runtime_source and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,100}",a.runtime_source),"RUNTIME_SOURCE")
-        execute_pipeline(Path(a.tmp),Path(a.out),a.restore_sha,Path("/kaggle/input")/a.runtime_source,a.runtime_sha);return
+        execute_pipeline(Path(a.tmp),Path(a.out),a.restore_sha,Path("/kaggle/input")/a.runtime_source,a.runtime_sha,a.expected_plan_sha,a.model_receipt_sha);return
     require(os.environ.get("AUDIOBOOK_PUBLIC_GPU_ENTRY")=="reviewed-controller-only","SUBMISSION_DISABLED")
     require(Path("/kaggle/working").is_dir(),"KAGGLE_REQUIRED")
     require(a.restore_sha is None,"SUPERVISOR_RESTORE_ARGUMENT")
     require(a.runtime_source and a.runtime_sha and re.fullmatch(r"[0-9a-f]{64}",a.runtime_sha),"PREPARED_RUNTIME_REQUIRED")
+    require(all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) for x in (a.expected_plan_sha,a.model_receipt_sha)),"JOB_PINS_REQUIRED")
     target=Path("/kaggle/working")
     # Persist only small checkpoint staging; never persist weights/wheelhouse.
     # A provider hard kill may still prevent output publication.
@@ -124,7 +129,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="qwen-v04-",dir="/tmp") as d:
         try:
             restore_sha,prior_count=prepare_resume(Path("/kaggle/input"),Path(d),a.resume_source,a.resume_plan_sha,a.resume_archive_sha)
-            argv=[sys.executable,__file__,"--mode","worker","--tmp",d,"--out",str(out),"--runtime-source",a.runtime_source,"--runtime-sha",a.runtime_sha]
+            argv=[sys.executable,__file__,"--mode","worker","--tmp",d,"--out",str(out),"--runtime-source",a.runtime_source,"--runtime-sha",a.runtime_sha,"--expected-plan-sha",a.expected_plan_sha,"--model-receipt-sha",a.model_receipt_sha]
             if restore_sha is not None:argv+=["--restore-sha",restore_sha]
             e=supervise(argv,out,CHILD_TIMEOUT)
         except Exception as exc:

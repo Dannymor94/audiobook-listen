@@ -77,6 +77,46 @@ class Integration(unittest.TestCase):
             self.assertEqual(prepare_resume(inputs,root,runtime_source="runtime"),(None,0))
             (inputs/"extra").mkdir()
             with self.assertRaisesRegex(ValueError,"NO_INPUTS"):prepare_resume(inputs,root,runtime_source="runtime")
+    def _spec(self):
+        return {"scope":"public_fixture","account":"demo","slug":"audiobook-public-v04-test",
+                "runtime":{"dataset":"demo/runtime","mount":"runtime","manifest_sha256":"a"*64},
+                "resume":None,"expected_plan_sha256":"b"*64,"model_receipt_sha256":"c"*64}
+    def test_candidate_package_bound_to_reservation(self):
+        from api_plan import prepare_candidate
+        from core import digest,read_json
+        import hashlib
+        root=Path(__file__).parent;s=self._spec()
+        code=build(root,s)
+        self.assertEqual(code,build(root,s));self.assertNotEqual(code,build(root))
+        r={"state":"SUBMITTING","account":s["account"],"slug":s["slug"],"data_class":"public_fixture",
+           "plan_sha256":digest(s),"code_sha256":hashlib.sha256(code.encode()).hexdigest(),
+           "model_sha256":s["model_receipt_sha256"],"accelerator":"NvidiaTeslaT4",
+           "max_gpu_count":2,"timeout_seconds":600,"reserved_seconds":1200,"ledger_tip":"d"*64}
+        with tempfile.TemporaryDirectory() as d:
+            folder=Path(d)/"job"
+            with self.assertRaisesRegex(ValueError,"RESERVATION_UNVERIFIED"):
+                prepare_candidate(folder,s,r,root,lambda r:False)
+            self.assertFalse(folder.exists())
+            with self.assertRaisesRegex(ValueError,"RESERVATION_PACKAGE_MISMATCH"):
+                prepare_candidate(folder,s,dict(r,code_sha256="e"*64),root,lambda r:True)
+            result=prepare_candidate(folder,s,r,root,lambda r:True)
+            self.assertFalse(result["execution_enabled"])
+            self.assertEqual(read_json(folder/"kernel-metadata.json")["dataset_sources"],["demo/runtime"])
+            env=dict(os.environ);env.pop("AUDIOBOOK_PUBLIC_GPU_ENTRY",None)
+            p=subprocess.run([sys.executable,str(folder/"pilot.py")],env=env,capture_output=True,text=True,timeout=10)
+            self.assertNotEqual(p.returncode,0);self.assertIn("SUBMISSION_DISABLED",p.stderr)
+    def test_job_spec_rejects_unpinned_resume(self):
+        from job_spec import validate_spec
+        s=self._spec();s["resume"]={"dataset":"demo/old","mount":"old","plan_sha256":"f"*64,"archive_sha256":"e"*64}
+        with self.assertRaisesRegex(ValueError,"RESUME_PINS"):validate_spec(s)
+    def test_worker_accepts_runtime_arg_but_requires_pins(self):
+        from unittest.mock import patch
+        from launch import main
+        argv=["launch.py","--mode","worker","--tmp","/tmp/a","--out","/tmp/b",
+              "--runtime-source","runtime","--runtime-sha","a"*64,"--expected-plan-sha","b"*64,"--model-receipt-sha","c"*64]
+        with patch.object(sys,"argv",argv),patch.dict(os.environ,{"AUDIOBOOK_PUBLIC_GPU_ENTRY":"reviewed-controller-only"}),patch("launch.execute_pipeline") as run:
+            main()
+            run.assert_called_once_with(Path("/tmp/a"),Path("/tmp/b"),None,Path("/kaggle/input/runtime"),"a"*64,"b"*64,"c"*64)
     def test_contract(self):
         c=contract();self.assertEqual(c["gpu_count"],2);self.assertEqual(c["worker_gpu_count"],1)
         self.assertLess(c["child_timeout"],c["provider_timeout"]);self.assertFalse(c["release_ready"])
