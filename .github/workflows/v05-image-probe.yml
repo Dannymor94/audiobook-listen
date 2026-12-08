@@ -1,0 +1,39 @@
+name: V05 immutable GPU image metadata probe
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/v05-image-probe.yml']
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect immutable OCI manifest only (no image pull)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          digest="sha256:151618ddd491958a87b4badd21e5e9fb646f408ad4582dcdde1c331f53864d71"
+          for name in ("gcr.io/kaggle-private-byod/python","gcr.io/kaggle-gpu-images/python"):
+              try:
+                  r=subprocess.run(["docker","buildx","imagetools","inspect","--raw",name+"@"+digest],capture_output=True,timeout=35)
+                  if r.returncode:
+                      print("REGISTRY_METADATA_UNAVAILABLE",name,flush=True)
+                      continue
+                  raw=r.stdout
+                  # CLI can append a trailing newline; verify only exact bytes or that single newline removal.
+                  if hashlib.sha256(raw).hexdigest()!=digest[7:] and raw.endswith(b"\n"):raw=raw[:-1]
+                  if hashlib.sha256(raw).hexdigest()!=digest[7:]:
+                      print("REGISTRY_DIGEST_MISMATCH",name,flush=True);continue
+                  m=json.loads(raw)
+                  print("REGISTRY_MANIFEST_VERIFIED",name,digest,"media_type",m.get("mediaType"),"compressed_layer_bytes",sum(x.get("size",0) for x in m.get("layers",[])),flush=True)
+                  print("IMAGE_ROLLOUT_AND_ABI_UNVERIFIED",flush=True)
+                  break
+              except (subprocess.TimeoutExpired,ValueError,OSError) as exc:
+                  print("REGISTRY_PROBE_FAILED",name,type(exc).__name__,flush=True)
+          else:
+              raise SystemExit("NO_VERIFIED_REGISTRY_MANIFEST")
+          PY
