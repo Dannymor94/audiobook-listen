@@ -117,6 +117,33 @@ class Integration(unittest.TestCase):
         with patch.object(sys,"argv",argv),patch.dict(os.environ,{"AUDIOBOOK_PUBLIC_GPU_ENTRY":"reviewed-controller-only"}),patch("launch.execute_pipeline") as run:
             main()
             run.assert_called_once_with(Path("/tmp/a"),Path("/tmp/b"),None,Path("/kaggle/input/runtime"),"a"*64,"b"*64,"c"*64)
+    def test_pipeline_stage_failures_never_advance(self):
+        from unittest.mock import patch
+        from launch import execute_pipeline
+        from core import write_json,digest
+        from subprocess import TimeoutExpired
+        for fail,expected in [("runtime_bundle.py",["runtime_bundle.py"]),
+                              ("model_fetch.py",["runtime_bundle.py","model_fetch.py"]),
+                              ("receipt",["runtime_bundle.py","model_fetch.py"]),
+                              ("gpu_worker.py",["runtime_bundle.py","model_fetch.py","gpu_worker.py"])]:
+            with self.subTest(fail=fail),tempfile.TemporaryDirectory() as d:
+                tmp=Path(d);runtime=tmp/"runtime";runtime.mkdir();calls=[]
+                receipt={"model":"public-fixture"}
+                def run(argv,**kw):
+                    name=Path(argv[1]).name;calls.append(name)
+                    if name==fail:raise TimeoutExpired(argv,kw["timeout"])
+                    if name=="model_fetch.py":
+                        write_json(tmp/"model-receipt.json",receipt if fail!="receipt" else {"model":"wrong"})
+                        write_json(tmp/"model-path.json",{"path":"/tmp/fixture-model"})
+                original=Path.exists
+                def exists(p):
+                    if str(p) in ("/dev/nvidia0","/dev/nvidia1"):return True
+                    return original(p)
+                with patch.object(Path,"exists",exists),patch("launch.subprocess.run",side_effect=run),patch.dict(os.environ):
+                    with self.assertRaises((TimeoutExpired,ValueError)):
+                        execute_pipeline(tmp,tmp/"out",None,runtime,"a"*64,"b"*64,digest(receipt))
+                self.assertEqual(calls,expected)
+                self.assertFalse((tmp/"out").exists())
     def test_contract(self):
         c=contract();self.assertEqual(c["gpu_count"],2);self.assertEqual(c["worker_gpu_count"],1)
         self.assertLess(c["child_timeout"],c["provider_timeout"]);self.assertFalse(c["release_ready"])
