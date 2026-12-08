@@ -3,6 +3,44 @@ from pathlib import Path
 from build_script import build
 from launch import contract
 class Integration(unittest.TestCase):
+    def test_resume_public_fixture_and_worker_arguments(self):
+        from test_v04 import V04
+        from launch import prepare_resume,worker_command
+        from core import digest,inventory,sha,write_json
+        fixture=V04();fixture.setUp()
+        try:
+            root=fixture.root/"input";root.mkdir()
+            mount=fixture._download_fixture(root/"checkpoint-source")
+            tmp=fixture.root/"tmp";tmp.mkdir()
+            archive_sha=sha(mount/"checkpoint.zip")
+            tree_sha,count=prepare_resume(root,tmp,"checkpoint-source",digest(fixture.plan),archive_sha)
+            self.assertEqual(count,1)
+            self.assertEqual(tree_sha,digest(inventory(tmp/"verified-resume")))
+            write_json(tmp/"model-path.json",{"path":"/tmp/model"})
+            args=worker_command(Path(__file__).parent,tmp,tmp/"next",tree_sha)
+            self.assertEqual(args[-4:],["--restore",str(tmp/"verified-resume"),"--restore-sha",tree_sha])
+        finally:fixture.tearDown()
+    def test_resume_reject_unpinned_or_extra_inputs(self):
+        from test_v04 import V04
+        from launch import prepare_resume
+        from core import digest,sha
+        fixture=V04();fixture.setUp()
+        try:
+            root=fixture.root/"input";root.mkdir()
+            tmp=fixture.root/"tmp";tmp.mkdir()
+            self.assertEqual(prepare_resume(root,tmp),(None,0))
+            mount=fixture._download_fixture(root/"checkpoint-source")
+            with self.assertRaisesRegex(ValueError,"NO_INPUTS"):
+                prepare_resume(root,tmp)
+            with self.assertRaisesRegex(ValueError,"RESUME_PINS_REQUIRED"):
+                prepare_resume(root,tmp,"checkpoint-source")
+            with self.assertRaisesRegex(ValueError,"RESUME_ARCHIVE_MISMATCH"):
+                prepare_resume(root,tmp,"checkpoint-source",digest(fixture.plan),"a"*64)
+            (root/"unexpected").mkdir()
+            with self.assertRaisesRegex(ValueError,"RESUME_INPUT_INVENTORY"):
+                prepare_resume(root,tmp,"checkpoint-source",digest(fixture.plan),sha(mount/"checkpoint.zip"))
+            self.assertFalse((tmp/"verified-resume").exists())
+        finally:fixture.tearDown()
     def test_contract(self):
         c=contract();self.assertEqual(c["gpu_count"],2);self.assertEqual(c["worker_gpu_count"],1)
         self.assertLess(c["child_timeout"],c["provider_timeout"]);self.assertFalse(c["release_ready"])
