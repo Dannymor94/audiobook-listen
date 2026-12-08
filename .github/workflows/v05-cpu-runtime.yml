@@ -1,0 +1,81 @@
+name: V05 real CPU runtime qualification
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths:
+      - '.github/workflows/v05-cpu-runtime.yml'
+permissions:
+  contents: read
+concurrency:
+  group: v05-public-cpu-runtime
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public CPU base only
+        run: |
+          set -euo pipefail
+          python -m pip install --retries 0 --timeout 30 --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0' 'torchaudio==2.8.0'
+          python -m pip install --retries 0 --timeout 30 'setuptools==80.9.0' 'wheel==0.45.1'
+          python -c "import torch,torchaudio; assert torch.version.cuda is None and not torch.cuda.is_available(); print('CPU_BASE',torch.__version__,torchaudio.__version__)"
+      - name: Build and verify actual public runtime
+        run: |
+          set -euo pipefail
+          cd lab/kaggle/v04
+          python gpu_prepare.py "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/public-runtime"
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          from core import sha,inventory,write_json
+          from runtime_bundle import verify_runtime
+          root=Path(os.environ["RUNNER_TEMP"])
+          src=root/"public-runtime"; dst=root/"relocated-runtime"
+          pin=sha(src/"runtime.json")
+          size=sum((src/k).stat().st_size for k in inventory(src))
+          assert size <= 1024**3, "RUNTIME_SIZE_CAP"
+          shutil.copytree(src,dst)
+          assert verify_runtime(dst,pin)==verify_runtime(src,pin)
+          assert inventory(src)==inventory(dst)
+          print("REAL_RUNTIME_RELOCATION_PASS",pin,"BYTES",size,flush=True)
+          write_json(root/"runtime-evidence.json",{"scope":"public_fixture","manifest_sha256":pin,"bytes":size,"cpu_base_only":True,"gpu_qualified":False})
+          PY
+      - name: Actual Qwen import and dependency closure (offline)
+        run: |
+          set -euo pipefail
+          cd lab/kaggle/v04
+          PYTHONPATH="$RUNNER_TEMP/relocated-runtime/overlay" python - <<'PY'
+          import torch,torchaudio,numpy,soundfile
+          from qwen_tts import Qwen3TTSModel
+          from dependency_inventory import closure
+          import importlib.metadata as im
+          assert torch.version.cuda is None
+          assert im.version("qwen-tts")=="0.1.1"
+          assert im.version("transformers")=="4.57.3"
+          print("REAL_QWEN_CPU_IMPORT_PASS",Qwen3TTSModel.__name__,closure(),flush=True)
+          PY
+      - name: Preserve small public evidence (not weights or runtime)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v05-cpu-runtime-evidence
+          path: |
+            ${{ runner.temp }}/runtime-evidence.json
+            ${{ runner.temp }}/public-runtime/runtime.json
+            ${{ runner.temp }}/public-runtime/requirements.lock
+          retention-days: 7
+          if-no-files-found: warn

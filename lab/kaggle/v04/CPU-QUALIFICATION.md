@@ -1,0 +1,3 @@
+# V05 CPU qualification
+
+First real dependency build on GitHub-hosted Ubuntu CPU, separate from the Kaggle GPU base image. The test deliberately uses CPU-only torch and torchaudio 2.8.0, Python 3.12. It does not claim that a CPU image can be mounted on a T4 image. Runtime ABI and base-version checks must remain strict. No model weight download, synthesis, provider credentials or private inputs. Only the small public manifest and lock evidence are exported, not the dependency payload. A subsequent Kaggle-specific CPU preparation requires the exact target GPU base ABI and dependency inventory; do not weaken checks or replace CUDA stack. Workflow runs only when its own definition changes to avoid repeated heavy installs on routine commits. No paid resources requested.
