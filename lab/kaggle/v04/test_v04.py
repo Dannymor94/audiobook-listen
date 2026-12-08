@@ -72,6 +72,29 @@ class V04(unittest.TestCase):
         self.assertEqual(verify(p,e)["config.json"]["sha256"],sha(f))
         f.write_text("[]")
         with self.assertRaises(ValueError):verify(p,e)
+    def test_predict_model_receipt_without_weight_download(self):
+        from types import SimpleNamespace
+        from model_fetch import predict_receipt,receipt_for
+        names=["config.json","model.safetensors","speech_tokenizer/model.safetensors"]+[f"small-{i}.json" for i in range(8)]
+        raw=b"{}";blob=hashlib.sha1(b"blob 2\0"+raw).hexdigest()
+        rows=[];expected_files={};calls=[]
+        for name in names:
+            if name.endswith(".safetensors"):
+                rows.append(SimpleNamespace(rfilename=name,size=4*1024**3,lfs={"sha256":"a"*64},blob_id=None))
+                expected_files[name]={"size":4*1024**3,"sha256":"a"*64}
+            else:
+                rows.append(SimpleNamespace(rfilename=name,size=2,lfs=None,blob_id=blob))
+                expected_files[name]={"size":2,"sha256":hashlib.sha256(raw).hexdigest()}
+        info=SimpleNamespace(sha=REV,siblings=rows)
+        def read_small(name,size):
+            calls.append(name);return raw
+        self.assertEqual(predict_receipt(info,read_small),receipt_for(expected_files))
+        self.assertEqual(set(calls),set(names)-{"model.safetensors","speech_tokenizer/model.safetensors"})
+        with self.assertRaisesRegex(ValueError,"METADATA_GIT_BLOB_MISMATCH"):
+            predict_receipt(info,lambda n,s:b"[]")
+        rows[0].size=32*1024**2
+        with self.assertRaisesRegex(ValueError,"METADATA_READ_BOUND"):
+            predict_receipt(info,lambda n,s:self.fail("must reject before download"))
     def test_api_plan_no_execution(self):
         s=self.root/"script.py";s.write_text("print('synthetic')")
         r={"state":"SUBMITTING","account":"demo","slug":"audiobook-public-v04-a","data_class":"public_fixture","code_sha256":sha(s),"accelerator":"NvidiaTeslaT4","timeout_seconds":600,"reserved_seconds":1200,"ledger_tip":"a"*64}

@@ -38,6 +38,45 @@ def verify(root,items):
         require((h if e["kind"]=="sha256" else git_blob(p))==e["digest"],"MODEL_HASH")
         out[name]={"size":e["size"],"sha256":h}
     return out
+def receipt_for(files):
+    return {"model":MODEL,"revision":REV,"files":files,"source":"hf_pinned_revision","ephemeral":True}
+
+def predict_receipt(info,read_small):
+    """Derive the exact future receipt without downloading LFS assets.
+
+    Pinned Hugging Face metadata supplies LFS SHA-256 values. Small Git
+    blobs must be read and verified against their Git object IDs before
+    computing SHA-256. Actual worker still verifies all downloaded bytes.
+    """
+    items=expected(info)
+    limit=16*1024*1024
+    small=[(name,e) for name,e in items.items() if e["kind"]=="git_blob"]
+    require(all(e["size"]<=limit and not name.endswith(".safetensors") for name,e in small)
+            and sum(e["size"] for _,e in small)<=32*1024*1024,"METADATA_READ_BOUND")
+    out={}
+    for name,e in sorted(items.items()):
+        h=e["digest"]
+        if e["kind"]=="git_blob":
+            raw=read_small(name,e["size"])
+            require(type(raw) is bytes and len(raw)==e["size"],"METADATA_SIZE")
+            blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+            require(blob==h,"METADATA_GIT_BLOB_MISMATCH")
+            h=hashlib.sha256(raw).hexdigest()
+        out[name]={"size":e["size"],"sha256":h}
+    return receipt_for(out)
+
+def predict_public_receipt():
+    from huggingface_hub import HfApi
+    from urllib.parse import quote
+    from urllib.request import urlopen
+    info=HfApi(token=False).model_info(MODEL,revision=REV,files_metadata=True)
+    def read_small(name,size):
+        url=f"https://huggingface.co/{MODEL}/resolve/{REV}/{quote(name,safe='/')}"
+        with urlopen(url,timeout=30) as f:
+            require(f.geturl().startswith("https://"),"METADATA_HTTPS_REQUIRED")
+            return f.read(size+1)
+    return predict_receipt(info,read_small)
+
 def fetch(cache,receipt):
     from huggingface_hub import HfApi,snapshot_download
     info=HfApi(token=False).model_info(MODEL,revision=REV,files_metadata=True)
@@ -45,7 +84,7 @@ def fetch(cache,receipt):
     root=Path(snapshot_download(MODEL,revision=REV,allow_patterns=sorted(items),cache_dir=str(cache),token=False,max_workers=2))
     require(root.name==REV,"MODEL_REVISION")
     files=verify(root,items)
-    write_json(receipt,{"model":MODEL,"revision":REV,"files":files,"source":"hf_pinned_revision","ephemeral":True})
+    write_json(receipt,receipt_for(files))
     return root
 
 if __name__=="__main__":
