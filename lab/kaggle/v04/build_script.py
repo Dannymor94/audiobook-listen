@@ -1,7 +1,7 @@
 """Build a deterministic single Kaggle script. Audit-only default; no live submission."""
 import json,sys,hashlib
 from pathlib import Path
-MODULES=("core.py","checkpoint.py","supervisor.py","gpu_environment.py","dependency_inventory.py","model_fetch.py","gpu_prepare.py","gpu_worker.py","launch.py","api_plan.py")
+MODULES=("core.py","checkpoint.py","supervisor.py","gpu_environment.py","dependency_inventory.py","model_fetch.py","gpu_prepare.py","gpu_worker.py","launch.py","api_plan.py","runtime_bundle.py")
 def build(root):
     sources={n:(Path(root)/n).read_text() for n in MODULES}
     payload=json.dumps(sources,sort_keys=True,ensure_ascii=True,separators=(",",":"))

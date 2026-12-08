@@ -3,6 +3,7 @@ import sys,os,shutil,subprocess,platform,importlib.metadata as im
 from pathlib import Path
 from urllib.parse import urlparse
 from core import *
+from runtime_bundle import abi,export_runtime
 def ensure_speaker(which=shutil.which,run=subprocess.run,euid=os.geteuid):
     speaker=which("espeak-ng") or which("espeak")
     if speaker and which("sox"):return speaker
@@ -53,9 +54,11 @@ def prepare(root):
         resolved[norm]=v
     (root/"requirements.lock").write_text("\n".join(sorted(lock))+"\n")
     overlay=root/"overlay";overlay.mkdir()
-    if lock:subprocess.run([sys.executable,"-m","pip","install","--no-index","--find-links",str(wheelhouse),"--require-hashes","--no-deps","--target",str(overlay),"-r",str(root/"requirements.lock")],check=True,timeout=240)
-    receipt={"reference_sha256":sha(root/"reference.wav"),"ref_text_sha256":digest(REF_TEXT),"speaker":ref_info,"numpy":numpy_version,"overlay":inventory(overlay),"lock_sha256":sha(root/"requirements.lock"),"base":{k:im.version(k) for k in ("torch","torchaudio")}}
+    if lock:subprocess.run([sys.executable,"-m","pip","install","--no-index","--find-links",str(wheelhouse),"--require-hashes","--no-deps","--no-compile","--target",str(overlay),"-r",str(root/"requirements.lock")],check=True,timeout=240)
+    receipt={"scope":"public_fixture","abi":abi(),"reference_sha256":sha(root/"reference.wav"),"ref_text_sha256":digest(REF_TEXT),"speaker":ref_info,"numpy":numpy_version,"overlay":inventory(overlay),"lock_sha256":sha(root/"requirements.lock"),"base":{k:im.version(k) for k in ("torch","torchaudio")}}
     write_json(root/"runtime.json",receipt)
     return overlay
 if __name__=="__main__":
+    require(len(sys.argv)==3,"CPU_PREP_AND_EXPORT_PATHS_REQUIRED")
     prepare(Path(sys.argv[1]))
+    print("RUNTIME_MANIFEST_SHA256",export_runtime(Path(sys.argv[1]),Path(sys.argv[2])),flush=True)

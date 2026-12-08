@@ -41,6 +41,42 @@ class Integration(unittest.TestCase):
                 prepare_resume(root,tmp,"checkpoint-source",digest(fixture.plan),sha(mount/"checkpoint.zip"))
             self.assertFalse((tmp/"verified-resume").exists())
         finally:fixture.tearDown()
+    def test_frozen_runtime_identity(self):
+        from runtime_bundle import abi,verify_runtime
+        from core import write_json,sha,inventory,digest,REF_TEXT,numpy_pin
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/"overlay").mkdir();(root/"overlay"/"fixture.py").write_text("x=1")
+            (root/"reference.wav").write_bytes(b"synthetic");(root/"requirements.lock").write_text("fixture")
+            base={"torch":"fixture","torchaudio":"fixture"}
+            m={"scope":"public_fixture","abi":abi(),"base":base,"numpy":numpy_pin(sys.version_info),
+               "ref_text_sha256":digest(REF_TEXT),"reference_sha256":sha(root/"reference.wav"),
+               "lock_sha256":sha(root/"requirements.lock"),"overlay":inventory(root/"overlay")}
+            write_json(root/"runtime.json",m);pin=sha(root/"runtime.json")
+            kw={"base":base,"which":lambda n:"fixture"}
+            self.assertEqual(verify_runtime(root,pin,**kw),m)
+            import shutil
+            with tempfile.TemporaryDirectory() as other:
+                copy=Path(other)/"runtime";shutil.copytree(root,copy)
+                self.assertEqual(verify_runtime(copy,pin,**kw),m)
+                (copy/"overlay"/"fixture.py").write_text("x=2")
+                with self.assertRaisesRegex(ValueError,"RUNTIME_INVENTORY"):verify_runtime(copy,pin,**kw)
+            with self.assertRaisesRegex(ValueError,"RUNTIME_ABI"):verify_runtime(root,pin,actual_abi={},**kw)
+            with self.assertRaisesRegex(ValueError,"RUNTIME_MANIFEST_MISMATCH"):verify_runtime(root,"a"*64,**kw)
+            with self.assertRaisesRegex(ValueError,"SYSTEM_SOX_REQUIRED"):verify_runtime(root,pin,base=base,which=lambda n:None)
+    def test_stage_budget(self):
+        from launch import stage_budget,STAGE_CAPS,CHILD_TIMEOUT,PROVIDER_TIMEOUT
+        self.assertLessEqual(sum(STAGE_CAPS.values())+20,CHILD_TIMEOUT)
+        self.assertLess(CHILD_TIMEOUT,PROVIDER_TIMEOUT)
+        self.assertEqual(stage_budget("runtime",0,lambda:0),60)
+        self.assertEqual(stage_budget("worker",0,lambda:480),10)
+        with self.assertRaisesRegex(ValueError,"STAGE_BUDGET_EXHAUSTED"):stage_budget("worker",0,lambda:491)
+    def test_runtime_mount_only(self):
+        from launch import prepare_resume
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);inputs=root/"input";inputs.mkdir();(inputs/"runtime").mkdir()
+            self.assertEqual(prepare_resume(inputs,root,runtime_source="runtime"),(None,0))
+            (inputs/"extra").mkdir()
+            with self.assertRaisesRegex(ValueError,"NO_INPUTS"):prepare_resume(inputs,root,runtime_source="runtime")
     def test_contract(self):
         c=contract();self.assertEqual(c["gpu_count"],2);self.assertEqual(c["worker_gpu_count"],1)
         self.assertLess(c["child_timeout"],c["provider_timeout"]);self.assertFalse(c["release_ready"])
