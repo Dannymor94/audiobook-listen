@@ -20,6 +20,40 @@ class V04(unittest.TestCase):
         arc=self.root/"checkpoint.zip";r=pack(self.src,arc,self.plan)
         dst=self.root/"restored";unpack(arc,r,self.plan,dst)
         self.assertEqual(inventory(dst),inventory(self.src))
+    def test_voice_only_checkpoint_roundtrip(self):
+        shutil.rmtree(self.src/"0001")
+        arc=self.root/"checkpoint.zip";r=pack(self.src,arc,self.plan)
+        self.assertEqual(r["committed_chunks"],0)
+        self.assertEqual(r["voice_sha256"],sha(self.src/"voice/voice.pt"))
+        dst=self.root/"restored";unpack(arc,r,self.plan,dst)
+        self.assertEqual(scan(dst,self.plan),(r["voice_sha256"],{}))
+        self.assertEqual(inventory(dst),inventory(self.src))
+    def test_plan_without_voice_not_exported(self):
+        shutil.rmtree(self.src/"0001");shutil.rmtree(self.src/"voice")
+        with self.assertRaisesRegex(ValueError,"NO_COMMITTED_VOICE"):
+            pack(self.src,self.root/"checkpoint.zip",self.plan)
+        self.assertFalse((self.root/"checkpoint.zip").exists())
+    def test_failed_first_chunk_exports_voice(self):
+        from launch import export_checkpoint
+        shutil.rmtree(self.src/"0001")
+        target=self.root/"download";target.mkdir()
+        e=export_checkpoint(self.src,target,{"worker_state":"WORKER_FAILED","committed_chunks":0,"provider_stopped":False})
+        self.assertEqual(e["export_state"],"EXPORTED")
+        self.assertEqual(e["worker_state"],"WORKER_FAILED")
+        result=verify_download(target,digest(self.plan),self.root/"restored")
+        self.assertEqual(result["committed_chunks"],0)
+        self.assertEqual(sha(self.root/"restored/voice/voice.pt"),sha(self.src/"voice/voice.pt"))
+    def test_export_failure_preserves_receipt_and_source(self):
+        from launch import export_checkpoint
+        from unittest.mock import patch
+        target=self.root/"download";target.mkdir();original=inventory(self.src)
+        with patch("launch.pack",side_effect=OSError("fixture disk failure")):
+            with self.assertRaises(OSError):
+                export_checkpoint(self.src,target,{"worker_state":"WORKER_FAILED","committed_chunks":1,"provider_stopped":False})
+        self.assertEqual(inventory(self.src),original)
+        receipt=read_json(target/"supervisor-receipt.json")
+        self.assertEqual(receipt["export_state"],"EXPORT_FAILED")
+        self.assertFalse(receipt["provider_stopped"])
     def test_tampered_checkpoint(self):
         arc=self.root/"checkpoint.zip";r=pack(self.src,arc,self.plan)
         with arc.open("ab") as f:f.write(b"x")

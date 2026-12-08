@@ -20,6 +20,29 @@ def execute_pipeline(tmp,out):
     subprocess.run([sys.executable,str(src/"model_fetch.py"),str(tmp/"hf-cache"),str(receipt),str(tmp/"model-path.json")],check=True,timeout=120,env=env)
     model=read_json(tmp/"model-path.json")["path"]
     subprocess.run([sys.executable,str(src/"gpu_worker.py"),"--runtime",str(runtime),"--model",str(model),"--model-receipt",str(receipt),"--out",str(out),"--max-chunks","1"],check=True,timeout=300,env=env)
+def export_checkpoint(out,target,e):
+    """Export a verified voice-only or audio checkpoint; always attempt receipt."""
+    out,target=Path(out),Path(target)
+    e=dict(e);e["export_state"]="NO_CHECKPOINT"
+    try:
+        if out.is_dir():
+            plan=read_json(out/"plan/plan.json")
+            voice,done=scan(out,plan)
+            e["committed_chunks"]=len(done)
+            if voice is not None:
+                r=pack(out,target/"checkpoint.zip",plan)
+                write_json(target/"checkpoint-receipt.json",r)
+                write_json(target/"plan.json",plan)
+                e["export_state"]="EXPORTED"
+            else:e["export_state"]="NO_VOICE"
+        return e
+    except Exception as exc:
+        e["export_state"]="EXPORT_FAILED"
+        e["export_failure"]=type(exc).__name__
+        raise
+    finally:
+        write_json(target/"supervisor-receipt.json",e)
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--mode",choices=("audit","worker","public-gpu"),default="audit");p.add_argument("--tmp");p.add_argument("--out")
     a=p.parse_args()
@@ -32,14 +55,22 @@ def main():
     require(os.environ.get("AUDIOBOOK_PUBLIC_GPU_ENTRY")=="reviewed-controller-only","SUBMISSION_DISABLED")
     require(Path("/kaggle/working").is_dir(),"KAGGLE_REQUIRED")
     target=Path("/kaggle/working")
-    # Weights and wheelhouse outside persisted output.
+    # Persist only small checkpoint staging; never persist weights/wheelhouse.
+    # A provider hard kill may still prevent output publication.
+    names=("checkpoint.zip","checkpoint.part","checkpoint-receipt.json",
+           "supervisor-receipt.json","plan.json",".v04-recovery")
+    require(not any((target/n).exists() or (target/n).is_symlink() for n in names),"OUTPUT_TARGET_EXISTS")
+    recovery=target/".v04-recovery";recovery.mkdir()
+    out=recovery/"checkpoint"
     with tempfile.TemporaryDirectory(prefix="qwen-v04-",dir="/tmp") as d:
-        tmp=Path(d);out=tmp/"checkpoint"
-        e=supervise([sys.executable,__file__,"--mode","worker","--tmp",d,"--out",str(out)],out,510)
-        if e["committed_chunks"]:
-            plan=read_json(out/"plan/plan.json")
-            r=pack(out,target/"checkpoint.zip",plan)
-            write_json(target/"checkpoint-receipt.json",r);write_json(target/"plan.json",plan)
-        write_json(target/"supervisor-receipt.json",e)
-        require(e["worker_state"]=="WORKER_EXIT_OK" and e["committed_chunks"]==1,"PUBLIC_SMOKE_INCOMPLETE")
+        try:
+            e=supervise([sys.executable,__file__,"--mode","worker","--tmp",d,"--out",str(out)],out,510)
+        except Exception as exc:
+            e={"worker_state":"UNKNOWN","failure":type(exc).__name__,"provider_stopped":False,
+               "release_ready":False,"committed_chunks":0}
+        e=export_checkpoint(out,target,e)
+        if e["export_state"]=="EXPORTED":
+            shutil.rmtree(recovery);syncdir(target)
+        require(e["worker_state"]=="WORKER_EXIT_OK" and e["committed_chunks"]==1 and
+                e["export_state"]=="EXPORTED","PUBLIC_SMOKE_INCOMPLETE")
 if __name__=="__main__":main()

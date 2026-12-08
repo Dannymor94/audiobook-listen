@@ -6,8 +6,8 @@ MAX_BYTES=64*1024*1024
 def pack(src,out,plan):
     src,out=Path(src),Path(out)
     require(plan["scope"]=="public_fixture","PUBLIC_ONLY")
-    _,done=scan(src,plan)
-    require(bool(done),"NO_COMPLETED_CHUNKS")
+    voice,done=scan(src,plan)
+    require(voice is not None,"NO_COMMITTED_VOICE")
     original=inventory(src)
     files={k:v for k,v in original.items() if not k.startswith(".partial-")}
     require(sum((src/k).stat().st_size for k in files)<=MAX_BYTES,"CHECKPOINT_SIZE")
@@ -19,7 +19,7 @@ def pack(src,out,plan):
     require(inventory(src)==original,"SOURCE_CHANGED")
     verify_archive(tmp,files)
     os.replace(tmp,out);syncdir(out.parent)
-    return {"archive_sha256":sha(out),"files":files,"plan_sha256":digest(plan),"committed_chunks":len(done)}
+    return {"archive_sha256":sha(out),"files":files,"plan_sha256":digest(plan),"committed_chunks":len(done),"voice_sha256":voice}
 def verify_archive(path,files):
     with zipfile.ZipFile(path) as z:
         rows=z.infolist()
@@ -40,7 +40,8 @@ def unpack(archive,receipt,plan,dst):
             p=tmp/k;p.parent.mkdir(parents=True,exist_ok=True)
             with p.open("xb") as f:f.write(z.read(k));f.flush();os.fsync(f.fileno())
     require(inventory(tmp)==receipt["files"],"RESTORE_INVENTORY")
-    _,done=scan(tmp,plan)
+    voice,done=scan(tmp,plan)
+    require(voice is not None and receipt.get("voice_sha256",voice)==voice,"RESTORE_VOICE")
     require(len(done)==receipt["committed_chunks"],"RESTORE_COUNT")
     require(not dst.exists(),"RESTORE_TARGET_EXISTS")
     os.rename(tmp,dst);syncdir(dst.parent)
