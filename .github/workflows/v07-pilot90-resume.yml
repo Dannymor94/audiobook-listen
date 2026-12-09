@@ -1,0 +1,157 @@
+name: V07 resume public pilot from 17 verified takes
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths:
+      - '.github/workflows/v07-pilot90-resume.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v07-pilot90-raw
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-raw
+          run-id: 48352616389
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-raw
+      - name: Verify previous completed audio before model download
+        run: |
+          cd lab/kaggle/v04
+          python pilot90_resume.py "$RUNNER_TEMP/prior-raw" "$RUNNER_TEMP/preflight-restore"
+      - name: Install public CPU base only
+        run: |
+          set -euo pipefail
+          python -m pip install --retries 0 --timeout 30 --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0' 'torchaudio==2.8.0'
+          python -m pip install --retries 0 --timeout 30 'setuptools==80.9.0' 'wheel==0.45.1'
+          python -c "import torch,torchaudio; assert torch.version.cuda is None and not torch.cuda.is_available(); print('CPU_BASE',torch.__version__,torchaudio.__version__)"
+      - name: Validate experiment matrix
+        run: |
+          cd lab/kaggle/v04
+          python -m unittest test_pilot90 -v
+      - name: Build public CPU runtime
+        run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os,sys
+          from core import bounded
+          from pathlib import Path
+          r=Path(os.environ["RUNNER_TEMP"])
+          bounded([sys.executable,"gpu_prepare.py",str(r/"prepared"),str(r/"public-runtime")],300)
+          PY
+      - name: Download exact public model once (bounded, verified)
+        env:
+          HF_HUB_ETAG_TIMEOUT: '20'
+          HF_HUB_DOWNLOAD_TIMEOUT: '45'
+        run: |
+          cd lab/kaggle/v04
+          PYTHONPATH="$RUNNER_TEMP/public-runtime/overlay" python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          from core import bounded,digest,read_json
+          r=Path(os.environ["RUNNER_TEMP"])
+          bounded([sys.executable,"model_fetch.py",str(r/"model-cache"),str(r/"model-receipt.json"),str(r/"model-path.json")],420)
+          assert digest(read_json(r/"model-receipt.json"))=="c514869d2b14c055b0bb4d96dda045013437fdc0e8b12e6c720eeb3f8cb909de"
+          print("PUBLIC_MODEL_BYTES_VERIFIED",flush=True)
+          PY
+      - name: Resume only three missing public candidate takes (offline CPU)
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          from core import bounded,read_json
+          r=Path(os.environ["RUNNER_TEMP"])
+          bounded([sys.executable,"cpu_pilot90_resume_worker.py",str(r/"public-runtime"),read_json(r/"model-path.json")["path"],str(r/"model-receipt.json"),str(r/"pilot90-raw"),str(r/"prior-raw")],600)
+          PY
+      - name: Preserve 20 raw WAVs and comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v07-pilot90-raw
+          path: |
+            ${{ runner.temp }}/pilot90-raw/*.wav
+            ${{ runner.temp }}/pilot90-raw/*.json
+          retention-days: 7
+          if-no-files-found: warn
+  lexical:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '30'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-raw
+          path: ${{ runner.temp }}/pilot90-raw
+      - run: python -m pip install --retries 0 --timeout 30 faster-whisper==1.2.1 huggingface-hub==0.36.2 numpy==1.26.4 scipy==1.15.3
+      - name: Test decoder and prepare ASR
+        run: |
+          cd lab/kaggle/v04
+          python -m unittest test_lexical_qc -v
+          timeout 180s python lexical_qc.py prepare "$RUNNER_TEMP/asr-cache" "$RUNNER_TEMP/asr-receipt.json"
+      - name: Independent offline lexical QC (no reference prompt)
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          cd lab/kaggle/v04
+          timeout 420s python pilot90_qc.py "$RUNNER_TEMP/pilot90-raw" "$RUNNER_TEMP/asr-receipt.json" "$RUNNER_TEMP/pilot90-qc"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v07-pilot90-qc
+          path: ${{ runner.temp }}/pilot90-qc/pilot90-qc.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Build candidate preview with explicit unresolved flags
+        run: |
+          cd lab/kaggle/v04
+          python pilot90_select.py "$RUNNER_TEMP/pilot90-raw" "$RUNNER_TEMP/pilot90-qc" "$RUNNER_TEMP/pilot90-preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v07-pilot90-preview
+          path: ${{ runner.temp }}/pilot90-preview/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Plan targeted repair only if lexical mismatches remain
+        run: |
+          cd lab/kaggle/v04
+          python pilot90_repair_plan.py "$RUNNER_TEMP/pilot90-raw" "$RUNNER_TEMP/pilot90-qc" "$RUNNER_TEMP/pilot90-preview" "$RUNNER_TEMP/repair-plan.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v07-pilot90-repair-plan
+          path: ${{ runner.temp }}/repair-plan.json
+          retention-days: 7
+          if-no-files-found: error
