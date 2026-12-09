@@ -30,7 +30,11 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/smoke
       - name: Install CPU ASR
-        run: python -m pip install --retries 0 --timeout 30 faster-whisper==1.2.1 huggingface-hub==0.36.2
+        run: python -m pip install --retries 0 --timeout 30 faster-whisper==1.2.1 huggingface-hub==0.36.2 numpy==1.26.4 scipy==1.15.3
+      - name: Test PCM decode and lexical metrics
+        run: |
+          cd lab/kaggle/v04
+          python -m unittest test_lexical_qc -v
       - name: Verify and prepare public ASR weights
         run: |
           cd lab/kaggle/v04
@@ -41,8 +45,6 @@ jobs:
           run-id: 48142560605
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/stress
-      - name: Verify FFmpeg is installed
-        run: ffmpeg -version | head -n 1
       - name: Independent offline ASR without reference text or prompt
         env:
           HF_HUB_OFFLINE: '1'

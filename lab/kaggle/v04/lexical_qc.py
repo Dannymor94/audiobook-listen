@@ -1,5 +1,5 @@
 """Independent lexical QC of exact public CPU artifacts. No stress claim."""
-import json,re,sys,os,unicodedata,subprocess
+import json,re,sys,os,unicodedata,wave
 from pathlib import Path
 from difflib import SequenceMatcher
 from core import require,sha,read_json,write_json,verify_wav
@@ -68,15 +68,16 @@ def prepare_asr(cache,receipt):
         files[name]=h
     write_json(receipt,{"model":ASR,"revision":info.sha,"files":files,"root":str(root)})
 def decode_pcm(p):
-    """Known verified mono PCM16/24k input; bypass incompatible PyAV path."""
+    """Verified mono PCM16/24k; polyphase anti-aliasing, no external decoder."""
     import numpy as np
+    from scipy.signal import resample_poly
     frames=verify_wav(p)
     require(2400<=frames<=24000*30,"AUDIO_LENGTH_BOUND")
-    r=subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(p),
-                      "-ac","1","-ar","16000","-f","f32le","pipe:1"],
-                     capture_output=True,check=True,timeout=15)
-    require(len(r.stdout)%4==0,"PCM_ALIGNMENT")
-    a=np.frombuffer(r.stdout,dtype="<f4").copy()
+    with wave.open(str(p),"rb") as f:
+        raw=f.readframes(frames)
+    require(len(raw)==frames*2,"PCM_LENGTH")
+    a=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768.0
+    a=resample_poly(a,2,3).astype(np.float32)
     require(abs(a.size-round(frames*2/3))<=1 and np.isfinite(a).all(),"RESAMPLE_CONTRACT")
     return a
 def run(smoke,stress,receipt,out):
