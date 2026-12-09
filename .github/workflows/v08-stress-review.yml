@@ -1,0 +1,62 @@
+name: V08 compact stress listening review
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/v08-stress-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd lab/kaggle/v04
+          python -m unittest test_stress_review_pack -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-raw
+          run-id: 48386244584
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-qc
+          run-id: 48386244584
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qc
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-retry-raw
+          run-id: 48387711507
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/retry
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-retry-qc
+          run-id: 48389679887
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/retryqc
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-retry-preview
+          run-id: 48389679887
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/final
+      - name: Build exact PCM context excerpts with full preview verification
+        run: |
+          cd lab/kaggle/v04
+          python stress_review_pack.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/qc" "$RUNNER_TEMP/retry" "$RUNNER_TEMP/retryqc" "$RUNNER_TEMP/final" "$RUNNER_TEMP/stress-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v08-stress-review
+          path: ${{ runner.temp }}/stress-review/
+          retention-days: 7
+          if-no-files-found: error
