@@ -1,0 +1,21 @@
+name: V07 repair planner preflight
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/v07-repair-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd lab/kaggle/v04
+          python -m unittest test_pilot90 test_pilot90_repair_plan -v
