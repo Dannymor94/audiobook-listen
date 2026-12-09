@@ -35,25 +35,14 @@ jobs:
         run: |
           cd lab/kaggle/v04
           timeout 180s python lexical_qc.py prepare "$RUNNER_TEMP/asr-cache" "$RUNNER_TEMP/asr-receipt.json"
-      - name: Confirm exact stress run completed (bounded observation only)
-        id: stress
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in $(seq 1 24); do
-            state=$(gh run view 48142560605 --repo "$GITHUB_REPOSITORY" --json status,conclusion --jq '.status + ":" + .conclusion')
-            if [ "$state" = "completed:success" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-            if [[ "$state" == completed:* ]]; then break; fi
-            sleep 10
-          done
-          echo "ready=false" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
-        if: steps.stress.outputs.ready == 'true'
         with:
           name: v06-public-cpu-stress
           run-id: 48142560605
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/stress
+      - name: Verify FFmpeg is installed
+        run: ffmpeg -version | head -n 1
       - name: Independent offline ASR without reference text or prompt
         env:
           HF_HUB_OFFLINE: '1'
