@@ -1,0 +1,30 @@
+name: Meter2 research head safe-loading preflight
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/meter2-head-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --retries 0 --timeout 30 --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+      - run: timeout 120s python lab/kaggle/v04/meter2_head_preflight.py "$RUNNER_TEMP/meter2-head"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meter2-head-preflight
+          path: ${{ runner.temp }}/meter2-head/receipt.json
+          if-no-files-found: error
+          retention-days: 7
