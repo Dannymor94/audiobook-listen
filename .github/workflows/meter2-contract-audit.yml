@@ -1,0 +1,22 @@
+name: Meter2 inspect loading and alignment contracts
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/meter2-contract-audit.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 lab/kaggle/v04/meter2_contract_audit.py "$RUNNER_TEMP/meter2-contract"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meter2-contract-audit
+          path: ${{ runner.temp }}/meter2-contract/
+          if-no-files-found: error
+          retention-days: 7
