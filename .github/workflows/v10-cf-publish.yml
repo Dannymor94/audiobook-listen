@@ -37,6 +37,18 @@ jobs:
           run-id: 48629726664
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/cf-raw
+      - name: Locate exact artifact subdirectory
+        run: |
+          python3 - <<'PY'
+          import os,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"cf-raw"
+          candidates=list(root.rglob("evidence.json"))
+          assert len(candidates)==1, "EVIDENCE_MISSING_OR_AMBIGUOUS"
+          d=candidates[0].parent
+          assert all((d/f"{i:02}-cf-acute.wav").is_file() and (d/f"{i:02}-cf-acute.json").is_file() for i in range(1,7))
+          with open(os.environ["GITHUB_ENV"],"a") as f:f.write("CF_RAW_DIR="+str(d)+"\n")
+          print("CF_ARTIFACT_LAYOUT_VERIFIED")
+          PY
       - run: python -m pip install --retries 0 --timeout 30 faster-whisper==1.2.1 huggingface-hub==0.36.2 numpy==1.26.4 scipy==1.15.3
       - name: Fetch and verify public ASR weights
         run: |
@@ -47,7 +59,7 @@ jobs:
           HF_HUB_OFFLINE: '1'
         run: |
           cd source/lab/kaggle/v04
-          timeout 420s python stress_cf_qc.py "$RUNNER_TEMP/cf-raw" "$RUNNER_TEMP/asr-receipt.json" stress-cf-v10-pins.json "$GITHUB_WORKSPACE/results/tests/v10-cf/48629726664"
+          timeout 420s python stress_cf_qc.py "$CF_RAW_DIR" "$RUNNER_TEMP/asr-receipt.json" stress-cf-v10-pins.json "$GITHUB_WORKSPACE/results/tests/v10-cf/48629726664"
       - name: Publish only six original public WAVs and manifest
         run: |
           cd results

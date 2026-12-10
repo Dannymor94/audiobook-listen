@@ -13,6 +13,7 @@ def main(raw,receipt,pins,out):
     ev=read_json(raw/"evidence.json")
     require(ev["scope"]=="public_fixture" and ev["device"]=="cpu" and ev["research_only"] is True and ev["pronunciation_verified"] is False,"SCOPE")
     require(ev["cases"]==pin["rows"],"EVIDENCE_PIN")
+    for name,row in rows.items():require(read_json(raw/(name+".json"))==row,"PER_CASE_EVIDENCE_PIN")
     from faster_whisper import WhisperModel
     r=read_json(receipt)
     require(os.environ.get("HF_HUB_OFFLINE")=="1" and r["model"]==ASR,"ASR_OFFLINE")
