@@ -88,13 +88,52 @@ jobs:
           r=Path(os.environ["RUNNER_TEMP"])
           bounded([sys.executable,"stress_cf_v11_cpu.py",str(r/"public-runtime"),read_json(r/"cf-path.json")["path"],str(r/"cf-receipt.json"),str(r/"v11-raw")],1200)
           PY
+      - name: Verify all 14 output files before upload
+        run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from core import read_json,sha,verify_wav
+          from stress_cf_v11_cases import CASES
+          d=Path(os.environ["RUNNER_TEMP"])/"v11-raw"
+          e=read_json(d/"evidence.json")
+          assert e["scope"]=="public_fixture" and e["research_only"] is True
+          assert len(e["cases"])==14
+          rows={r["id"]:r for r in e["cases"]}
+          assert set(rows)=={r[0] for r in CASES}
+          assert {p.name for p in d.iterdir()}=={"evidence.json"}|{name+ext for name in rows for ext in (".wav",".json")}
+          for name,text,expected,stress,seed in CASES:
+              r=rows[name]
+              assert r==read_json(d/(name+".json"))
+              assert (r["text"],r["expected_text"],r["expected_stress"],r["seed"])==(text,expected,stress,seed)
+              p=d/(name+".wav")
+              assert sha(p)==r["audio_sha256"] and verify_wav(p)/24000==r["audio_seconds"]
+          print("V11_EXPORT_VERIFIED",len(rows),sum(p.stat().st_size for p in d.glob("*.wav")))
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: v11-stress-cf-research
           path: |
-            ${{ runner.temp }}/cf-raw/*.wav
-            ${{ runner.temp }}/cf-raw/*.json
+            ${{ runner.temp }}/v11-raw/*.wav
+            ${{ runner.temp }}/v11-raw/*.json
             ${{ runner.temp }}/cf-receipt.json
           retention-days: 7
-          if-no-files-found: warn
+          if-no-files-found: error
+      - name: Verify uploaded artifact from exact run
+        uses: actions/download-artifact@v4
+        with:
+          name: v11-stress-cf-research
+          path: ${{ runner.temp }}/v11-roundtrip
+      - name: Confirm every WAV survived artifact transport
+        run: |
+          python - <<'PY'
+          import os,pathlib,hashlib
+          r=pathlib.Path(os.environ["RUNNER_TEMP"])
+          src=r/"v11-raw"
+          dst=r/"v11-roundtrip"/"v11-raw"
+          def manifest(d):
+              return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file()}
+          assert len(manifest(src))==29 and manifest(src)==manifest(dst)
+          print("V11_ARTIFACT_ROUNDTRIP_PASS",14)
+          PY
