@@ -1,0 +1,42 @@
+{
+  "test": "V09-existing",
+  "source_run": 48386244584,
+  "ratings": [
+    {
+      "group": 1,
+      "label": "A",
+      "sha256": "7f4b3829c4b5813ba4f5a37743af1cad4c93b2dfdfe0704b8c55a7a8cf808524",
+      "rating": "wrong"
+    },
+    {
+      "group": 1,
+      "label": "B",
+      "sha256": "c07e83181f839667f0bf73fd2352937f302563c6e18e9458df4121643c81b81f",
+      "rating": "wrong"
+    },
+    {
+      "group": 4,
+      "label": "A",
+      "sha256": "88d7c52d1dfef62ad6ca4fbb25bdb55959091ad3e6187ff35a17567d5f286a8e",
+      "rating": "wrong"
+    },
+    {
+      "group": 4,
+      "label": "B",
+      "sha256": "925d4fb76add54da199e247a424ae8b3ff01e9a1e48b6513627b55bc358c5b87",
+      "rating": "correct"
+    },
+    {
+      "group": 5,
+      "label": "A",
+      "sha256": "01d77463e60c7a04734f60ff1bc3087b03908c30901d741609c3f4750557d6c1",
+      "rating": "wrong"
+    },
+    {
+      "group": 5,
+      "label": "B",
+      "sha256": "b66c0b495bef933f870f9ffa0213aa397609bacb57ec5caac454d88d1c4742c3",
+      "rating": "wrong"
+    }
+  ]
+}
