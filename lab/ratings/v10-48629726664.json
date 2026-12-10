@@ -1,0 +1,36 @@
+{
+  "test": "V10-CF",
+  "source_run": 48629726664,
+  "ratings": [
+    {
+      "id": 1,
+      "sha256": "ef00ed26e078ccc6736fc14a16aebf10fd7c9b9c0f347137e898bd1c2fa6d6e5",
+      "stress": "correct"
+    },
+    {
+      "id": 2,
+      "sha256": "1da48b52c67ecdd03c2bb2430dc94acf078569770a32b25b7b4c4577d50bdb11",
+      "stress": "correct"
+    },
+    {
+      "id": 3,
+      "sha256": "5710907edafa784350178cd9603823e78b48df0027e71aa71869d8d738ba7b56",
+      "stress": "correct"
+    },
+    {
+      "id": 4,
+      "sha256": "03e0dd235470549df218b020c4eb24973bd7dee6a1b467d1aaf39e5cc19d788c",
+      "stress": "correct"
+    },
+    {
+      "id": 5,
+      "sha256": "223b5b357c2d97442db97ed8be37ee15ca6a362f0234fd355bf6cf055216db66",
+      "stress": "correct"
+    },
+    {
+      "id": 6,
+      "sha256": "dd0a19f89dbb4e19cc2865cbbef6b4b05987430ff8ff588c7f6213a6c0e00b3c",
+      "stress": "correct"
+    }
+  ]
+}
