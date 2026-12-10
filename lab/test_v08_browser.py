@@ -1,4 +1,4 @@
-import hashlib,json, pathlib, sys
+import base64, hashlib,json, pathlib, sys, re
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 MEDIA=ROOT/"tests/v08-stress-review/48397834646"
@@ -6,6 +6,11 @@ m=json.loads((MEDIA/"manifest.json").read_text())
 for item in m["samples"]:
     assert hashlib.sha256((MEDIA/item["audio"]).read_bytes()).hexdigest()==item["sha256"]
 assert hashlib.sha256((MEDIA/"preview.wav").read_bytes()).hexdigest()==m["preview_sha256"]
+page_bytes=(ROOT/"stress-v08.html").read_text()
+embedded=re.findall(r'src="data:audio/wav;base64,([^"]+)"',page_bytes)
+assert len(embedded)==10
+for b,item in zip(embedded,m["samples"]):
+    assert hashlib.sha256(base64.b64decode(b,validate=True)).hexdigest()==item["sha256"]
 url=sys.argv[1]
 with sync_playwright() as p:
     browser=p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
@@ -17,7 +22,7 @@ with sync_playwright() as p:
     for i in range(11):
         audio=page.locator("audio").nth(i)
         assert audio.is_visible()
-        audio.evaluate("(a)=>a.play()")
+        page.locator(".play-now").nth(i).click()
         page.wait_for_function("(i)=>{const a=document.querySelectorAll('audio')[i];return !a.error && a.currentTime>0 && a.readyState>=2}",arg=i,timeout=10000)
         audio.evaluate("(a)=>a.pause()")
     page.locator('[data-sample="1"] [data-rating="wrong"]').click()

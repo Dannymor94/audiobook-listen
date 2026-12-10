@@ -7,12 +7,15 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
           python3 -m pip install playwright==1.56.0
           python3 -m playwright install --with-deps chromium
@@ -21,3 +24,20 @@ jobs:
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/stress-v08.html >/dev/null && break; sleep 1; done
           python3 lab/test_v08_browser.py http://127.0.0.1:8765/stress-v08.html
+      - name: Verify published site after Pages deployment
+        run: |
+          python3 - <<'PY'
+          import time,urllib.request
+          url="https://dannymor94.github.io/audiobook-listen/stress-v08.html"
+          for i in range(18):
+              try:
+                  with urllib.request.urlopen(url+"?v08-check="+str(time.time_ns()),timeout=10) as r:
+                      if "Версия плеера 3".encode() in r.read():
+                          break
+              except Exception:
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit("PAGE_DEPLOYMENT_NOT_VISIBLE")
+          PY
+          python3 lab/test_v08_browser.py 'https://dannymor94.github.io/audiobook-listen/stress-v08.html?v=3'
