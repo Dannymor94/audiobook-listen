@@ -1,0 +1,76 @@
+{
+  "test": "V08",
+  "source_run": 48397834646,
+  "ratings": [
+    {
+      "id": 1,
+      "word": "замок",
+      "audio_sha256": "574bf36d4b5af9337582dc109fa6fdb30e5fff1de4a100d967e0f668d3d77f42",
+      "rating": "wrong",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "word": "замок",
+      "audio_sha256": "f045a50b73a2bf5c4e44b4590ba38cd20e8cbdf63665ecd2f3d8bca3d44c3a2c",
+      "rating": "correct",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "word": "мука",
+      "audio_sha256": "dc549ba1c3de103adc4b992d6835b66780204d4cf92f627ebc6ac60b42085d95",
+      "rating": "correct",
+      "note": ""
+    },
+    {
+      "id": 4,
+      "word": "муку",
+      "audio_sha256": "88017d17a798a0c26481fdb49bb18c897156919c91aa6742860a2c1730cc295c",
+      "rating": "wrong",
+      "note": ""
+    },
+    {
+      "id": 5,
+      "word": "орган",
+      "audio_sha256": "4b5aeaf7b5e31ce8e2727f793b43dd82ed3a76ec11cd77d6181881451caa4c37",
+      "rating": "wrong",
+      "note": ""
+    },
+    {
+      "id": 6,
+      "word": "органом",
+      "audio_sha256": "5f5ed38fbe721299fbaa728f83de8625c1d60be69bca989778d6a76a55cdc351",
+      "rating": "correct",
+      "note": ""
+    },
+    {
+      "id": 7,
+      "word": "каталог",
+      "audio_sha256": "c293c8d6e13bb1f70a3007dbac2dc70428cab4e5bda6108f570d893b1162f497",
+      "rating": "correct",
+      "note": ""
+    },
+    {
+      "id": 8,
+      "word": "договор",
+      "audio_sha256": "ec8dd57493648639aa80f60bb5404786e781e029c6b6f48956239fa86bd476de",
+      "rating": "correct",
+      "note": ""
+    },
+    {
+      "id": 9,
+      "word": "барсуки",
+      "audio_sha256": "fd42eb3d65b35fb575f5d2e7daa2c9aaa70f17cc3d44e1c4c37cdce5e1626cb6",
+      "rating": "correct",
+      "note": ""
+    },
+    {
+      "id": 10,
+      "word": "звонит",
+      "audio_sha256": "21616b3dbc46df5eec448a490b45b2967fbdb6e3ccc4c9e252d5e1e669a883e0",
+      "rating": "correct",
+      "note": ""
+    }
+  ]
+}

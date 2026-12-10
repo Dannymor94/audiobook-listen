@@ -1,4 +1,4 @@
-import base64, hashlib,json, pathlib, sys, re
+import base64, hashlib,json, pathlib, sys, re, time
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 MEDIA=ROOT/"tests/v08-stress-review/48397834646"
@@ -38,6 +38,13 @@ with sync_playwright() as p:
     page.goto(url,wait_until="domcontentloaded")
     assert page.locator("audio").count()==11
     page.locator("audio").first.evaluate("(a)=>a.play()")
-    page.wait_for_function("document.querySelector('audio').currentTime>0",timeout=10000)
+    # wait_for_function's injected script may not run with JS disabled.
+    # Poll through the automation protocol instead.
+    for _ in range(50):
+        if page.locator("audio").first.evaluate("(a)=>a.currentTime>0 && !a.error"):
+            break
+        time.sleep(0.1)
+    else:
+        raise AssertionError("Native player did not advance with JS disabled")
     browser.close()
 print("V08_AUDIO_BROWSER_PASS 11 players, hashes and persistent ratings")
