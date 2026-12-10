@@ -1,0 +1,22 @@
+name: Acoustic gold identity and detector score contracts
+on:
+  push:
+    branches: [main]
+    paths: ['lab/acoustic_gold.py','lab/test_acoustic_gold.py','lab/ratings/acoustic-gold-v1.json','.github/workflows/acoustic-gold.yml']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd lab
+          python acoustic_gold.py
+          python -m unittest test_acoustic_gold -v
