@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 1
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: '16331996598'
+          name: v08-stress-review
           run-id: 48397834646
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/v08
