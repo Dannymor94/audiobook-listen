@@ -1,0 +1,76 @@
+name: V08 publish public listening samples
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/v08-listening-publish.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Dannymor94/audiobook-listen' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: lab-results
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16331996598'
+          run-id: 48397834646
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v08
+      - name: Validate public fixture and publish exact PCM
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,wave,shutil
+          src=pathlib.Path(os.environ["RUNNER_TEMP"])/"v08"
+          m=json.loads((src/"manifest.json").read_text())
+          assert m["scope"]=="public_fixture" and m["source_run"]==48389679887
+          assert m["stress_verified"] is False and m["release_ready"] is False
+          assert [x["id"] for x in m["items"]]==list(range(1,11))
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          def pcm(p):
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<6000000
+              with wave.open(str(p),"rb") as f:
+                  assert (f.getnchannels(),f.getsampwidth(),f.getframerate(),f.getcomptype())==(1,2,24000,"NONE")
+                  n=f.getnframes();data=f.readframes(n)
+                  assert len(data)==n*2
+                  return data
+          pack=src/"stress-check.wav";preview=src/"preview-unverified.wav"
+          assert sha(pack)==m["pack_sha256"] and sha(preview)==m["preview_sha256"]
+          data=pcm(pack);whole=pcm(preview)
+          assert len(data)//2==round(m["duration_s"]*24000)
+          out=pathlib.Path("tests/v08-stress-review/48397834646")
+          assert not out.exists()
+          out.mkdir(parents=True)
+          rows=[];last=0
+          for item in m["items"]:
+              i=item["id"];lo,hi=[round(item[k]*24000) for k in ("start_s","end_s")]
+              plo,phi=[round(item[k]*24000) for k in ("preview_start_s","preview_end_s")]
+              assert 0<=last<=lo<hi<=len(data)//2 and 0<=plo<phi<=len(whole)//2
+              assert data[lo*2:hi*2]==whole[plo*2:phi*2]
+              assert data[last*2:lo*2]==b"\x00"*((lo-last)*2)
+              p=out/f"{i:02}.wav"
+              with wave.open(str(p),"wb") as f:
+                  f.setparams((1,2,24000,0,"NONE","none"))
+                  f.writeframes(data[lo*2:hi*2])
+              assert isinstance(item["target"],str) and 0<len(item["target"])<=100
+              rows.append(dict(id=i,word=item["target"],audio=p.name,sha256=sha(p),seconds=(hi-lo)/24000))
+              last=hi
+          assert last==len(data)//2
+          shutil.copyfile(preview,out/"preview.wav")
+          (out/"manifest.json").write_text(json.dumps(dict(test="V08",scope="public_fixture",
+            source_run=48397834646,preview_sha256=sha(preview),samples=rows),ensure_ascii=False,indent=2)+"\n")
+          print("V08_PUBLICATION_VALIDATED",len(rows),flush=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- tests/v08-stress-review/48397834646
+          git commit -m "Publish validated V08 synthetic listening samples"
+          git push origin HEAD:lab-results
