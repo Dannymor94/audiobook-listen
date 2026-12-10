@@ -1,0 +1,76 @@
+{
+  "test": "V11-CF",
+  "source_run": 48645389437,
+  "ratings": [
+    {
+      "id": 1,
+      "sha256": "d0daeb4aa5d2874a01597808cd8389e9a1e3bc9382c060f48bb478e1001aa08c",
+      "stress": "correct"
+    },
+    {
+      "id": 2,
+      "sha256": "1f055b9e971e1d8a8628b5899bce1c3570dd7691db11a63121a2445f493210f1",
+      "stress": "correct"
+    },
+    {
+      "id": 3,
+      "sha256": "7c160135d5436a616a5e4e4aff61612ce47508aa0b79e024e2fb35977be6bf26",
+      "stress": "correct"
+    },
+    {
+      "id": 4,
+      "sha256": "b423f142c629b57b8506c7a972086363e024c96025ebec4cff6066f83fa33f7b",
+      "stress": "correct"
+    },
+    {
+      "id": 5,
+      "sha256": "d2e869d9fda08db35ee07d7581ea75e5c876bb591ae6f0baabab5f7c84f0b6b5",
+      "stress": "correct"
+    },
+    {
+      "id": 6,
+      "sha256": "7700ea7dc1e7af25b4e10504930d80f4b62bb97c50bd6b2932b224fd46eeedd7",
+      "stress": "correct"
+    },
+    {
+      "id": 7,
+      "sha256": "223e51710f5729cf1a81a3b166d7a14fc8e9b89f232f9facf9b8e1ef88956be1",
+      "stress": "correct"
+    },
+    {
+      "id": 8,
+      "sha256": "80ff3fea8578358b78a7e7b3f99e0d52a192f6e704fc0c0fbd044167f6329ff0",
+      "stress": "correct"
+    },
+    {
+      "id": 9,
+      "sha256": "08c02d0d19c4d71ba52ab01d8a452c9671ccb2b08f49c2da5f3336093ac16806",
+      "stress": "correct"
+    },
+    {
+      "id": 10,
+      "sha256": "0538dbc818688e3367adc23dd1b69d422960a82dfcf5d4faa572de1fe55174a2",
+      "stress": "correct"
+    },
+    {
+      "id": 11,
+      "sha256": "9eaa05a4fb58e10a415e68294caed94daacf11369f57fb843fd4de8e333bea31",
+      "stress": "correct"
+    },
+    {
+      "id": 12,
+      "sha256": "ef0eee5071de865e5b2df6e9cdcfcfc6b505b7f32d0069e1a11155192fe9e1ff",
+      "stress": "correct"
+    },
+    {
+      "id": 13,
+      "sha256": "b46c3f39243a1fb21a809c91760f86836d651e9cd199aec06d194a56800c93b6",
+      "stress": "correct"
+    },
+    {
+      "id": 14,
+      "sha256": "3fff476b1648dd103f345b8afbf80a41dd90d80f8c35439d915b6730ed61c089",
+      "stress": "correct"
+    }
+  ]
+}
