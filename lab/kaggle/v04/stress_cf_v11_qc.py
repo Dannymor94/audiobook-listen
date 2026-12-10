@@ -16,7 +16,7 @@ def main(raw,receipt,pins,out):
     for name,row in rows.items():require(read_json(raw/(name+".json"))==row,"PER_CASE_EVIDENCE_PIN")
     from faster_whisper import WhisperModel
     r=read_json(receipt)
-    require(os.environ.get("HF_HUB_OFFLINE")=="1" and r["model"]==ASR,"ASR_OFFLINE")
+    require(os.environ.get("HF_HUB_OFFLINE")=="1" and r["model"]==ASR and r["revision"]=="536b0662742c02347bc0e980a01041f333bce120","ASR_OFFLINE")
     for n,h in r["files"].items():require(sha(Path(r["root"])/n)==h,"ASR_CHANGED")
     model=WhisperModel(r["root"],device="cpu",compute_type="int8",cpu_threads=4,local_files_only=True)
     out.mkdir(parents=True,exist_ok=False)
@@ -37,7 +37,7 @@ def main(raw,receipt,pins,out):
                 **compare(expected,hyp),"clipped_samples":clipped,"total_samples":int(data.size)}
         results.append(result)
         print("V11_LEXICAL",result,flush=True)
-    write_json(out/"manifest.json",{"test":"V11-CF","source_run":48629726664,"scope":"public_fixture",
+    write_json(out/"manifest.json",{"test":"V11-CF","source_run":48645389437,"scope":"public_fixture",
         "research_only":True,"stress_verified":False,"asr_revision":r["revision"],
         "asr_files":r["files"],"samples":results})
     print("V11_LEXICAL_SUMMARY",sum(x["exact_match"] for x in results),len(results),flush=True)
