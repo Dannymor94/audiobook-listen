@@ -1,0 +1,3 @@
+# First acoustic diagnostic results
+Exact run 48650948653 job 149525875041: 12/12 decisions match owner, 7 true accepts, 5 true rejects, no false accepts/rejects/abstentions. Fixed thresholds alignment 0.5, margin 0.15. Diagnostic only, selected contexts, no generalization or production claim.
+Next crosscheck frozen V10/V11 20 CF recordings (14 V11 not used for first diagnostic; 6 V10 overlap); free greedy CTC transcript generated independently of reference text, then compare with Whisper normalized output. CTC without language model may have spelling errors. Agreement is evidence, not proof; do not infer correct text or rerender solely from disagreement. No threshold tuning, author data or GPU.
