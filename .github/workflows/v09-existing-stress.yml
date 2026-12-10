@@ -1,0 +1,66 @@
+name: V09 existing-candidate stress repair pack
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/v09-existing-stress.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Dannymor94/audiobook-listen' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: source
+      - uses: actions/checkout@v7
+        with:
+          ref: lab-results
+          path: results
+      - uses: actions/download-artifact@v4
+        with:
+          name: v07-pilot90-raw
+          run-id: 48386244584
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v09-raw
+      - name: Recover only six synthetic candidates and verify immutable hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,wave,os,shutil
+          p=pathlib.Path("source/lab/kaggle/v04/pilot90-complete-pins.json")
+          pins=json.loads(p.read_text())
+          assert pins["source_run"]==48386244584
+          rows={r["id"]:r for r in pins["rows"]}
+          raw=pathlib.Path(os.environ["RUNNER_TEMP"])/"v09-raw"
+          dest=pathlib.Path("results/tests/v09-existing-stress/48386244584")
+          assert not dest.exists()
+          dest.mkdir(parents=True)
+          def sha(f): return hashlib.sha256(f.read_bytes()).hexdigest()
+          # Blind order: swap candidate order for one of three pairs.
+          samples=[]
+          for group,ids in [(1,("01-uppercase","01-plain")),(4,("04-plain","04-uppercase")),(5,("05-uppercase","05-plain"))]:
+              for label,id in zip("AB",ids):
+                  row=rows[id]; f=raw/(id+".wav")
+                  assert f.is_file() and not f.is_symlink() and f.stat().st_size<1000000
+                  assert sha(f)==row["audio_sha256"]
+                  with wave.open(str(f),"rb") as wav:
+                      assert (wav.getnchannels(),wav.getsampwidth(),wav.getframerate(),wav.getcomptype())==(1,2,24000,"NONE")
+                      assert abs(wav.getnframes()/24000-row["seconds"])<1e-6
+                  name=f"{group:02}-{label}.wav"
+                  shutil.copyfile(f,dest/name)
+                  samples.append(dict(group=group,label=label,audio=name,sha256=sha(dest/name),seconds=row["seconds"],text=row["expected"],source_id=id,lexical_exact=row["exact_match"]))
+          (dest/"manifest.json").write_text(json.dumps(dict(test="V09-existing",scope="public_fixture",source_run=48386244584,stress_verified=False,samples=samples),ensure_ascii=False,indent=2)+"\n")
+          print("V09_EXISTING_CANDIDATES_VERIFIED",len(samples))
+          PY
+          cd results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- tests/v09-existing-stress/48386244584
+          git commit -m "Publish six verified synthetic V09 existing candidates"
+          git push origin HEAD:lab-results
