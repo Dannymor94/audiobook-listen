@@ -1,0 +1,29 @@
+{
+  "test": "V13-CF",
+  "source_run": 48822707981,
+  "ratings": [
+    {
+      "id": 1,
+      "sha256": "70ae540131749989b30e663d098148ff7431e74aabee084e948820e08adc4d38",
+      "stress": "correct",
+      "lexical": "correct",
+      "quality": "defect",
+      "note": "монотонно"
+    },
+    {
+      "id": 3,
+      "sha256": "a5182d3c2d2acc17d229cb15dbd086a616e8e243b47a058a6d322fb29f3a8f12",
+      "note": "музе\"я\", \"я\" поплыло. ",
+      "quality": "accepted",
+      "lexical": "correct",
+      "stress": "correct"
+    },
+    {
+      "id": 4,
+      "sha256": "030b6717f36e3ae2dafa5f76e880d6f93cd68e5273084dd2b130b90e6b581b26",
+      "stress": "correct",
+      "lexical": "correct",
+      "quality": "accepted"
+    }
+  ]
+}
