@@ -1,0 +1,2 @@
+# V12 diagnostic retry
+Run 48813426157, job 150082595692: failed before inference because the workflow referenced nonexistent meter2_v12_phrase_review.py. Blind manifest and asset verification succeeded. Root cause: overlapping workflow string substitutions. Correct entrypoint is meter2_phrase.py. Added static path and syntax validation before downloading model weights. No results of phrase diagnostics yet. No audio rerender, no GPU.
