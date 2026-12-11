@@ -1,0 +1,160 @@
+{
+  "source_run": 48707796782,
+  "counts": {
+    "target": {
+      "whisper_exact": 3,
+      "ctc_exact": 1,
+      "acoustic_match": 4
+    },
+    "full": {
+      "whisper_exact": 3,
+      "ctc_exact": 1,
+      "acoustic_match": 4
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "case_id": "piekar-target",
+      "sha256": "1684081a5e77218149feae9031aeb7ee2b8b4fc57fca2a65d1f46bd43652c567",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "пекаря"
+          ],
+          "op": "replace",
+          "recognized": [
+            "пекаре"
+          ]
+        }
+      ],
+      "ctc_exact": false,
+      "ctc_transcript": "на кухне пикаря стояла большая деревянная миска в которой лежала вука приготовленная для свежего хлеба и небольших праздничных бирогов",
+      "ctc_cer": 0.022388059701492536,
+      "acoustic_target": "match",
+      "alignment": 0.749987981384038,
+      "margin": 1.0,
+      "human_review_required": true
+    },
+    {
+      "id": 2,
+      "case_id": "piekar-full",
+      "sha256": "333dd4b18307a6446c9a3058c4b0d463c62d71dcb9ebcce2e40064ec62f49e92",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "пекаря"
+          ],
+          "op": "replace",
+          "recognized": [
+            "пекаре"
+          ]
+        },
+        {
+          "expected": [
+            "пирогов"
+          ],
+          "op": "replace",
+          "recognized": [
+            "перовов"
+          ]
+        }
+      ],
+      "ctc_exact": false,
+      "ctc_transcript": "на кухне пекоря стояла большая деревянна миска в которой лежала мука приготовленная для свежего хлеба и небольших праздничных пировов",
+      "ctc_cer": 0.022388059701492536,
+      "acoustic_target": "match",
+      "alignment": 0.9983263164758682,
+      "margin": 0.9999991059303284,
+      "human_review_required": true
+    },
+    {
+      "id": 3,
+      "case_id": "museum-target",
+      "sha256": "e39cff35e3083b6025bbfccb6e02fd0bb28003ec70187b005cc53e13dfa17592",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "ctc_exact": false,
+      "ctc_transcript": "в небольшом зале музеи объясняли почему сердце является важнейшим органом человека и какую роль играет регулярная физическая активность",
+      "ctc_cer": 0.007407407407407408,
+      "acoustic_target": "match",
+      "alignment": 0.9999071104185921,
+      "margin": 1.0,
+      "human_review_required": true
+    },
+    {
+      "id": 4,
+      "case_id": "museum-full",
+      "sha256": "11280d4859cc7a3d17bd816fe703833e27cc6f9498b017d9a320f7188bf27036",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "ctc_exact": true,
+      "ctc_transcript": "в небольшом зале музея объясняли почему сердце является важнейшим органом человека и какую роль играет регулярная физическая активность",
+      "ctc_cer": 0.0,
+      "acoustic_target": "match",
+      "alignment": 0.999980994633266,
+      "margin": 1.0,
+      "human_review_required": true
+    },
+    {
+      "id": 5,
+      "case_id": "squirrels-target",
+      "sha256": "394e7f81b5a017225eb868728b082ceeef0e058cd8d47694b1e8ede3322f7ed2",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "ctc_exact": false,
+      "ctc_transcript": "рыжие белки прыгали поповедкам",
+      "ctc_cer": 0.10344827586206896,
+      "acoustic_target": "match",
+      "alignment": 0.999953317642212,
+      "margin": 0.9999971389770508,
+      "human_review_required": true
+    },
+    {
+      "id": 6,
+      "case_id": "squirrels-full",
+      "sha256": "5441437ec5d651e54b1460258cf4276e2957543e29a5ea67d414155768e9d272",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "ctc_exact": false,
+      "ctc_transcript": "вежа и белки прыгали понедкам",
+      "ctc_cer": 0.27586206896551724,
+      "acoustic_target": "match",
+      "alignment": 0.9999778509140015,
+      "margin": 0.9999618530273438,
+      "human_review_required": true
+    },
+    {
+      "id": 7,
+      "case_id": "protein-target",
+      "sha256": "7265bb331c2201895259988b6fa42b5200dfa79cf7385945fcf166780f0ba823",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "ctc_exact": true,
+      "ctc_transcript": "пищевые белки необходимы организму",
+      "ctc_cer": 0.0,
+      "acoustic_target": "match",
+      "alignment": 0.998196828365326,
+      "margin": 0.9999899864196777,
+      "human_review_required": true
+    },
+    {
+      "id": 8,
+      "case_id": "protein-full",
+      "sha256": "7a0ce11d494abfff852468075bb79f6b1819f47ff8c474faa8783254dc6416fb",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "ctc_exact": false,
+      "ctc_transcript": "пещевые мылки необходимы организму",
+      "ctc_cer": 0.08823529411764706,
+      "acoustic_target": "match",
+      "alignment": 0.6153679262846709,
+      "margin": 0.99995356798172,
+      "human_review_required": true
+    }
+  ],
+  "research_only": true,
+  "release_authorized": false
+}
