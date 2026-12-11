@@ -1,0 +1,875 @@
+{
+  "schema": "project-context-candidate-v1",
+  "status": "DRAFT_ORACLE_REVIEW_REQUIRED",
+  "seeds": [
+    211,
+    307
+  ],
+  "policy": "V15 full marks retained; remaining 88 use target-only marks for oracle review, not a single comparable render configuration.",
+  "rows": [
+    {
+      "id": "h01",
+      "kind": "contextual",
+      "pair": "кружки",
+      "marked": "На столе́ лежа́ли две кру́жки.",
+      "text": "На столе лежали две кружки.",
+      "target": "кру́жки",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h02",
+      "kind": "contextual",
+      "pair": "кружки",
+      "marked": "Де́ти посеща́ют кружки́.",
+      "text": "Дети посещают кружки.",
+      "target": "кружки́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h03",
+      "kind": "contextual",
+      "pair": "ирис",
+      "marked": "В саду́ цвёл и́рис.",
+      "text": "В саду цвёл ирис.",
+      "target": "и́рис",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h04",
+      "kind": "contextual",
+      "pair": "ирис",
+      "marked": "Она́ купи́ла сли́вочный ири́с.",
+      "text": "Она купила сливочный ирис.",
+      "target": "ири́с",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h05",
+      "kind": "contextual",
+      "pair": "броня",
+      "marked": "Бро́ня на но́мер сохрани́лась.",
+      "text": "Броня на номер сохранилась.",
+      "target": "бро́ня",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h06",
+      "kind": "contextual",
+      "pair": "броня",
+      "marked": "Броня́ защити́ла маши́ну.",
+      "text": "Броня защитила машину.",
+      "target": "броня́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h07",
+      "kind": "contextual",
+      "pair": "уже",
+      "marked": "Э́та тропа́ у́же доро́ги.",
+      "text": "Эта тропа уже дороги.",
+      "target": "у́же",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h08",
+      "kind": "contextual",
+      "pair": "уже",
+      "marked": "По́езд уже́ прие́хал.",
+      "text": "Поезд уже приехал.",
+      "target": "уже́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n01",
+      "kind": "ordinary",
+      "pair": null,
+      "marked": "Мы реши́ли исче́рпать все возмо́жности.",
+      "text": "Мы решили исчерпать все возможности.",
+      "target": "исче́рпать",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n02",
+      "kind": "ordinary",
+      "pair": null,
+      "marked": "Руководи́тель реши́л премирова́ть сотру́дника.",
+      "text": "Руководитель решил премировать сотрудника.",
+      "target": "премирова́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n03",
+      "kind": "ordinary",
+      "pair": null,
+      "marked": "Э́тот цвет краси́вее.",
+      "text": "Этот цвет красивее.",
+      "target": "краси́вее",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n04",
+      "kind": "ordinary",
+      "pair": null,
+      "marked": "Нача́вший рабо́ту ма́стер не спеши́л.",
+      "text": "Начавший работу мастер не спешил.",
+      "target": "нача́вший",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h09",
+      "kind": "contextual",
+      "pair": "замок",
+      "marked": "Над обрывом возвышался за́мок.",
+      "text": "Над обрывом возвышался замок.",
+      "target": "за́мок",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h10",
+      "kind": "contextual",
+      "pair": "замок",
+      "marked": "На чемодане сломался замо́к.",
+      "text": "На чемодане сломался замок.",
+      "target": "замо́к",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h11",
+      "kind": "contextual",
+      "pair": "мука",
+      "marked": "Для блинов нужна мука́.",
+      "text": "Для блинов нужна мука.",
+      "target": "мука́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h12",
+      "kind": "contextual",
+      "pair": "мука",
+      "marked": "Разлука была тяжёлая му́ка.",
+      "text": "Разлука была тяжёлая мука.",
+      "target": "му́ка",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h13",
+      "kind": "contextual",
+      "pair": "орган",
+      "marked": "Печень — жизненно важный о́рган.",
+      "text": "Печень — жизненно важный орган.",
+      "target": "о́рган",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h14",
+      "kind": "contextual",
+      "pair": "орган",
+      "marked": "В храме установили новый орга́н.",
+      "text": "В храме установили новый орган.",
+      "target": "орга́н",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h15",
+      "kind": "contextual",
+      "pair": "атлас",
+      "marked": "Учитель открыл школьный а́тлас.",
+      "text": "Учитель открыл школьный атлас.",
+      "target": "а́тлас",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h16",
+      "kind": "contextual",
+      "pair": "атлас",
+      "marked": "Портной раскроил синий атла́с.",
+      "text": "Портной раскроил синий атлас.",
+      "target": "атла́с",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h17",
+      "kind": "contextual",
+      "pair": "плачу",
+      "marked": "От счастья я пла́чу.",
+      "text": "От счастья я плачу.",
+      "target": "пла́чу",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h18",
+      "kind": "contextual",
+      "pair": "плачу",
+      "marked": "За покупки я плачу́ картой.",
+      "text": "За покупки я плачу картой.",
+      "target": "плачу́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h19",
+      "kind": "contextual",
+      "pair": "пропасть",
+      "marked": "Перед путником открылась про́пасть.",
+      "text": "Перед путником открылась пропасть.",
+      "target": "про́пасть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h20",
+      "kind": "contextual",
+      "pair": "пропасть",
+      "marked": "Запись не должна пропа́сть.",
+      "text": "Запись не должна пропасть.",
+      "target": "пропа́сть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h21",
+      "kind": "contextual",
+      "pair": "полки",
+      "marked": "На по́лки поставили чашки.",
+      "text": "На полки поставили чашки.",
+      "target": "по́лки",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h22",
+      "kind": "contextual",
+      "pair": "полки",
+      "marked": "Полки́ выстроились на площади.",
+      "text": "Полки выстроились на площади.",
+      "target": "полки́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h23",
+      "kind": "contextual",
+      "pair": "белки",
+      "marked": "В парке живут бе́лки.",
+      "text": "В парке живут белки.",
+      "target": "бе́лки",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h24",
+      "kind": "contextual",
+      "pair": "белки",
+      "marked": "Организм усваивает белки́.",
+      "text": "Организм усваивает белки.",
+      "target": "белки́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h25",
+      "kind": "contextual",
+      "pair": "дорога",
+      "marked": "Доро́га ведёт к озеру.",
+      "text": "Дорога ведёт к озеру.",
+      "target": "доро́га",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h26",
+      "kind": "contextual",
+      "pair": "дорога",
+      "marked": "Мне дорога́ эта память.",
+      "text": "Мне дорога эта память.",
+      "target": "дорога́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h27",
+      "kind": "contextual",
+      "pair": "стрелки",
+      "marked": "Стре́лки часов остановились.",
+      "text": "Стрелки часов остановились.",
+      "target": "стре́лки",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h28",
+      "kind": "contextual",
+      "pair": "стрелки",
+      "marked": "Стрелки́ тренировались на стрельбище.",
+      "text": "Стрелки тренировались на стрельбище.",
+      "target": "стрелки́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h29",
+      "kind": "contextual",
+      "pair": "гвоздики",
+      "marked": "Мастер забил мелкие гво́здики.",
+      "text": "Мастер забил мелкие гвоздики.",
+      "target": "гво́здики",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h30",
+      "kind": "contextual",
+      "pair": "гвоздики",
+      "marked": "На клумбе распустились гвозди́ки.",
+      "text": "На клумбе распустились гвоздики.",
+      "target": "гвозди́ки",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h31",
+      "kind": "contextual",
+      "pair": "хлопок",
+      "marked": "Эту ткань делают из волокна, которое даёт хло́пок.",
+      "text": "Эту ткань делают из волокна, которое даёт хлопок.",
+      "target": "хло́пок",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h32",
+      "kind": "contextual",
+      "pair": "хлопок",
+      "marked": "В тишине раздался хлопо́к.",
+      "text": "В тишине раздался хлопок.",
+      "target": "хлопо́к",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h33",
+      "kind": "contextual",
+      "pair": "выкупать",
+      "marked": "Нужно вы́купать ребёнка перед сном.",
+      "text": "Нужно выкупать ребёнка перед сном.",
+      "target": "вы́купать",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h34",
+      "kind": "contextual",
+      "pair": "выкупать",
+      "marked": "Музей стал выкупа́ть редкие рукописи.",
+      "text": "Музей стал выкупать редкие рукописи.",
+      "target": "выкупа́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h35",
+      "kind": "contextual",
+      "pair": "выносить",
+      "marked": "Она смогла вы́носить ребёнка.",
+      "text": "Она смогла выносить ребёнка.",
+      "target": "вы́носить",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h36",
+      "kind": "contextual",
+      "pair": "выносить",
+      "marked": "Пора выноси́ть мусор.",
+      "text": "Пора выносить мусор.",
+      "target": "выноси́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h37",
+      "kind": "contextual",
+      "pair": "засыпать",
+      "marked": "Нужно зарыть яму и засы́пать её землёй.",
+      "text": "Нужно зарыть яму и засыпать её землёй.",
+      "target": "засы́пать",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h38",
+      "kind": "contextual",
+      "pair": "засыпать",
+      "marked": "Ребёнок начал засыпа́ть.",
+      "text": "Ребёнок начал засыпать.",
+      "target": "засыпа́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h39",
+      "kind": "contextual",
+      "pair": "рассыпать",
+      "marked": "Можно рассы́пать семена по грядке.",
+      "text": "Можно рассыпать семена по грядке.",
+      "target": "рассы́пать",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h40",
+      "kind": "contextual",
+      "pair": "рассыпать",
+      "marked": "Не надо постоянно рассыпа́ть крошки.",
+      "text": "Не надо постоянно рассыпать крошки.",
+      "target": "рассыпа́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h41",
+      "kind": "contextual",
+      "pair": "парить",
+      "marked": "В бане любят па́рить веник.",
+      "text": "В бане любят парить веник.",
+      "target": "па́рить",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h42",
+      "kind": "contextual",
+      "pair": "парить",
+      "marked": "Орёл может пари́ть над долиной.",
+      "text": "Орёл может парить над долиной.",
+      "target": "пари́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h43",
+      "kind": "contextual",
+      "pair": "стоящий",
+      "marked": "Это действительно сто́ящий фильм.",
+      "text": "Это действительно стоящий фильм.",
+      "target": "сто́ящий",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h44",
+      "kind": "contextual",
+      "pair": "стоящий",
+      "marked": "Стоя́щий у двери человек улыбнулся.",
+      "text": "Стоящий у двери человек улыбнулся.",
+      "target": "стоя́щий",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h45",
+      "kind": "contextual",
+      "pair": "пили",
+      "marked": "Гости пи́ли чай.",
+      "text": "Гости пили чай.",
+      "target": "пи́ли",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h46",
+      "kind": "contextual",
+      "pair": "пили",
+      "marked": "Пили́ доску ровно по линии.",
+      "text": "Пили доску ровно по линии.",
+      "target": "пили́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h47",
+      "kind": "contextual",
+      "pair": "соли",
+      "marked": "В супе мало со́ли.",
+      "text": "В супе мало соли.",
+      "target": "со́ли",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h48",
+      "kind": "contextual",
+      "pair": "соли",
+      "marked": "Соли́ суп понемногу.",
+      "text": "Соли суп понемногу.",
+      "target": "соли́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h49",
+      "kind": "contextual",
+      "pair": "вести",
+      "marked": "Из дома пришли добрые ве́сти.",
+      "text": "Из дома пришли добрые вести.",
+      "target": "ве́сти",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h50",
+      "kind": "contextual",
+      "pair": "вести",
+      "marked": "Гид будет вести́ группу.",
+      "text": "Гид будет вести группу.",
+      "target": "вести́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h51",
+      "kind": "contextual",
+      "pair": "село",
+      "marked": "Солнце се́ло за горой.",
+      "text": "Солнце село за горой.",
+      "target": "се́ло",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h52",
+      "kind": "contextual",
+      "pair": "село",
+      "marked": "За лесом виднелось село́.",
+      "text": "За лесом виднелось село.",
+      "target": "село́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h53",
+      "kind": "contextual",
+      "pair": "сушу",
+      "marked": "Мы вышли на су́шу.",
+      "text": "Мы вышли на сушу.",
+      "target": "су́шу",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h54",
+      "kind": "contextual",
+      "pair": "сушу",
+      "marked": "Я сушу́ полотенца.",
+      "text": "Я сушу полотенца.",
+      "target": "сушу́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h55",
+      "kind": "contextual",
+      "pair": "ношу",
+      "marked": "Путник поднял тяжёлую но́шу.",
+      "text": "Путник поднял тяжёлую ношу.",
+      "target": "но́шу",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h56",
+      "kind": "contextual",
+      "pair": "ношу",
+      "marked": "Я ношу́ очки.",
+      "text": "Я ношу очки.",
+      "target": "ношу́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h57",
+      "kind": "contextual",
+      "pair": "клубы",
+      "marked": "В городе открылись спортивные клу́бы.",
+      "text": "В городе открылись спортивные клубы.",
+      "target": "клу́бы",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h58",
+      "kind": "contextual",
+      "pair": "клубы",
+      "marked": "Над костром поднимались клубы́ дыма.",
+      "text": "Над костром поднимались клубы дыма.",
+      "target": "клубы́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h59",
+      "kind": "contextual",
+      "pair": "мало",
+      "marked": "Сегодня времени ма́ло.",
+      "text": "Сегодня времени мало.",
+      "target": "ма́ло",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "h60",
+      "kind": "contextual",
+      "pair": "мало",
+      "marked": "Это платье мне мало́.",
+      "text": "Это платье мне мало.",
+      "target": "мало́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n05",
+      "kind": "ordinary",
+      "marked": "Местные аэропо́рты работают круглосуточно.",
+      "text": "Местные аэропорты работают круглосуточно.",
+      "target": "аэропо́рты",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n06",
+      "kind": "ordinary",
+      "marked": "На подарках красовались ба́нты.",
+      "text": "На подарках красовались банты.",
+      "target": "ба́нты",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n07",
+      "kind": "ordinary",
+      "marked": "Он аккуратно подстриг бо́роду.",
+      "text": "Он аккуратно подстриг бороду.",
+      "target": "бо́роду",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n08",
+      "kind": "ordinary",
+      "marked": "Компания наняла двух бухга́лтеров.",
+      "text": "Компания наняла двух бухгалтеров.",
+      "target": "бухга́лтеров",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n09",
+      "kind": "ordinary",
+      "marked": "В анкете не нужно указывать вероиспове́дание.",
+      "text": "В анкете не нужно указывать вероисповедание.",
+      "target": "вероиспове́дание",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n10",
+      "kind": "ordinary",
+      "marked": "Ты включи́шь свет вечером.",
+      "text": "Ты включишь свет вечером.",
+      "target": "включи́шь",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n11",
+      "kind": "ordinary",
+      "marked": "Директор вручи́т дипломы.",
+      "text": "Директор вручит дипломы.",
+      "target": "вручи́т",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n12",
+      "kind": "ordinary",
+      "marked": "Здесь прокладывают газопрово́д.",
+      "text": "Здесь прокладывают газопровод.",
+      "target": "газопрово́д",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n13",
+      "kind": "ordinary",
+      "marked": "В этом слове нужен дефи́с.",
+      "text": "В этом слове нужен дефис.",
+      "target": "дефи́с",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n14",
+      "kind": "ordinary",
+      "marked": "Рядом открылся диспансе́р.",
+      "text": "Рядом открылся диспансер.",
+      "target": "диспансе́р",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n15",
+      "kind": "ordinary",
+      "marked": "Подпишите докуме́нт.",
+      "text": "Подпишите документ.",
+      "target": "докуме́нт",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n16",
+      "kind": "ordinary",
+      "marked": "Чтение скрашивает досу́г.",
+      "text": "Чтение скрашивает досуг.",
+      "target": "досу́г",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n17",
+      "kind": "ordinary",
+      "marked": "В хронике упомянут ерети́к.",
+      "text": "В хронике упомянут еретик.",
+      "target": "ерети́к",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n18",
+      "kind": "ordinary",
+      "marked": "Утром подняли жалюзи́.",
+      "text": "Утром подняли жалюзи.",
+      "target": "жалюзи́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n19",
+      "kind": "ordinary",
+      "marked": "Мне даже зави́дно.",
+      "text": "Мне даже завидно.",
+      "target": "зави́дно",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n20",
+      "kind": "ordinary",
+      "marked": "Нужно заку́порить бутылку.",
+      "text": "Нужно закупорить бутылку.",
+      "target": "заку́порить",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n21",
+      "kind": "ordinary",
+      "marked": "Вернёмся домой за́светло.",
+      "text": "Вернёмся домой засветло.",
+      "target": "за́светло",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n22",
+      "kind": "ordinary",
+      "marked": "Механик осмотрел зубча́тый диск.",
+      "text": "Механик осмотрел зубчатый диск.",
+      "target": "зубча́тый",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n23",
+      "kind": "ordinary",
+      "marked": "На столе лежал изогну́тый прут.",
+      "text": "На столе лежал изогнутый прут.",
+      "target": "изогну́тый",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n24",
+      "kind": "ordinary",
+      "marked": "В библиотеке обновили катало́г.",
+      "text": "В библиотеке обновили каталог.",
+      "target": "катало́г",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n25",
+      "kind": "ordinary",
+      "marked": "Мы прошли целый кварта́л.",
+      "text": "Мы прошли целый квартал.",
+      "target": "кварта́л",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n26",
+      "kind": "ordinary",
+      "marked": "Врач исключил коклю́ш.",
+      "text": "Врач исключил коклюш.",
+      "target": "коклю́ш",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n27",
+      "kind": "ordinary",
+      "marked": "Искру высекли из камня креме́нь.",
+      "text": "Искру высекли из камня кремень.",
+      "target": "креме́нь",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n28",
+      "kind": "ordinary",
+      "marked": "Царапина перестала кровоточи́ть.",
+      "text": "Царапина перестала кровоточить.",
+      "target": "кровоточи́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n29",
+      "kind": "ordinary",
+      "marked": "После работы появилась ломо́та.",
+      "text": "После работы появилась ломота.",
+      "target": "ломо́та",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n30",
+      "kind": "ordinary",
+      "marked": "За поворотом начинается лыжня́.",
+      "text": "За поворотом начинается лыжня.",
+      "target": "лыжня́",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n31",
+      "kind": "ordinary",
+      "marked": "В подъезде закрыли мусоропрово́д.",
+      "text": "В подъезде закрыли мусоропровод.",
+      "target": "мусоропрово́д",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n32",
+      "kind": "ordinary",
+      "marked": "Он подтвердил своё наме́рение.",
+      "text": "Он подтвердил своё намерение.",
+      "target": "наме́рение",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n33",
+      "kind": "ordinary",
+      "marked": "Постепенно отступил неду́г.",
+      "text": "Постепенно отступил недуг.",
+      "target": "неду́г",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n34",
+      "kind": "ordinary",
+      "marked": "Редакция опубликовала некроло́г.",
+      "text": "Редакция опубликовала некролог.",
+      "target": "некроло́г",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n35",
+      "kind": "ordinary",
+      "marked": "Новорождённый спокойно спал.",
+      "text": "Новорождённый спокойно спал.",
+      "target": "новорождённый",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n36",
+      "kind": "ordinary",
+      "marked": "Друг постарался ободри́ть товарища.",
+      "text": "Друг постарался ободрить товарища.",
+      "target": "ободри́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n37",
+      "kind": "ordinary",
+      "marked": "Спор может обостри́ть ситуацию.",
+      "text": "Спор может обострить ситуацию.",
+      "target": "обостри́ть",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n38",
+      "kind": "ordinary",
+      "marked": "Шутка способна опо́шлить разговор.",
+      "text": "Шутка способна опошлить разговор.",
+      "target": "опо́шлить",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n39",
+      "kind": "ordinary",
+      "marked": "Попросили отку́порить бутылку.",
+      "text": "Попросили откупорить бутылку.",
+      "target": "отку́порить",
+      "oracle_status": "draft_review_required"
+    },
+    {
+      "id": "n40",
+      "kind": "ordinary",
+      "marked": "На десерт заказали пломби́р.",
+      "text": "На десерт заказали пломбир.",
+      "target": "пломби́р",
+      "oracle_status": "draft_review_required"
+    }
+  ]
+}

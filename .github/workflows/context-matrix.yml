@@ -1,0 +1,21 @@
+name: Context matrix and local pilot contracts
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths:
+      - '.github/workflows/context-matrix.yml'
+      - 'lab/kaggle/v04/context-candidates-100.json'
+      - 'lab/kaggle/v04/validate_context_matrix.py'
+      - 'lab/kaggle/v04/private_pilot_preflight.py'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 lab/kaggle/v04/validate_context_matrix.py
+      - run: python3 lab/kaggle/v04/private_pilot_preflight.py --test
