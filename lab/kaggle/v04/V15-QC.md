@@ -1,0 +1,2 @@
+# V15 synthesis and exact QC
+Run 48840428876 job 150178591656 success; 12 original WAVs exported. Artifact 16554301369 size 717173 bytes. Exact log records pinned. Separate QC recovers exact ID, verifies metadata and every hash, transcribes, checks all marked multisyllabic words and target separately, records transient features. Target stress and whole phrase are distinct; no production acceptance. V15 is first new-context tranche; author voice not tested. No GPU.
