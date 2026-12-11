@@ -1,0 +1,3 @@
+# V14 recovery and QC
+Source run 48827514914 job 150132686044 generated four exact clips and verified exports 4/4 (879536 WAV bytes); upload ID 16545182777, 681110 bytes. Immediate same-run download failed "Artifact not found", but later API confirms nonexpired artifact exists. No rerender. Recover exact artifact ID, verify metadata, bounded ZIP extraction and original per-case SHA-256 from synthesis log, then run lexical and whole-phrase QC. Partial align failure holds that candidate instead of losing remaining results. 
+Both modes use same synthetic reference hash and matched input/seed. Squirrels xvec duration 0.8s vs ICL 1.92s, possible premature EOS, not proven until ASR/listening. No author data or production authorization; no GPU. 
