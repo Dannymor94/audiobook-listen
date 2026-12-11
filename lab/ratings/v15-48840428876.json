@@ -1,0 +1,47 @@
+{
+  "test": "V15-CF",
+  "source_run": 48840428876,
+  "ratings": [
+    {
+      "id": 1,
+      "sha256": "445e789cc5134b3e4e5aadcbc534695ee43107f4b3476d2771a3e689a1388a94",
+      "stress": "correct"
+    },
+    {
+      "id": 3,
+      "sha256": "8dd73f7093cfc02b3dcac2255059a2dfc6bf638537c5701a270949416f5bafc3",
+      "note": "Ирис (ирИс)",
+      "lexical": "correct",
+      "stress": "wrong"
+    },
+    {
+      "id": 4,
+      "sha256": "03b64f74d3e2a943ce3c46a7cb1a0a9a28e06f5bc9d625158f35e9ac6375106c",
+      "stress": "correct",
+      "lexical": "correct"
+    },
+    {
+      "id": 6,
+      "sha256": "23f1075efba56c5115b5fc2520882893fbc75ded266943f7df11416b6b21f60e",
+      "stress": "correct"
+    },
+    {
+      "id": 7,
+      "sha256": "b8c44a8dcdb58959aa5a35419035d78b1a993346d9881e13c2a2598acd5ade88",
+      "stress": "correct",
+      "lexical": "correct"
+    },
+    {
+      "id": 9,
+      "sha256": "ac3c4548884eed7ffb7e8b0cd3eca3ec1f43916e967ed9800fc3b612ddeebe56",
+      "stress": "wrong",
+      "note": "исчЕрпать",
+      "lexical": "correct"
+    },
+    {
+      "id": 10,
+      "sha256": "3b3b73e8ce15672ce20335b49e05577532ecf67f3e15ea2df65ebf70977b1c04",
+      "stress": "correct"
+    }
+  ]
+}
