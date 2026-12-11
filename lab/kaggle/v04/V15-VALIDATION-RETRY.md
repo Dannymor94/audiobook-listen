@@ -1,0 +1,2 @@
+# V15 validation retry
+Source run 48837980139 job 150169831158 failed before downloads or synthesis at case-sensitive substring assertion. The marked target is lowercase in metadata but capitalized at sentence start (h05,h06,n04). Correct validator uses lowercase exact word tokens with punctuation-safe uniqueness, verifies full multi-vowel marking, retains original text and accents byte-for-byte, and adds three regression tests before CPU dependencies. No generated audio from failed run. No GPU. Retry via push. No new Kaggle reply.

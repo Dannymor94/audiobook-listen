@@ -22,8 +22,13 @@ def validate():
     assert not ({r[2] for r in CASES}&({r[2] for r in V11}|{r[0] for r in ITEMS}))
     for name,text,expected,stress,seed in CASES:
         assert re.fullmatch(r"h0[1-8]|n0[1-4]",name) and seed==211
-        assert text.replace("\u0301","")==expected and stress in text
-        assert stress.count("\u0301")==1 and expected.lower().split().count(stress.replace("\u0301","").lower())<=1
+        assert text.replace("\u0301","")==expected, (name,"SOURCE_TEXT")
+        tokens=re.findall(r"[а-яё\u0301]+",text.lower())
+        assert tokens.count(stress.lower())==1, (name,"MARKED_TARGET")
+        assert stress.count("\u0301")==1
+        plain=re.findall(r"[а-яё]+",expected.lower())
+        assert plain.count(stress.lower().replace("\u0301",""))==1, (name,"UNIQUE_TARGET")
+        assert all(w.count("\u0301")==1 or sum(c in "аеёиоуыэюя" for c in w)<=1 for w in tokens), (name,"FULL_MARKING")
         for word in re.findall(r"[А-Яа-яЁё\u0301]+",text):
             assert word.count("\u0301")<=1
             if "\u0301" in word:

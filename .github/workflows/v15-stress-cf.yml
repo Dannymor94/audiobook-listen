@@ -4,6 +4,7 @@ on:
     branches: [research/kaggle-pilot-v04]
     paths:
       - '.github/workflows/v15-stress-cf.yml'
+      - 'lab/kaggle/v04/stress_cf_v15_cases.py'
 permissions:
   contents: read
   actions: read
@@ -34,6 +35,7 @@ jobs:
           cd lab/kaggle/v04
           python -m py_compile stress_cf_v15_cases.py stress_cf_v15_cpu.py
           python stress_cf_v15_cases.py
+          python -m unittest test_v15_cases.py
       - name: Install public CPU base only
         run: |
           set -euo pipefail
