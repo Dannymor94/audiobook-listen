@@ -1,0 +1,33 @@
+name: V12 waveform feature diagnostic
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/v12-wave-features.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: source
+      - uses: actions/checkout@v7
+        with:
+          ref: e084da0eedf1bbfb0b64963a8723b0ab95fbfdf0
+          persist-credentials: false
+          path: gold
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --retries 0 --timeout 30 numpy==1.26.4
+      - run: python source/lab/kaggle/v04/v12_wave_features.py --test
+      - run: python source/lab/kaggle/v04/v12_wave_features.py "$GITHUB_WORKSPACE/gold" source/lab/kaggle/v04/v12-phrase-evidence.json "$RUNNER_TEMP/wave-features.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-wave-features
+          path: ${{ runner.temp }}/wave-features.json
+          if-no-files-found: error
+          retention-days: 7
