@@ -6,3 +6,6 @@ python /path/to/audiobook-listen/lab/kaggle/v04/private_author_pilot.py prepare 
 Disconnect internet if desired, then:
 python /path/to/audiobook-listen/lab/kaggle/v04/private_author_pilot.py run --project /path/to/audiobook --work ~/AudiobookPrivatePilot
 Open ~/AudiobookPrivatePilot/takes/listen.html. Requires project dependencies, enough free disk for pinned checkpoints and RAM for one 1.7B FP32 model at a time. Never use cloud for run. CI tests only synthetic reference and structure, no weights. Actual device, files and model execution are not accessible to ChatGPT. CF license unresolved. 
+
+## Launcher and retry policy
+Use the separate launch script: explicit prepare (public weights only), then run with network disconnected. Reuses exact cached base if present; otherwise separate private base cache. No dependency installation and no production writes intended; HF may update metadata in an existing exact base cache. Existing private work is never overwritten; failed takes are retained for diagnosis. Run reports model stage, stores local private logs only and stops on failure. Do not send logs or reference to public GitHub. Reference staging is atomic after validation. Code tests are synthetic and not proof of actual model execution. 

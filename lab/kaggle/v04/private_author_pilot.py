@@ -39,8 +39,9 @@ def prepare(project,work):
     # Public model downloads only. Existing base HF cache may be reused; no chapter data read.
     from model_fetch import fetch
     from stress_cf_fetch import main as fetch_cf
-    base_cache=project/"models/hf/hub"
-    require(base_cache.is_dir(),"EXISTING_BASE_CACHE_REQUIRED")
+    # Copy no production files; use a separate cache if exact base is not present locally.
+    existing=project/"models/hf/hub"
+    base_cache=existing if (existing/("models--"+BASE.replace("/","--"))/"snapshots"/BASE_REV).is_dir() else work/"base-cache"
     for key in ("HF_HUB_OFFLINE","TRANSFORMERS_OFFLINE"):os.environ.pop(key,None)
     os.environ.update(HF_HUB_DISABLE_IMPLICIT_TOKEN="1",HF_HUB_DISABLE_TELEMETRY="1")
     base=fetch(base_cache,work/"base-receipt.json")
@@ -53,12 +54,15 @@ def prepare(project,work):
 def stage_reference(project,work):
     source=project/"ref";dest=work/"reference"
     require(not dest.exists(),"REFERENCE_ALREADY_STAGED")
-    dest.mkdir(mode=0o700)
-    for name in ("ref_ch1.wav","ref_ch1.txt"):
-        p=(source/name).resolve(strict=True)
-        require(p.is_file() and p.is_relative_to(project.resolve()) and p.stat().st_size<=16*1024*1024,"REF_SOURCE")
-        shutil.copyfile(p,dest/name)
-    check_ref(dest/"ref_ch1.wav",dest/"ref_ch1.txt")
+    # Publish a fully validated staged reference, not a half-written folder.
+    with tempfile.TemporaryDirectory(prefix=".ref-stage-",dir=work) as tmp:
+        stage=Path(tmp)/"reference";stage.mkdir(mode=0o700)
+        for name in ("ref_ch1.wav","ref_ch1.txt"):
+            p=(source/name).resolve(strict=True)
+            require(p.is_file() and p.is_relative_to(project.resolve()) and p.stat().st_size<=16*1024*1024,"REF_SOURCE")
+            shutil.copyfile(p,stage/name)
+        check_ref(stage/"ref_ch1.wav",stage/"ref_ch1.txt")
+        stage.rename(dest)
     return dest
 def worker(model_name,work,out):
     local_only();validate_cases()
@@ -95,6 +99,7 @@ def worker(model_name,work,out):
         with wave.open(str(p),"rb") as f:require((f.getnchannels(),f.getsampwidth(),f.getframerate(),f.getnframes())==(1,2,sr,a.size),"WAV_VERIFY")
         rows.append({"id":name,"audio":p.name,"sha256":digest(p),"text":expected,"input":text,"mode":mode,"model":model,"revision":revision,"seed":SEED,"seconds":a.size/sr,"inference_seconds":time.monotonic()-t})
         (out/(name+".json")).write_text(json.dumps(rows[-1],ensure_ascii=False,indent=2))
+        print("AUTHOR_PILOT_CLIP",name,flush=True)
     (out/(model_name+"-evidence.json")).write_text(json.dumps({"rows":rows,"reference_sha256":r["audio_sha256"],"reference_text_sha256":r["text_sha256"],"model_receipt_sha256":info["receipt_sha256"],"research_only":True,"release_authorized":False},ensure_ascii=False,indent=2))
 def report(work,out):
     e=[json.loads((out/(model+"-evidence.json")).read_text()) for model in ("base","cf")]
@@ -124,8 +129,15 @@ def run(project,work):
     out.mkdir(mode=0o700)
     env=dict(os.environ,HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_TELEMETRY="1",HF_HUB_DISABLE_IMPLICIT_TOKEN="1",CUDA_VISIBLE_DEVICES="",TORCH_FORCE_WEIGHTS_ONLY_LOAD="1")
     for model in ("base","cf"):
-        # Sequential isolated model processes, no private text/path logging. No retry.
-        subprocess.run([sys.executable,str(Path(__file__).resolve()),"_worker",model,str(work),str(out)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=1800,check=True)
+        # Local private logs only; never upload or paste raw logs.
+        print("AUTHOR_PILOT_STAGE",model,flush=True)
+        with (out/(model+".private.log")).open("xb") as log:
+            try:
+                subprocess.run([sys.executable,str(Path(__file__).resolve()),"_worker",model,str(work),str(out)],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1800,check=True)
+            except subprocess.TimeoutExpired:
+                raise ValueError("AUTHOR_PILOT_TIMEOUT_"+model) from None
+            except subprocess.CalledProcessError:
+                raise ValueError("AUTHOR_PILOT_WORKER_FAILED_"+model) from None
     report(work,out)
     print("AUTHOR_PILOT_TECHNICAL_PASS 16; human review required",flush=True)
 class Tests(unittest.TestCase):
@@ -142,6 +154,12 @@ class Tests(unittest.TestCase):
             self.assertEqual(digest(a/w.name),digest(w))
             self.assertEqual(digest(a/t.name),digest(t))
             with self.assertRaisesRegex(ValueError,"REFERENCE_ALREADY_STAGED"):stage_reference(project,work)
+    def test_incomplete_stage(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);project=p/"project";(project/"ref").mkdir(parents=True)
+            work=p/"work";work.mkdir()
+            with self.assertRaises(FileNotFoundError):stage_reference(project,work)
+            self.assertFalse((work/"reference").exists())
     def test_git_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);(p/".git").mkdir()
