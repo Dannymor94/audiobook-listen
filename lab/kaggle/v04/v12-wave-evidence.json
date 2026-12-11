@@ -1,0 +1,739 @@
+{
+  "run": 48819187869,
+  "job": 150103057060,
+  "rows": [
+    {
+      "id": "piekar-target",
+      "sha256": "1684081a5e77218149feae9031aeb7ee2b8b4fc57fca2a65d1f46bd43652c567",
+      "impulse_candidates": [
+        {
+          "seconds": 1.9330416666666668,
+          "jump": 0.66497802734375,
+          "local_median_jump": 0.032318115234375,
+          "ratio": 20.576015108593012
+        },
+        {
+          "seconds": 1.84625,
+          "jump": 0.523284912109375,
+          "local_median_jump": 0.231597900390625,
+          "ratio": 2.259454473580182
+        },
+        {
+          "seconds": 7.861041666666667,
+          "jump": 0.4598388671875,
+          "local_median_jump": 0.17974853515625,
+          "ratio": 2.5582342954159594
+        },
+        {
+          "seconds": 0.09525,
+          "jump": 0.434967041015625,
+          "local_median_jump": 0.025634765625,
+          "ratio": 16.96785714285714
+        },
+        {
+          "seconds": 2.029916666666667,
+          "jump": 0.42742919921875,
+          "local_median_jump": 0.040679931640625,
+          "ratio": 10.507126781695424
+        }
+      ],
+      "word_anchors": [
+        {
+          "word": "пекаря",
+          "anchor_gaps": [
+            {
+              "from": "п",
+              "to": "е",
+              "seconds": 0.02
+            },
+            {
+              "from": "е",
+              "to": "к",
+              "seconds": 0.1
+            },
+            {
+              "from": "к",
+              "to": "а",
+              "seconds": 0.02
+            },
+            {
+              "from": "а",
+              "to": "р",
+              "seconds": 0.1
+            },
+            {
+              "from": "р",
+              "to": "я",
+              "seconds": 0.04
+            }
+          ],
+          "anchor_span": 0.3,
+          "alignment": 0.8912752072016398
+        },
+        {
+          "word": "деревянная",
+          "anchor_gaps": [
+            {
+              "from": "д",
+              "to": "е",
+              "seconds": 0.04
+            },
+            {
+              "from": "е",
+              "to": "р",
+              "seconds": 0.06
+            },
+            {
+              "from": "р",
+              "to": "е",
+              "seconds": 0.04
+            },
+            {
+              "from": "е",
+              "to": "в",
+              "seconds": 0.08
+            },
+            {
+              "from": "в",
+              "to": "я",
+              "seconds": 0.04
+            },
+            {
+              "from": "я",
+              "to": "н",
+              "seconds": 0.12
+            },
+            {
+              "from": "н",
+              "to": "н",
+              "seconds": 0.08
+            },
+            {
+              "from": "н",
+              "to": "а",
+              "seconds": 0.04
+            },
+            {
+              "from": "а",
+              "to": "я",
+              "seconds": 0.08
+            }
+          ],
+          "anchor_span": 0.6000000000000001,
+          "alignment": 0.9999603033065796
+        },
+        {
+          "word": "приготовленная",
+          "anchor_gaps": [
+            {
+              "from": "п",
+              "to": "р",
+              "seconds": 0.04
+            },
+            {
+              "from": "р",
+              "to": "и",
+              "seconds": 0.04
+            },
+            {
+              "from": "и",
+              "to": "г",
+              "seconds": 0.08
+            },
+            {
+              "from": "г",
+              "to": "о",
+              "seconds": 0.02
+            },
+            {
+              "from": "о",
+              "to": "т",
+              "seconds": 0.1
+            },
+            {
+              "from": "т",
+              "to": "о",
+              "seconds": 0.04
+            },
+            {
+              "from": "о",
+              "to": "в",
+              "seconds": 0.12
+            },
+            {
+              "from": "в",
+              "to": "л",
+              "seconds": 0.04
+            },
+            {
+              "from": "л",
+              "to": "е",
+              "seconds": 0.04
+            },
+            {
+              "from": "е",
+              "to": "н",
+              "seconds": 0.08
+            },
+            {
+              "from": "н",
+              "to": "н",
+              "seconds": 0.06
+            },
+            {
+              "from": "н",
+              "to": "а",
+              "seconds": 0.04
+            },
+            {
+              "from": "а",
+              "to": "я",
+              "seconds": 0.08
+            }
+          ],
+          "anchor_span": 0.8000000000000007,
+          "alignment": 0.9897815670285907
+        }
+      ]
+    },
+    {
+      "id": "piekar-full",
+      "sha256": "333dd4b18307a6446c9a3058c4b0d463c62d71dcb9ebcce2e40064ec62f49e92",
+      "impulse_candidates": [
+        {
+          "seconds": 0.41870833333333335,
+          "jump": 0.332427978515625,
+          "local_median_jump": 0.018798828125,
+          "ratio": 17.683441558441558
+        },
+        {
+          "seconds": 0.09583333333333334,
+          "jump": 0.2965087890625,
+          "local_median_jump": 0.033050537109375,
+          "ratio": 8.971375807940905
+        },
+        {
+          "seconds": 0.5664166666666667,
+          "jump": 0.2626953125,
+          "local_median_jump": 0.019439697265625,
+          "ratio": 13.513343799058084
+        },
+        {
+          "seconds": 3.5402916666666666,
+          "jump": 0.228759765625,
+          "local_median_jump": 0.030670166015625,
+          "ratio": 7.458706467661692
+        },
+        {
+          "seconds": 1.9417083333333334,
+          "jump": 0.22406005859375,
+          "local_median_jump": 0.021087646484375,
+          "ratio": 10.625180897250361
+        }
+      ],
+      "word_anchors": [
+        {
+          "word": "пекаря",
+          "anchor_gaps": [
+            {
+              "from": "п",
+              "to": "е",
+              "seconds": 0.04
+            },
+            {
+              "from": "е",
+              "to": "к",
+              "seconds": 0.12
+            },
+            {
+              "from": "к",
+              "to": "а",
+              "seconds": 0.02
+            },
+            {
+              "from": "а",
+              "to": "р",
+              "seconds": 0.06
+            },
+            {
+              "from": "р",
+              "to": "я",
+              "seconds": 0.02
+            }
+          ],
+          "anchor_span": 0.28,
+          "alignment": 0.8560167054335276
+        },
+        {
+          "word": "деревянная",
+          "anchor_gaps": [
+            {
+              "from": "д",
+              "to": "е",
+              "seconds": 0.02
+            },
+            {
+              "from": "е",
+              "to": "р",
+              "seconds": 0.06
+            },
+            {
+              "from": "р",
+              "to": "е",
+              "seconds": 0.02
+            },
+            {
+              "from": "е",
+              "to": "в",
+              "seconds": 0.06
+            },
+            {
+              "from": "в",
+              "to": "я",
+              "seconds": 0.04
+            },
+            {
+              "from": "я",
+              "to": "н",
+              "seconds": 0.1
+            },
+            {
+              "from": "н",
+              "to": "н",
+              "seconds": 0.08
+            },
+            {
+              "from": "н",
+              "to": "а",
+              "seconds": 0.04
+            },
+            {
+              "from": "а",
+              "to": "я",
+              "seconds": 0.02
+            }
+          ],
+          "anchor_span": 0.4600000000000002,
+          "alignment": 0.9184381097555161
+        },
+        {
+          "word": "приготовленная",
+          "anchor_gaps": [
+            {
+              "from": "п",
+              "to": "р",
+              "seconds": 0.04
+            },
+            {
+              "from": "р",
+              "to": "и",
+              "seconds": 0.02
+            },
+            {
+              "from": "и",
+              "to": "г",
+              "seconds": 0.06
+            },
+            {
+              "from": "г",
+              "to": "о",
+              "seconds": 0.04
+            },
+            {
+              "from": "о",
+              "to": "т",
+              "seconds": 0.08
+            },
+            {
+              "from": "т",
+              "to": "о",
+              "seconds": 0.04
+            },
+            {
+              "from": "о",
+              "to": "в",
+              "seconds": 0.08
+            },
+            {
+              "from": "в",
+              "to": "л",
+              "seconds": 0.04
+            },
+            {
+              "from": "л",
+              "to": "е",
+              "seconds": 0.04
+            },
+            {
+              "from": "е",
+              "to": "н",
+              "seconds": 0.06
+            },
+            {
+              "from": "н",
+              "to": "н",
+              "seconds": 0.06
+            },
+            {
+              "from": "н",
+              "to": "а",
+              "seconds": 0.02
+            },
+            {
+              "from": "а",
+              "to": "я",
+              "seconds": 0.06
+            }
+          ],
+          "anchor_span": 0.6600000000000001,
+          "alignment": 0.9999483568327767
+        }
+      ]
+    },
+    {
+      "id": "museum-target",
+      "sha256": "e39cff35e3083b6025bbfccb6e02fd0bb28003ec70187b005cc53e13dfa17592",
+      "impulse_candidates": [
+        {
+          "seconds": 1.3242916666666666,
+          "jump": 0.21051025390625,
+          "local_median_jump": 0.008880615234375,
+          "ratio": 23.70446735395189
+        },
+        {
+          "seconds": 1.2646666666666666,
+          "jump": 0.171173095703125,
+          "local_median_jump": 0.00665283203125,
+          "ratio": 25.729357798165136
+        },
+        {
+          "seconds": 1.91,
+          "jump": 0.16534423828125,
+          "local_median_jump": 0.012359619140625,
+          "ratio": 13.377777777777778
+        },
+        {
+          "seconds": 0.47541666666666665,
+          "jump": 0.158721923828125,
+          "local_median_jump": 0.032196044921875,
+          "ratio": 4.929857819905213
+        },
+        {
+          "seconds": 4.138,
+          "jump": 0.1541748046875,
+          "local_median_jump": 0.00531005859375,
+          "ratio": 29.03448275862069
+        }
+      ],
+      "word_anchors": []
+    },
+    {
+      "id": "museum-full",
+      "sha256": "11280d4859cc7a3d17bd816fe703833e27cc6f9498b017d9a320f7188bf27036",
+      "impulse_candidates": [
+        {
+          "seconds": 1.1877916666666666,
+          "jump": 1.168701171875,
+          "local_median_jump": 0.036285400390625,
+          "ratio": 32.20857863751051
+        },
+        {
+          "seconds": 1.0775,
+          "jump": 0.459686279296875,
+          "local_median_jump": 0.042816162109375,
+          "ratio": 10.736279401282966
+        },
+        {
+          "seconds": 1.7091666666666667,
+          "jump": 0.449798583984375,
+          "local_median_jump": 0.012939453125,
+          "ratio": 34.761792452830186
+        },
+        {
+          "seconds": 4.4755416666666665,
+          "jump": 0.378692626953125,
+          "local_median_jump": 0.066162109375,
+          "ratio": 5.7237084870848705
+        },
+        {
+          "seconds": 3.059833333333333,
+          "jump": 0.359130859375,
+          "local_median_jump": 0.020355224609375,
+          "ratio": 17.643178410794604
+        }
+      ],
+      "word_anchors": []
+    },
+    {
+      "id": "squirrels-target",
+      "sha256": "394e7f81b5a017225eb868728b082ceeef0e058cd8d47694b1e8ede3322f7ed2",
+      "impulse_candidates": [
+        {
+          "seconds": 1.25775,
+          "jump": 0.861907958984375,
+          "local_median_jump": 0.00140380859375,
+          "ratio": 613.9782608695652
+        },
+        {
+          "seconds": 0.306625,
+          "jump": 0.23077392578125,
+          "local_median_jump": 0.01800537109375,
+          "ratio": 12.816949152542373
+        },
+        {
+          "seconds": 0.468125,
+          "jump": 0.205474853515625,
+          "local_median_jump": 0.024688720703125,
+          "ratio": 8.322620519159456
+        },
+        {
+          "seconds": 0.6511666666666667,
+          "jump": 0.1451416015625,
+          "local_median_jump": 0.00665283203125,
+          "ratio": 21.81651376146789
+        },
+        {
+          "seconds": 0.09166666666666666,
+          "jump": 0.14202880859375,
+          "local_median_jump": 0.0135498046875,
+          "ratio": 10.481981981981981
+        }
+      ],
+      "word_anchors": [
+        {
+          "word": "по",
+          "anchor_gaps": [
+            {
+              "from": "п",
+              "to": "о",
+              "seconds": 0.02
+            }
+          ],
+          "anchor_span": 0.040000000000000036,
+          "alignment": 0.9985885620117188
+        }
+      ]
+    },
+    {
+      "id": "squirrels-full",
+      "sha256": "5441437ec5d651e54b1460258cf4276e2957543e29a5ea67d414155768e9d272",
+      "impulse_candidates": [
+        {
+          "seconds": 0.219,
+          "jump": 0.28680419921875,
+          "local_median_jump": 0.0296630859375,
+          "ratio": 9.668724279835391
+        },
+        {
+          "seconds": 0.35270833333333335,
+          "jump": 0.280670166015625,
+          "local_median_jump": 0.009063720703125,
+          "ratio": 30.966329966329965
+        },
+        {
+          "seconds": 1.3182083333333334,
+          "jump": 0.266448974609375,
+          "local_median_jump": 0.01507568359375,
+          "ratio": 17.67408906882591
+        },
+        {
+          "seconds": 0.517125,
+          "jump": 0.23895263671875,
+          "local_median_jump": 0.015716552734375,
+          "ratio": 15.20388349514563
+        },
+        {
+          "seconds": 0.9256666666666666,
+          "jump": 0.199554443359375,
+          "local_median_jump": 0.01153564453125,
+          "ratio": 17.298941798941797
+        }
+      ],
+      "word_anchors": [
+        {
+          "word": "по",
+          "anchor_gaps": [
+            {
+              "from": "п",
+              "to": "о",
+              "seconds": 0.02
+            }
+          ],
+          "anchor_span": 0.040000000000000036,
+          "alignment": 0.9994833469390869
+        }
+      ]
+    },
+    {
+      "id": "protein-target",
+      "sha256": "7265bb331c2201895259988b6fa42b5200dfa79cf7385945fcf166780f0ba823",
+      "impulse_candidates": [
+        {
+          "seconds": 0.949875,
+          "jump": 0.358123779296875,
+          "local_median_jump": 0.012359619140625,
+          "ratio": 28.97530864197531
+        },
+        {
+          "seconds": 0.3772083333333333,
+          "jump": 0.322540283203125,
+          "local_median_jump": 0.012298583984375,
+          "ratio": 26.225806451612904
+        },
+        {
+          "seconds": 0.77125,
+          "jump": 0.3182373046875,
+          "local_median_jump": 0.01983642578125,
+          "ratio": 16.043076923076924
+        },
+        {
+          "seconds": 1.3773333333333333,
+          "jump": 0.287384033203125,
+          "local_median_jump": 0.010498046875,
+          "ratio": 27.375
+        },
+        {
+          "seconds": 1.0340416666666667,
+          "jump": 0.278778076171875,
+          "local_median_jump": 0.01739501953125,
+          "ratio": 16.026315789473685
+        }
+      ],
+      "word_anchors": [
+        {
+          "word": "организму",
+          "anchor_gaps": [
+            {
+              "from": "о",
+              "to": "р",
+              "seconds": 0.04
+            },
+            {
+              "from": "р",
+              "to": "г",
+              "seconds": 0.04
+            },
+            {
+              "from": "г",
+              "to": "а",
+              "seconds": 0.04
+            },
+            {
+              "from": "а",
+              "to": "н",
+              "seconds": 0.06
+            },
+            {
+              "from": "н",
+              "to": "и",
+              "seconds": 0.04
+            },
+            {
+              "from": "и",
+              "to": "з",
+              "seconds": 0.1
+            },
+            {
+              "from": "з",
+              "to": "м",
+              "seconds": 0.08
+            },
+            {
+              "from": "м",
+              "to": "у",
+              "seconds": 0.04
+            }
+          ],
+          "anchor_span": 0.45999999999999996,
+          "alignment": 0.999963621298472
+        }
+      ]
+    },
+    {
+      "id": "protein-full",
+      "sha256": "7a0ce11d494abfff852468075bb79f6b1819f47ff8c474faa8783254dc6416fb",
+      "impulse_candidates": [
+        {
+          "seconds": 0.41308333333333336,
+          "jump": 0.3504638671875,
+          "local_median_jump": 0.014251708984375,
+          "ratio": 24.59100642398287
+        },
+        {
+          "seconds": 0.3531666666666667,
+          "jump": 0.3406982421875,
+          "local_median_jump": 0.021331787109375,
+          "ratio": 15.971387696709584
+        },
+        {
+          "seconds": 1.1568333333333334,
+          "jump": 0.328216552734375,
+          "local_median_jump": 0.010498046875,
+          "ratio": 31.26453488372093
+        },
+        {
+          "seconds": 1.6349166666666666,
+          "jump": 0.272216796875,
+          "local_median_jump": 0.01300048828125,
+          "ratio": 20.938967136150236
+        },
+        {
+          "seconds": 0.8075416666666667,
+          "jump": 0.231170654296875,
+          "local_median_jump": 0.00982666015625,
+          "ratio": 23.524844720496894
+        }
+      ],
+      "word_anchors": [
+        {
+          "word": "организму",
+          "anchor_gaps": [
+            {
+              "from": "о",
+              "to": "р",
+              "seconds": 0.04
+            },
+            {
+              "from": "р",
+              "to": "г",
+              "seconds": 0.06
+            },
+            {
+              "from": "г",
+              "to": "а",
+              "seconds": 0.02
+            },
+            {
+              "from": "а",
+              "to": "н",
+              "seconds": 0.1
+            },
+            {
+              "from": "н",
+              "to": "и",
+              "seconds": 0.04
+            },
+            {
+              "from": "и",
+              "to": "з",
+              "seconds": 0.14
+            },
+            {
+              "from": "з",
+              "to": "м",
+              "seconds": 0.06
+            },
+            {
+              "from": "м",
+              "to": "у",
+              "seconds": 0.04
+            }
+          ],
+          "anchor_span": 0.52,
+          "alignment": 0.9999383952882555
+        }
+      ]
+    }
+  ],
+  "research_only": true
+}

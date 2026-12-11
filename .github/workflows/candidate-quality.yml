@@ -1,0 +1,16 @@
+name: Research candidate quality contract
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths: ['.github/workflows/candidate-quality.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 lab/kaggle/v04/candidate_quality.py
