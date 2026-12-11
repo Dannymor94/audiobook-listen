@@ -1,0 +1,2 @@
+# V13 QC
+Run 48822707981 job 150115604606 completed: synthesis 5/5, export 5/5 and artifact roundtrip 5/5. Quality contract run 48822708056 job 150115603694: 7 tests passed. Exact logs pinned for independent QC. All-word target marks checked against corrected oracle; waveform candidate features and exploratory impulse flag (jump >=0.5 and ratio >=100, chosen after V12, unqualified) only prioritize review. No reliable duration detector; no automatic release. No GPU or author data. Human quality remains unverified.
