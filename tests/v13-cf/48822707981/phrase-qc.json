@@ -1,0 +1,707 @@
+{
+  "source_run": 48822707981,
+  "research_only": true,
+  "rows": [
+    {
+      "id": 1,
+      "case_id": "piekar-selective-137",
+      "sha256": "70ae540131749989b30e663d098148ff7431e74aabee084e948820e08adc4d38",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 15,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "кухне",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999464154243469,
+          "alignment": 0.8290328830480576
+        },
+        {
+          "word": "пекаря",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999911785125732,
+          "alignment": 0.9928522408008575
+        },
+        {
+          "word": "стояла",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.9867745240529379
+        },
+        {
+          "word": "большая",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9998929500579834,
+          "alignment": 0.9963844333376203
+        },
+        {
+          "word": "деревянная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999992847442627,
+          "alignment": 0.9999729692935944
+        },
+        {
+          "word": "миска",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.965354073047638
+        },
+        {
+          "word": "которой",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999997615814209,
+          "alignment": 0.9915399551391602
+        },
+        {
+          "word": "лежала",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999935428301493
+        },
+        {
+          "word": "мука",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9846813678741455,
+          "alignment": 0.9998150020837784
+        },
+        {
+          "word": "приготовленная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999767414161137
+        },
+        {
+          "word": "свежего",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9992012977600098,
+          "alignment": 0.9999818631580898
+        },
+        {
+          "word": "хлеба",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9995599389076233,
+          "alignment": 0.9999935388565063
+        },
+        {
+          "word": "небольших",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9998714526494344
+        },
+        {
+          "word": "праздничных",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.999899528243325
+        },
+        {
+          "word": "пирогов",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9997394340378898
+        }
+      ],
+      "impulse_candidates": [
+        {
+          "seconds": 1.6657916666666666,
+          "jump": 0.310882568359375,
+          "local_median_jump": 0.017578125,
+          "ratio": 17.68576388888889
+        },
+        {
+          "seconds": 0.8931666666666667,
+          "jump": 0.300445556640625,
+          "local_median_jump": 0.056121826171875,
+          "ratio": 5.353452963567156
+        },
+        {
+          "seconds": 4.583916666666667,
+          "jump": 0.28961181640625,
+          "local_median_jump": 0.01873779296875,
+          "ratio": 15.456026058631922
+        },
+        {
+          "seconds": 1.602125,
+          "jump": 0.269622802734375,
+          "local_median_jump": 0.02374267578125,
+          "ratio": 11.356041131105398
+        },
+        {
+          "seconds": 0.12879166666666667,
+          "jump": 0.261871337890625,
+          "local_median_jump": 0.01849365234375,
+          "ratio": 14.16006600660066
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 2,
+      "case_id": "piekar-full-137",
+      "sha256": "e597cd7488bfe1029bd0511d4cd4963e186122c7a29be4972e537014a3c2d233",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "пекаря"
+          ],
+          "op": "replace",
+          "recognized": [
+            "пекаре"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 15,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "кухне",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.9975647687911987
+        },
+        {
+          "word": "пекаря",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999990463256836,
+          "alignment": 0.9765076736609141
+        },
+        {
+          "word": "стояла",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9998324712117513
+        },
+        {
+          "word": "большая",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9997965693473816,
+          "alignment": 0.9999918256487165
+        },
+        {
+          "word": "деревянная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999549984931946,
+          "alignment": 0.8998937350348569
+        },
+        {
+          "word": "миска",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9996165633201599,
+          "alignment": 0.9967585206031799
+        },
+        {
+          "word": "которой",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999997615814209,
+          "alignment": 0.9999526313373021
+        },
+        {
+          "word": "лежала",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999803900718689
+        },
+        {
+          "word": "мука",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999521374702454
+        },
+        {
+          "word": "приготовленная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999949336051941,
+          "alignment": 0.912861555814743
+        },
+        {
+          "word": "свежего",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.999984894480024
+        },
+        {
+          "word": "хлеба",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999222159385681,
+          "alignment": 0.9999946832656861
+        },
+        {
+          "word": "небольших",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.999999463558197,
+          "alignment": 0.9999054802788628
+        },
+        {
+          "word": "праздничных",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9996143579483032,
+          "alignment": 0.9912659471685236
+        },
+        {
+          "word": "пирогов",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.8571052069225767
+        }
+      ],
+      "impulse_candidates": [
+        {
+          "seconds": 4.772708333333333,
+          "jump": 0.331817626953125,
+          "local_median_jump": 0.026519775390625,
+          "ratio": 12.512082853855006
+        },
+        {
+          "seconds": 5.8261666666666665,
+          "jump": 0.32647705078125,
+          "local_median_jump": 0.02099609375,
+          "ratio": 15.549418604651162
+        },
+        {
+          "seconds": 4.877916666666667,
+          "jump": 0.32220458984375,
+          "local_median_jump": 0.032501220703125,
+          "ratio": 9.913615023474179
+        },
+        {
+          "seconds": 3.89875,
+          "jump": 0.303558349609375,
+          "local_median_jump": 0.012359619140625,
+          "ratio": 24.560493827160492
+        },
+        {
+          "seconds": 3.4759166666666665,
+          "jump": 0.29681396484375,
+          "local_median_jump": 0.01702880859375,
+          "ratio": 17.43010752688172
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 3,
+      "case_id": "museum-full-137",
+      "sha256": "a5182d3c2d2acc17d229cb15dbd086a616e8e243b47a058a6d322fb29f3a8f12",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 15,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "небольшом",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9783693419562446
+        },
+        {
+          "word": "зале",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999960362911224
+        },
+        {
+          "word": "музея",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9985172152519226,
+          "alignment": 0.8003785916604101
+        },
+        {
+          "word": "объясняли",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.9999221430884467
+        },
+        {
+          "word": "почему",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9996432662010193,
+          "alignment": 0.9999975363413492
+        },
+        {
+          "word": "сердце",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9998009204864502,
+          "alignment": 0.9987983306248983
+        },
+        {
+          "word": "является",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999999463558197,
+          "alignment": 0.9997728914022446
+        },
+        {
+          "word": "важнейшим",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999996423721313,
+          "alignment": 0.9999886618720161
+        },
+        {
+          "word": "органом",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999869040080479
+        },
+        {
+          "word": "человека",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9709016159176826
+        },
+        {
+          "word": "какую",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9990205764770508,
+          "alignment": 0.9999886989593506
+        },
+        {
+          "word": "играет",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9859885374704996
+        },
+        {
+          "word": "регулярная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9995374083518982
+        },
+        {
+          "word": "физическая",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.996139395236969
+        },
+        {
+          "word": "активность",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999924898147583,
+          "alignment": 0.9999790668487549
+        }
+      ],
+      "impulse_candidates": [
+        {
+          "seconds": 1.0573333333333332,
+          "jump": 0.404449462890625,
+          "local_median_jump": 0.025238037109375,
+          "ratio": 16.02539298669891
+        },
+        {
+          "seconds": 6.497458333333333,
+          "jump": 0.3951416015625,
+          "local_median_jump": 0.025421142578125,
+          "ratio": 15.543817527010804
+        },
+        {
+          "seconds": 3.1766666666666667,
+          "jump": 0.36016845703125,
+          "local_median_jump": 0.034759521484375,
+          "ratio": 10.361720807726076
+        },
+        {
+          "seconds": 0.6492083333333334,
+          "jump": 0.355133056640625,
+          "local_median_jump": 0.04180908203125,
+          "ratio": 8.494160583941605
+        },
+        {
+          "seconds": 1.5899166666666666,
+          "jump": 0.329559326171875,
+          "local_median_jump": 0.017181396484375,
+          "ratio": 19.181172291296626
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 4,
+      "case_id": "squirrels-full-137",
+      "sha256": "030b6717f36e3ae2dafa5f76e880d6f93cd68e5273084dd2b130b90e6b581b26",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 4,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "рыжие",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9998173713684082,
+          "alignment": 0.9998937964439392
+        },
+        {
+          "word": "белки",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999997615814209,
+          "alignment": 0.9999909162521362
+        },
+        {
+          "word": "прыгали",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999191761016846,
+          "alignment": 0.9999884196690151
+        },
+        {
+          "word": "веткам",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9888160626093546
+        }
+      ],
+      "impulse_candidates": [
+        {
+          "seconds": 0.3433333333333333,
+          "jump": 0.39984130859375,
+          "local_median_jump": 0.037322998046875,
+          "ratio": 10.713000817661488
+        },
+        {
+          "seconds": 0.5275416666666667,
+          "jump": 0.303192138671875,
+          "local_median_jump": 0.037322998046875,
+          "ratio": 8.12346688470973
+        },
+        {
+          "seconds": 1.5305,
+          "jump": 0.2559814453125,
+          "local_median_jump": 0.0198974609375,
+          "ratio": 12.865030674846626
+        },
+        {
+          "seconds": 1.34175,
+          "jump": 0.21209716796875,
+          "local_median_jump": 0.01788330078125,
+          "ratio": 11.860068259385665
+        },
+        {
+          "seconds": 0.13904166666666667,
+          "jump": 0.2073974609375,
+          "local_median_jump": 0.019989013671875,
+          "ratio": 10.375572519083969
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 5,
+      "case_id": "protein-full-137",
+      "sha256": "84aaf01683452b47ff2fe3f8bf8be918c5c52538b0e23b0347f5e14a0eb91c38",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "необходимы"
+          ],
+          "op": "replace",
+          "recognized": [
+            "необходимые",
+            "в"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 3,
+        "mismatch": 1,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "пищевые",
+          "expected": 3,
+          "observed": 2,
+          "status": "mismatch",
+          "margin": 0.6862845420837402,
+          "alignment": 0.9718760677746364
+        },
+        {
+          "word": "белки",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999067485332489,
+          "alignment": 0.995534074306488
+        },
+        {
+          "word": "необходимы",
+          "expected": 4,
+          "observed": 4,
+          "status": "match",
+          "margin": 0.9996908903121948,
+          "alignment": 0.9918399930000306
+        },
+        {
+          "word": "организму",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9932024478912354,
+          "alignment": 0.9995937214957343
+        }
+      ],
+      "impulse_candidates": [
+        {
+          "seconds": 0.3727083333333333,
+          "jump": 0.398773193359375,
+          "local_median_jump": 0.025634765625,
+          "ratio": 15.55595238095238
+        },
+        {
+          "seconds": 0.15554166666666666,
+          "jump": 0.35125732421875,
+          "local_median_jump": 0.057861328125,
+          "ratio": 6.070675105485232
+        },
+        {
+          "seconds": 0.04975,
+          "jump": 0.35015869140625,
+          "local_median_jump": 0.01165771484375,
+          "ratio": 30.036649214659686
+        },
+        {
+          "seconds": 1.778,
+          "jump": 0.31787109375,
+          "local_median_jump": 0.02117919921875,
+          "ratio": 15.00864553314121
+        },
+        {
+          "seconds": 1.3067083333333334,
+          "jump": 0.29351806640625,
+          "local_median_jump": 0.02093505859375,
+          "ratio": 14.020408163265307
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    }
+  ],
+  "release_authorized": false
+}
