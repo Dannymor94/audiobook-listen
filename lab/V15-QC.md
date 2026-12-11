@@ -1,0 +1,2 @@
+# V15 review package
+Source 48840428876; final QC run 48842128902 success. 12/12 target stress matches, 10/12 all marked word matches (03 саду mismatch, 08 поезд abstention), 7/12 Whisper exact, 12/12 no exploratory impulse flags, 6/12 priority. One clip has two PCM rail samples (02), not proof audible clipping. Five lexical disagreements 03,04,07,09,10 need human lexical adjudication; 01 and 06 control examples. Seven primary clips total 10.96 seconds, other five optional. No machine acceptance, no human author sample. All original hashes retained. 

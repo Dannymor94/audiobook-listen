@@ -1,0 +1,1040 @@
+{
+  "source_run": 48840428876,
+  "research_only": true,
+  "rows": [
+    {
+      "id": 1,
+      "case_id": "h01",
+      "sha256": "445e789cc5134b3e4e5aadcbc534695ee43107f4b3476d2771a3e689a1388a94",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 3,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "кружки",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "столе",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999011158943176
+        },
+        {
+          "word": "лежали",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999999463558197,
+          "alignment": 0.9999803205331167
+        },
+        {
+          "word": "кружки",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999788403511047,
+          "alignment": 0.9570144017537435
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.36,
+      "ctc_transcript": "на столе лежали две кружки",
+      "impulse_candidates": [
+        {
+          "seconds": 0.395125,
+          "jump": 0.361724853515625,
+          "local_median_jump": 0.020660400390625,
+          "ratio": 17.50812407680945
+        },
+        {
+          "seconds": 0.6322916666666667,
+          "jump": 0.296539306640625,
+          "local_median_jump": 0.013214111328125,
+          "ratio": 22.44110854503464
+        },
+        {
+          "seconds": 0.27145833333333336,
+          "jump": 0.27154541015625,
+          "local_median_jump": 0.020660400390625,
+          "ratio": 13.14327917282127
+        },
+        {
+          "seconds": 0.4829583333333333,
+          "jump": 0.2313232421875,
+          "local_median_jump": 0.0086669921875,
+          "ratio": 26.690140845070424
+        },
+        {
+          "seconds": 0.9418333333333333,
+          "jump": 0.194244384765625,
+          "local_median_jump": 0.007659912109375,
+          "ratio": 25.358565737051794
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 2,
+      "case_id": "h02",
+      "sha256": "197e3adbe644f4adfd3a79f7ce204b9b291bc4558f10d699390b96b7e3d93a2a",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 3,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "кружки",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "дети",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.90867480635643
+        },
+        {
+          "word": "посещают",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999943971633911
+        },
+        {
+          "word": "кружки",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9973644018173218,
+          "alignment": 0.9999883572260538
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.36,
+      "ctc_transcript": "дети посещают кружки",
+      "impulse_candidates": [
+        {
+          "seconds": 0.13595833333333332,
+          "jump": 0.537322998046875,
+          "local_median_jump": 0.0218505859375,
+          "ratio": 24.59078212290503
+        },
+        {
+          "seconds": 0.6798333333333333,
+          "jump": 0.2833251953125,
+          "local_median_jump": 0.02716064453125,
+          "ratio": 10.431460674157304
+        },
+        {
+          "seconds": 0.7344583333333333,
+          "jump": 0.234588623046875,
+          "local_median_jump": 0.016326904296875,
+          "ratio": 14.368224299065421
+        },
+        {
+          "seconds": 0.544625,
+          "jump": 0.233978271484375,
+          "local_median_jump": 0.04876708984375,
+          "ratio": 4.797872340425532
+        },
+        {
+          "seconds": 0.26295833333333335,
+          "jump": 0.173828125,
+          "local_median_jump": 0.00848388671875,
+          "ratio": 20.489208633093526
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 3,
+      "case_id": "h03",
+      "sha256": "8dd73f7093cfc02b3dcac2255059a2dfc6bf638537c5701a270949416f5bafc3",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "цвел",
+            "ирис"
+          ],
+          "op": "replace",
+          "recognized": [
+            "свел",
+            "и",
+            "рис"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 1,
+        "mismatch": 1,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "ирис",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "саду",
+          "expected": 2,
+          "observed": 1,
+          "status": "mismatch",
+          "margin": 0.3670760989189148,
+          "alignment": 0.9999732971191406
+        },
+        {
+          "word": "ирис",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999988079071045,
+          "alignment": 0.8471977487206459
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.04,
+      "ctc_transcript": "в саду свел ирес",
+      "impulse_candidates": [
+        {
+          "seconds": 0.16995833333333332,
+          "jump": 0.227386474609375,
+          "local_median_jump": 0.0233154296875,
+          "ratio": 9.752617801047121
+        },
+        {
+          "seconds": 0.7765416666666667,
+          "jump": 0.222381591796875,
+          "local_median_jump": 0.0042724609375,
+          "ratio": 52.05
+        },
+        {
+          "seconds": 0.11966666666666667,
+          "jump": 0.17742919921875,
+          "local_median_jump": 0.044677734375,
+          "ratio": 3.971311475409836
+        },
+        {
+          "seconds": 0.4605,
+          "jump": 0.16107177734375,
+          "local_median_jump": 0.03485107421875,
+          "ratio": 4.621716287215412
+        },
+        {
+          "seconds": 0.6108333333333333,
+          "jump": 0.15728759765625,
+          "local_median_jump": 0.00665283203125,
+          "ratio": 23.642201834862384
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 4,
+      "case_id": "h04",
+      "sha256": "03b64f74d3e2a943ce3c46a7cb1a0a9a28e06f5bc9d625158f35e9ac6375106c",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "сливочный",
+            "ирис"
+          ],
+          "op": "replace",
+          "recognized": [
+            "сривочный",
+            "рис"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 4,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "ирис",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "она",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999885559082031
+        },
+        {
+          "word": "купила",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999933123588562,
+          "alignment": 0.9935890833536783
+        },
+        {
+          "word": "сливочный",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.8889507454910522
+        },
+        {
+          "word": "ирис",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9996986985206604,
+          "alignment": 0.7533956984989345
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.52,
+      "ctc_transcript": "она вкупила сривочный рис",
+      "impulse_candidates": [
+        {
+          "seconds": 0.5169583333333333,
+          "jump": 0.341522216796875,
+          "local_median_jump": 0.0128173828125,
+          "ratio": 26.645238095238096
+        },
+        {
+          "seconds": 0.20591666666666666,
+          "jump": 0.270599365234375,
+          "local_median_jump": 0.02008056640625,
+          "ratio": 13.475683890577507
+        },
+        {
+          "seconds": 0.853375,
+          "jump": 0.252166748046875,
+          "local_median_jump": 0.0096435546875,
+          "ratio": 26.14873417721519
+        },
+        {
+          "seconds": 1.34575,
+          "jump": 0.251861572265625,
+          "local_median_jump": 0.01007080078125,
+          "ratio": 25.009090909090908
+        },
+        {
+          "seconds": 0.715375,
+          "jump": 0.217041015625,
+          "local_median_jump": 0.044708251953125,
+          "ratio": 4.854607508532423
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 5,
+      "case_id": "h05",
+      "sha256": "2cd0f6fbda0957412b7c33dbbedc62debfc4fa4eb4dd587b7ee5d38e9595cf46",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 3,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "броня",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "броня",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.999922513961792,
+          "alignment": 0.9999950408935547
+        },
+        {
+          "word": "номер",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999964714050293
+        },
+        {
+          "word": "сохранилась",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9998050928115845,
+          "alignment": 0.99015873670578
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.84,
+      "ctc_transcript": "броня на номер сохранилась",
+      "impulse_candidates": [
+        {
+          "seconds": 0.8837083333333333,
+          "jump": 0.219329833984375,
+          "local_median_jump": 0.01397705078125,
+          "ratio": 15.692139737991265
+        },
+        {
+          "seconds": 1.401,
+          "jump": 0.209747314453125,
+          "local_median_jump": 0.0201416015625,
+          "ratio": 10.413636363636364
+        },
+        {
+          "seconds": 0.7627083333333333,
+          "jump": 0.20391845703125,
+          "local_median_jump": 0.017852783203125,
+          "ratio": 11.422222222222222
+        },
+        {
+          "seconds": 0.20029166666666667,
+          "jump": 0.18548583984375,
+          "local_median_jump": 0.013519287109375,
+          "ratio": 13.720090293453724
+        },
+        {
+          "seconds": 1.0185,
+          "jump": 0.17889404296875,
+          "local_median_jump": 0.011505126953125,
+          "ratio": 15.549071618037136
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 6,
+      "case_id": "h06",
+      "sha256": "23f1075efba56c5115b5fc2520882893fbc75ded266943f7df11416b6b21f60e",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 3,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "броня",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "броня",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999894380569458,
+          "alignment": 0.9678745269775391
+        },
+        {
+          "word": "защитила",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9996375441551208,
+          "alignment": 0.9999665692448616
+        },
+        {
+          "word": "машину",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9998483657836914,
+          "alignment": 0.9999911387761434
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.36,
+      "ctc_transcript": "броня защитила машину",
+      "impulse_candidates": [
+        {
+          "seconds": 0.27529166666666666,
+          "jump": 1.231536865234375,
+          "local_median_jump": 0.02471923828125,
+          "ratio": 49.82098765432099
+        },
+        {
+          "seconds": 0.947,
+          "jump": 0.221282958984375,
+          "local_median_jump": 0.014678955078125,
+          "ratio": 15.074844074844075
+        },
+        {
+          "seconds": 0.7350416666666667,
+          "jump": 0.2081298828125,
+          "local_median_jump": 0.011810302734375,
+          "ratio": 17.622739018087856
+        },
+        {
+          "seconds": 0.52475,
+          "jump": 0.185394287109375,
+          "local_median_jump": 0.04010009765625,
+          "ratio": 4.623287671232877
+        },
+        {
+          "seconds": 0.849625,
+          "jump": 0.1783447265625,
+          "local_median_jump": 0.011505126953125,
+          "ratio": 15.50132625994695
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 7,
+      "case_id": "h07",
+      "sha256": "b8c44a8dcdb58959aa5a35419035d78b1a993346d9881e13c2a2598acd5ade88",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "тропа"
+          ],
+          "op": "replace",
+          "recognized": [
+            "трапа"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 4,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "уже",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "эта",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999921321868896,
+          "alignment": 0.7523144880930582
+        },
+        {
+          "word": "тропа",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9954814314842224,
+          "alignment": 0.7859916138928383
+        },
+        {
+          "word": "уже",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999556541442871,
+          "alignment": 0.9999953111012777
+        },
+        {
+          "word": "дороги",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.8370051383972168,
+          "alignment": 0.9999915560086569
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.44,
+      "ctc_transcript": "это трапа уже дороги",
+      "impulse_candidates": [
+        {
+          "seconds": 0.04045833333333333,
+          "jump": 0.368133544921875,
+          "local_median_jump": 0.03167724609375,
+          "ratio": 11.621387283236995
+        },
+        {
+          "seconds": 0.47279166666666667,
+          "jump": 0.251953125,
+          "local_median_jump": 0.018524169921875,
+          "ratio": 13.601317957166392
+        },
+        {
+          "seconds": 0.1685,
+          "jump": 0.169586181640625,
+          "local_median_jump": 0.0205078125,
+          "ratio": 8.269345238095237
+        },
+        {
+          "seconds": 1.01125,
+          "jump": 0.165313720703125,
+          "local_median_jump": 0.013519287109375,
+          "ratio": 12.227990970654627
+        },
+        {
+          "seconds": 0.334875,
+          "jump": 0.15087890625,
+          "local_median_jump": 0.01483154296875,
+          "ratio": 10.17283950617284
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 8,
+      "case_id": "h08",
+      "sha256": "e58607ad6ee279a55932d028955f92073467a181d7c16e154a1fd8078776e104",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 2,
+        "mismatch": 0,
+        "abstain": 1,
+        "unmarked": 0
+      },
+      "target": "уже",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "поезд",
+          "expected": 1,
+          "observed": null,
+          "status": "abstain",
+          "margin": 1.0,
+          "alignment": 0.40804074764701
+        },
+        {
+          "word": "уже",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9987519979476929,
+          "alignment": 0.9993912974993387
+        },
+        {
+          "word": "приехал",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999998211860657,
+          "alignment": 0.9685440404074532
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.28,
+      "ctc_transcript": "конестуже приехал",
+      "impulse_candidates": [
+        {
+          "seconds": 0.15591666666666668,
+          "jump": 0.2847900390625,
+          "local_median_jump": 0.022186279296875,
+          "ratio": 12.836313617606603
+        },
+        {
+          "seconds": 0.7721666666666667,
+          "jump": 0.235382080078125,
+          "local_median_jump": 0.004852294921875,
+          "ratio": 48.509433962264154
+        },
+        {
+          "seconds": 0.55575,
+          "jump": 0.226165771484375,
+          "local_median_jump": 0.0247802734375,
+          "ratio": 9.126847290640393
+        },
+        {
+          "seconds": 0.32204166666666667,
+          "jump": 0.166412353515625,
+          "local_median_jump": 0.0238037109375,
+          "ratio": 6.991025641025641
+        },
+        {
+          "seconds": 0.9245833333333333,
+          "jump": 0.14263916015625,
+          "local_median_jump": 0.010955810546875,
+          "ratio": 13.01949860724234
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 9,
+      "case_id": "n01",
+      "sha256": "ac3c4548884eed7ffb7e8b0cd3eca3ec1f43916e967ed9800fc3b612ddeebe56",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "исчерпать"
+          ],
+          "op": "replace",
+          "recognized": [
+            "исчерпуть"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 3,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "исчерпать",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "решили",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999856948852539,
+          "alignment": 0.9969801406065623
+        },
+        {
+          "word": "исчерпать",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999999463558197,
+          "alignment": 0.7772563058460946
+        },
+        {
+          "word": "возможности",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9992570389400829
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 2.160041666666667,
+      "ctc_transcript": "мы решили ищерпать все возможности",
+      "impulse_candidates": [
+        {
+          "seconds": 0.13170833333333334,
+          "jump": 0.373809814453125,
+          "local_median_jump": 0.025970458984375,
+          "ratio": 14.393654524089307
+        },
+        {
+          "seconds": 0.5225833333333333,
+          "jump": 0.353485107421875,
+          "local_median_jump": 0.014251708984375,
+          "ratio": 24.802997858672377
+        },
+        {
+          "seconds": 0.22716666666666666,
+          "jump": 0.350830078125,
+          "local_median_jump": 0.01983642578125,
+          "ratio": 17.686153846153847
+        },
+        {
+          "seconds": 0.4317916666666667,
+          "jump": 0.31707763671875,
+          "local_median_jump": 0.02362060546875,
+          "ratio": 13.423772609819121
+        },
+        {
+          "seconds": 1.3390833333333334,
+          "jump": 0.252227783203125,
+          "local_median_jump": 0.014373779296875,
+          "ratio": 17.547770700636942
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 10,
+      "case_id": "n02",
+      "sha256": "3b3b73e8ce15672ce20335b49e05577532ecf67f3e15ea2df65ebf70977b1c04",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "премировать",
+            "сотрудника"
+          ],
+          "op": "replace",
+          "recognized": [
+            "примеровать",
+            "сотрудник"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 4,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "премировать",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "руководитель",
+          "expected": 4,
+          "observed": 4,
+          "status": "match",
+          "margin": 0.9992907643318176,
+          "alignment": 0.9873124857743582
+        },
+        {
+          "word": "решил",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999995231628418,
+          "alignment": 0.6844149769342038
+        },
+        {
+          "word": "премировать",
+          "expected": 4,
+          "observed": 4,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9343532865697687
+        },
+        {
+          "word": "сотрудника",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.8992629358646582
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 2.080041666666667,
+      "ctc_transcript": "руководительновишил примировать сотрудник",
+      "impulse_candidates": [
+        {
+          "seconds": 1.4603333333333333,
+          "jump": 0.367919921875,
+          "local_median_jump": 0.025543212890625,
+          "ratio": 14.403823178016726
+        },
+        {
+          "seconds": 0.32495833333333335,
+          "jump": 0.353546142578125,
+          "local_median_jump": 0.0296630859375,
+          "ratio": 11.918724279835391
+        },
+        {
+          "seconds": 0.5820416666666667,
+          "jump": 0.3018798828125,
+          "local_median_jump": 0.010406494140625,
+          "ratio": 29.008797653958943
+        },
+        {
+          "seconds": 0.46320833333333333,
+          "jump": 0.272491455078125,
+          "local_median_jump": 0.026336669921875,
+          "ratio": 10.346465816917728
+        },
+        {
+          "seconds": 1.5805416666666667,
+          "jump": 0.27191162109375,
+          "local_median_jump": 0.053436279296875,
+          "ratio": 5.088520845231296
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 11,
+      "case_id": "n03",
+      "sha256": "43a638b525566d655bd5737c84f10c0461fc2d9f9ec6ef0da1dc530ef21e6299",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 2,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "красивее",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "этот",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999823570251465,
+          "alignment": 0.9826588183641434
+        },
+        {
+          "word": "красивее",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.7203022241592407,
+          "alignment": 0.8749775885105189
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.28,
+      "ctc_transcript": "этот цвет красивие",
+      "impulse_candidates": [
+        {
+          "seconds": 0.04045833333333333,
+          "jump": 0.36181640625,
+          "local_median_jump": 0.030242919921875,
+          "ratio": 11.963673057517658
+        },
+        {
+          "seconds": 0.341875,
+          "jump": 0.277435302734375,
+          "local_median_jump": 0.054168701171875,
+          "ratio": 5.121690140845071
+        },
+        {
+          "seconds": 1.1644166666666667,
+          "jump": 0.217681884765625,
+          "local_median_jump": 0.00531005859375,
+          "ratio": 40.99425287356322
+        },
+        {
+          "seconds": 0.9386666666666666,
+          "jump": 0.196136474609375,
+          "local_median_jump": 0.008392333984375,
+          "ratio": 23.37090909090909
+        },
+        {
+          "seconds": 0.445375,
+          "jump": 0.19415283203125,
+          "local_median_jump": 0.01727294921875,
+          "ratio": 11.240282685512367
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 12,
+      "case_id": "n04",
+      "sha256": "188843258796b73d57a7a1cb16c25bbe2b130065db27f0c6af6b4865c9ad9a60",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 4,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "target": "начавший",
+      "target_status": "match",
+      "word_details": [
+        {
+          "word": "начавший",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9223761782050133
+        },
+        {
+          "word": "работу",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9997995495796204,
+          "alignment": 0.9999756415685018
+        },
+        {
+          "word": "мастер",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.9995846152305603
+        },
+        {
+          "word": "спешил",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9093271493911743,
+          "alignment": 0.8174310689682898
+        }
+      ],
+      "alignment_error": null,
+      "seconds": 1.84,
+      "ctc_transcript": "начавшие работу мастер не спеши",
+      "impulse_candidates": [
+        {
+          "seconds": 0.07116666666666667,
+          "jump": 0.258209228515625,
+          "local_median_jump": 0.013031005859375,
+          "ratio": 19.814988290398126
+        },
+        {
+          "seconds": 0.494875,
+          "jump": 0.244598388671875,
+          "local_median_jump": 0.01580810546875,
+          "ratio": 15.472972972972974
+        },
+        {
+          "seconds": 0.6067916666666666,
+          "jump": 0.2119140625,
+          "local_median_jump": 0.0128173828125,
+          "ratio": 16.533333333333335
+        },
+        {
+          "seconds": 0.26158333333333333,
+          "jump": 0.205535888671875,
+          "local_median_jump": 0.017578125,
+          "ratio": 11.692708333333334
+        },
+        {
+          "seconds": 1.5925833333333332,
+          "jump": 0.201690673828125,
+          "local_median_jump": 0.00946044921875,
+          "ratio": 21.31935483870968
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    }
+  ],
+  "release_authorized": false
+}
