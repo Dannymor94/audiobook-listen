@@ -1,0 +1,567 @@
+{
+  "source_run": 48827514914,
+  "research_only": true,
+  "rows": [
+    {
+      "id": 1,
+      "case_id": "piekar-icl",
+      "sha256": "eed82c35b19afb33b04695ceea339e02b66eb2a2feb98acdaac6c376bc2b3491",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "пекаря"
+          ],
+          "op": "replace",
+          "recognized": [
+            "пекаре"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 15,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "кухне",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999464154243469,
+          "alignment": 0.829047229886055
+        },
+        {
+          "word": "пекаря",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999911785125732,
+          "alignment": 0.9928542772928873
+        },
+        {
+          "word": "стояла",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.9867936571439108
+        },
+        {
+          "word": "большая",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9998929500579834,
+          "alignment": 0.9964098674910409
+        },
+        {
+          "word": "деревянная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999992847442627,
+          "alignment": 0.9999729573726654
+        },
+        {
+          "word": "миска",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999999403953552,
+          "alignment": 0.9653634905815125
+        },
+        {
+          "word": "которой",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.999997615814209,
+          "alignment": 0.9914968950407845
+        },
+        {
+          "word": "лежала",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999935428301493
+        },
+        {
+          "word": "мука",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9846892952919006,
+          "alignment": 0.9998150020837784
+        },
+        {
+          "word": "приготовленная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999767414161137
+        },
+        {
+          "word": "свежего",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.999201238155365,
+          "alignment": 0.9999818631580898
+        },
+        {
+          "word": "хлеба",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9995601773262024,
+          "alignment": 0.9999935388565063
+        },
+        {
+          "word": "небольших",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9998714394039578
+        },
+        {
+          "word": "праздничных",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9998995499177412
+        },
+        {
+          "word": "пирогов",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9997401748384748
+        }
+      ],
+      "alignment_error": null,
+      "prompt_mode": "icl",
+      "seconds": 7.84,
+      "ctc_transcript": "на куфне пекаря стояла большая деревянная миска в которой лежала мука приготовленная для свежего хлеба и небольших праздничных пирогов",
+      "impulse_candidates": [
+        {
+          "seconds": 1.6657916666666666,
+          "jump": 0.310882568359375,
+          "local_median_jump": 0.017578125,
+          "ratio": 17.68576388888889
+        },
+        {
+          "seconds": 0.8931666666666667,
+          "jump": 0.300445556640625,
+          "local_median_jump": 0.056121826171875,
+          "ratio": 5.353452963567156
+        },
+        {
+          "seconds": 4.583916666666667,
+          "jump": 0.289642333984375,
+          "local_median_jump": 0.01873779296875,
+          "ratio": 15.457654723127035
+        },
+        {
+          "seconds": 1.602125,
+          "jump": 0.269622802734375,
+          "local_median_jump": 0.02374267578125,
+          "ratio": 11.356041131105398
+        },
+        {
+          "seconds": 0.12879166666666667,
+          "jump": 0.261871337890625,
+          "local_median_jump": 0.01849365234375,
+          "ratio": 14.16006600660066
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 2,
+      "case_id": "piekar-xvec",
+      "sha256": "37c7b88a2a41d6cc3eac1712526cbcfd3c97180ef6caef997b7ce19188e16288",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "пекаря"
+          ],
+          "op": "replace",
+          "recognized": [
+            "пекаре"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 15,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "кухне",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9995347738265992
+        },
+        {
+          "word": "пекаря",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9151164392630259
+        },
+        {
+          "word": "стояла",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9990219374497732
+        },
+        {
+          "word": "большая",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9864059686660767,
+          "alignment": 0.9999966621398926
+        },
+        {
+          "word": "деревянная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999983310699463,
+          "alignment": 0.999950748682022
+        },
+        {
+          "word": "миска",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9932934641838074,
+          "alignment": 0.9999121904373169
+        },
+        {
+          "word": "которой",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9999452659061977
+        },
+        {
+          "word": "лежала",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.8307828150379161
+        },
+        {
+          "word": "мука",
+          "expected": 2,
+          "observed": 2,
+          "status": "match",
+          "margin": 0.9999975562095642,
+          "alignment": 0.9997384399175644
+        },
+        {
+          "word": "приготовленная",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9892841492380414
+        },
+        {
+          "word": "свежего",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999997615814209,
+          "alignment": 0.9999856778553554
+        },
+        {
+          "word": "хлеба",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.999994444847107
+        },
+        {
+          "word": "небольших",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 0.9999998211860657,
+          "alignment": 0.9995979600482516
+        },
+        {
+          "word": "праздничных",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9949252930554476
+        },
+        {
+          "word": "пирогов",
+          "expected": 3,
+          "observed": 3,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9986928616251264
+        }
+      ],
+      "alignment_error": null,
+      "prompt_mode": "xvec",
+      "seconds": 7.76,
+      "ctc_transcript": "на кухне пекаря стояла большая деревянная миска в которой лежал му кап приготовленная для свежего хлеба и небольших праздничных пирогов",
+      "impulse_candidates": [
+        {
+          "seconds": 6.033916666666666,
+          "jump": 0.447479248046875,
+          "local_median_jump": 0.00750732421875,
+          "ratio": 59.60569105691057
+        },
+        {
+          "seconds": 2.1740833333333334,
+          "jump": 0.444122314453125,
+          "local_median_jump": 0.01611328125,
+          "ratio": 27.5625
+        },
+        {
+          "seconds": 4.575666666666667,
+          "jump": 0.398529052734375,
+          "local_median_jump": 0.011383056640625,
+          "ratio": 35.01072386058981
+        },
+        {
+          "seconds": 5.192208333333333,
+          "jump": 0.37579345703125,
+          "local_median_jump": 0.02276611328125,
+          "ratio": 16.506702412868634
+        },
+        {
+          "seconds": 5.619833333333333,
+          "jump": 0.372955322265625,
+          "local_median_jump": 0.0191650390625,
+          "ratio": 19.46019108280255
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    },
+    {
+      "id": 3,
+      "case_id": "squirrels-icl",
+      "sha256": "f56d7e0022c4efe5f8d9276625c4c7ff2b7121a8a77d3af6885d0320c3b78efc",
+      "whisper_exact": true,
+      "whisper_diffs": [],
+      "counts": {
+        "match": 4,
+        "mismatch": 0,
+        "abstain": 0,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "рыжие",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9998176693916321,
+          "alignment": 0.9998938202857971
+        },
+        {
+          "word": "белки",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999997615814209,
+          "alignment": 0.9999909162521362
+        },
+        {
+          "word": "прыгали",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 0.9999191164970398,
+          "alignment": 0.9999884196690151
+        },
+        {
+          "word": "веткам",
+          "expected": 1,
+          "observed": 1,
+          "status": "match",
+          "margin": 1.0,
+          "alignment": 0.9888184865315756
+        }
+      ],
+      "alignment_error": null,
+      "prompt_mode": "icl",
+      "seconds": 1.92,
+      "ctc_transcript": "рыжие белки прыгали поветкам",
+      "impulse_candidates": [
+        {
+          "seconds": 0.3433333333333333,
+          "jump": 0.39984130859375,
+          "local_median_jump": 0.037322998046875,
+          "ratio": 10.713000817661488
+        },
+        {
+          "seconds": 0.5275416666666667,
+          "jump": 0.303192138671875,
+          "local_median_jump": 0.037322998046875,
+          "ratio": 8.12346688470973
+        },
+        {
+          "seconds": 1.5305,
+          "jump": 0.256011962890625,
+          "local_median_jump": 0.0198974609375,
+          "ratio": 12.866564417177914
+        },
+        {
+          "seconds": 1.34175,
+          "jump": 0.21209716796875,
+          "local_median_jump": 0.01788330078125,
+          "ratio": 11.860068259385665
+        },
+        {
+          "seconds": 0.13904166666666667,
+          "jump": 0.2073974609375,
+          "local_median_jump": 0.019989013671875,
+          "ratio": 10.375572519083969
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "PRIORITY_HUMAN_REVIEW",
+      "release_authorized": false
+    },
+    {
+      "id": 4,
+      "case_id": "squirrels-xvec",
+      "sha256": "2f93bc53253a8629b4eb07c5dc34efd88c73cf8445650be46bff29532924283c",
+      "whisper_exact": false,
+      "whisper_diffs": [
+        {
+          "expected": [
+            "рыжие",
+            "белки",
+            "прыгали",
+            "по",
+            "веткам"
+          ],
+          "op": "replace",
+          "recognized": [
+            "рыжий",
+            "без",
+            "коль"
+          ]
+        }
+      ],
+      "counts": {
+        "match": 0,
+        "mismatch": 0,
+        "abstain": 4,
+        "unmarked": 0
+      },
+      "word_details": [
+        {
+          "word": "рыжие",
+          "expected": 1,
+          "observed": null,
+          "status": "abstain",
+          "margin": 0.9744235873222351,
+          "alignment": 1.1842530179606569e-06
+        },
+        {
+          "word": "белки",
+          "expected": 1,
+          "observed": null,
+          "status": "abstain",
+          "margin": 0.9988231658935547,
+          "alignment": 0.19666604828231868
+        },
+        {
+          "word": "прыгали",
+          "expected": 1,
+          "observed": null,
+          "status": "abstain",
+          "margin": 0.9999915957450867,
+          "alignment": 7.04044910244355e-06
+        },
+        {
+          "word": "веткам",
+          "expected": 1,
+          "observed": null,
+          "status": "abstain",
+          "margin": 0.8791200518608093,
+          "alignment": 3.35651092768785e-05
+        }
+      ],
+      "alignment_error": null,
+      "prompt_mode": "xvec",
+      "seconds": 0.8,
+      "ctc_transcript": "рыжий белкали",
+      "impulse_candidates": [
+        {
+          "seconds": 0.70425,
+          "jump": 0.467193603515625,
+          "local_median_jump": 0.025634765625,
+          "ratio": 18.225
+        },
+        {
+          "seconds": 0.549,
+          "jump": 0.3507080078125,
+          "local_median_jump": 0.044952392578125,
+          "ratio": 7.801765105227427
+        },
+        {
+          "seconds": 0.39479166666666665,
+          "jump": 0.295318603515625,
+          "local_median_jump": 0.0404052734375,
+          "ratio": 7.3089123867069485
+        },
+        {
+          "seconds": 0.769125,
+          "jump": 0.26031494140625,
+          "local_median_jump": 0.02825927734375,
+          "ratio": 9.211663066954644
+        },
+        {
+          "seconds": 0.2534166666666667,
+          "jump": 0.20452880859375,
+          "local_median_jump": 0.025970458984375,
+          "ratio": 7.875440658049354
+        }
+      ],
+      "exploratory_impulse_flag": false,
+      "duration_quality": "UNVERIFIED",
+      "disposition": "HOLD_UNRESOLVED",
+      "release_authorized": false
+    }
+  ],
+  "release_authorized": false
+}
