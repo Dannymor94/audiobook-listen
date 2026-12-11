@@ -1,0 +1,34 @@
+{
+  "test": "V12-CF",
+  "source_run": 48707796782,
+  "ratings": [
+    {
+      "id": 1,
+      "sha256": "1684081a5e77218149feae9031aeb7ee2b8b4fc57fca2a65d1f46bd43652c567",
+      "stress": "wrong",
+      "note": "пе ка ря (три ударения)",
+      "lexical": "correct"
+    },
+    {
+      "id": 2,
+      "sha256": "333dd4b18307a6446c9a3058c4b0d463c62d71dcb9ebcce2e40064ec62f49e92",
+      "stress": "wrong",
+      "lexical": "correct",
+      "note": "\"нная\" - протянуто"
+    },
+    {
+      "id": 5,
+      "sha256": "394e7f81b5a017225eb868728b082ceeef0e058cd8d47694b1e8ede3322f7ed2",
+      "stress": "correct",
+      "note": "перед \"по\" какой то треск",
+      "lexical": "correct"
+    },
+    {
+      "id": 7,
+      "sha256": "7265bb331c2201895259988b6fa42b5200dfa79cf7385945fcf166780f0ba823",
+      "stress": "wrong",
+      "note": "организМуу (звучало как корова.МУ)",
+      "lexical": "correct"
+    }
+  ]
+}
