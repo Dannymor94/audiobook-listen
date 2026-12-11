@@ -7,10 +7,11 @@ from stress_cf_v15_cases import CASES
 from v12_wave_features import impulse
 from candidate_quality import disposition
 V="аеёиоуыэюя"
+SOURCE_RUN=48840428876
 def main(root,p):
     m=json.loads((root/"manifest.json").read_text())
     q=json.loads(p.read_text())
-    require(m["source_run"]==128840428876 and q["schema"]=="phrase-diagnostics-v1","SOURCE")
+    require(m["source_run"]==SOURCE_RUN and q["schema"]=="phrase-diagnostics-v1","SOURCE")
     require(len(m["samples"])==len(q["rows"])==12,"COUNT")
     samples={x["case_id"]:x for x in m["samples"]}
     by={x["id"]:x for x in q["rows"]}
@@ -40,6 +41,6 @@ def main(root,p):
         acoustic_match=bool(details) and counts["match"]==len(details)
         result={"id":x["id"],"case_id":name,"sha256":x["sha256"],"whisper_exact":x["exact_match"],"whisper_diffs":x["word_diffs"],"counts":counts,"target":target,"target_status":next((z["status"] for z in details if z["word"]==target),"abstain"),"word_details":details,"alignment_error":r.get("error"),"seconds":x["seconds"],"ctc_transcript":r.get("ctc_transcript"),"impulse_candidates":peaks,"exploratory_impulse_flag":flag,"duration_quality":"UNVERIFIED","disposition":disposition(None,None,None,x["exact_match"],acoustic_match,flag),"release_authorized":False}
         out.append(result);print("V15_PHRASE_QC",json.dumps(result,ensure_ascii=False),flush=True)
-    (root/"phrase-qc.json").write_text(json.dumps({"source_run":48840428876,"research_only":True,"rows":out,"release_authorized":False},ensure_ascii=False,indent=2))
+    (root/"phrase-qc.json").write_text(json.dumps({"source_run":SOURCE_RUN,"research_only":True,"rows":out,"release_authorized":False},ensure_ascii=False,indent=2))
     print("V15_QC_SUMMARY",json.dumps({"priority":sum(x["disposition"]=="PRIORITY_HUMAN_REVIEW" for x in out),"hold":sum(x["disposition"]=="HOLD_UNRESOLVED" for x in out)}),flush=True)
 if __name__=="__main__":main(*map(Path,sys.argv[1:]))

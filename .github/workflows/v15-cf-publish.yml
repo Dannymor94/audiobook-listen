@@ -37,6 +37,14 @@ jobs:
           python -m py_compile stress_cf_v15_qc.py meter2_phrase_v15.py v15_phrase_qc.py
           python stress_cf_v15_cases.py
           python candidate_quality.py
+          python - <<'PY'
+          import json,ast,pathlib
+          pins=json.loads(pathlib.Path("stress-cf-v15-pins.json").read_text())
+          tree=ast.parse(pathlib.Path("v15_phrase_qc.py").read_text())
+          values=[ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="SOURCE_RUN" for t in n.targets)]
+          assert values==[pins["source_run"]]==[48840428876]
+          print("V15_SOURCE_CONTRACT_PASS")
+          PY
       - name: Recover exact artifact ID from completed source run
         env:
           GH_TOKEN: ${{ github.token }}

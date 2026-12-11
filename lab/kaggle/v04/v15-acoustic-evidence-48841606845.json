@@ -1,0 +1,4348 @@
+{
+  "run": 48841606845,
+  "job": 150182782010,
+  "source_run": 48840428876,
+  "rows": [
+    {
+      "id": "h01",
+      "sha256": "445e789cc5134b3e4e5aadcbc534695ee43107f4b3476d2771a3e689a1388a94",
+      "words": [
+        {
+          "word": "на",
+          "index": 0,
+          "start": 0.06,
+          "end": 0.1,
+          "alignment": 0.9999845623970032,
+          "letters": [
+            {
+              "letter": "н",
+              "start": 0.06,
+              "end": 0.08,
+              "confidence": 0.9999774694442749
+            },
+            {
+              "letter": "а",
+              "start": 0.08,
+              "end": 0.1,
+              "confidence": 0.9999916553497314
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.08,
+              "end": 0.1,
+              "confidence": 0.9999916553497314
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "столе",
+          "index": 1,
+          "start": 0.16,
+          "end": 0.38,
+          "alignment": 0.9999011039733887,
+          "letters": [
+            {
+              "letter": "с",
+              "start": 0.16,
+              "end": 0.2,
+              "confidence": 0.9995120763778687
+            },
+            {
+              "letter": "т",
+              "start": 0.2,
+              "end": 0.22,
+              "confidence": 0.9999983310699463
+            },
+            {
+              "letter": "о",
+              "start": 0.24,
+              "end": 0.26,
+              "confidence": 0.9999984502792358
+            },
+            {
+              "letter": "л",
+              "start": 0.32,
+              "end": 0.34,
+              "confidence": 0.9999994039535522
+            },
+            {
+              "letter": "е",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999972581863403
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.24,
+              "end": 0.26,
+              "confidence": 0.9999984502792358
+            },
+            {
+              "letter": "е",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999972581863403
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 1,
+          "scores": [
+            4.5652348568125944e-9,
+            1
+          ],
+          "raw_logits": [
+            -15.549030303955078,
+            3.6557657718658447
+          ]
+        },
+        {
+          "word": "лежали",
+          "index": 2,
+          "start": 0.44,
+          "end": 0.74,
+          "alignment": 0.9999803205331167,
+          "letters": [
+            {
+              "letter": "л",
+              "start": 0.44,
+              "end": 0.46,
+              "confidence": 0.9999979734420776
+            },
+            {
+              "letter": "е",
+              "start": 0.48,
+              "end": 0.5,
+              "confidence": 0.9999990463256836
+            },
+            {
+              "letter": "ж",
+              "start": 0.54,
+              "end": 0.56,
+              "confidence": 0.9999675750732422
+            },
+            {
+              "letter": "а",
+              "start": 0.58,
+              "end": 0.6,
+              "confidence": 0.9999978542327881
+            },
+            {
+              "letter": "л",
+              "start": 0.66,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999271035194397
+            },
+            {
+              "letter": "и",
+              "start": 0.72,
+              "end": 0.74,
+              "confidence": 0.9999923706054688
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 0.48,
+              "end": 0.5,
+              "confidence": 0.9999990463256836
+            },
+            {
+              "letter": "а",
+              "start": 0.58,
+              "end": 0.6,
+              "confidence": 0.9999978542327881
+            },
+            {
+              "letter": "и",
+              "start": 0.72,
+              "end": 0.74,
+              "confidence": 0.9999923706054688
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.999999463558197,
+          "scores": [
+            2.9073386086835365e-14,
+            0.9999997615814209,
+            2.6887943249676027e-7
+          ],
+          "raw_logits": [
+            -17.742855072021484,
+            13.42609691619873,
+            -1.7029054164886475
+          ]
+        },
+        {
+          "word": "две",
+          "index": 3,
+          "start": 0.8,
+          "end": 0.9,
+          "alignment": 0.9986495971679688,
+          "letters": [
+            {
+              "letter": "д",
+              "start": 0.8,
+              "end": 0.84,
+              "confidence": 0.9959539175033569
+            },
+            {
+              "letter": "в",
+              "start": 0.86,
+              "end": 0.88,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "е",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999977350234985
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999977350234985
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "кружки",
+          "index": 4,
+          "start": 1,
+          "end": 1.32,
+          "alignment": 0.957024484872818,
+          "letters": [
+            {
+              "letter": "к",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999408721923828
+            },
+            {
+              "letter": "р",
+              "start": 1.06,
+              "end": 1.08,
+              "confidence": 0.9999988079071045
+            },
+            {
+              "letter": "у",
+              "start": 1.08,
+              "end": 1.1,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "ж",
+              "start": 1.2,
+              "end": 1.22,
+              "confidence": 0.9978894591331482
+            },
+            {
+              "letter": "к",
+              "start": 1.24,
+              "end": 1.26,
+              "confidence": 0.7452946901321411
+            },
+            {
+              "letter": "и",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.9990259408950806
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "у",
+              "start": 1.08,
+              "end": 1.1,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "и",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.9990259408950806
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.9999788403511047,
+          "scores": [
+            0.99998939037323,
+            0.000010565270713414066
+          ],
+          "raw_logits": [
+            -0.2720664143562317,
+            -11.72999382019043
+          ]
+        }
+      ],
+      "ctc_transcript": "на столе лежали две кружки",
+      "transient_candidates": [
+        {
+          "seconds": 0.395125,
+          "peak_delta": 0.361724853515625,
+          "rms": 0.1790645271539688,
+          "delta_rms_ratio": 2.0200810247838508,
+          "near_words": [
+            "столе",
+            "лежали"
+          ]
+        },
+        {
+          "seconds": 0.6322916666666667,
+          "peak_delta": 0.296539306640625,
+          "rms": 0.2125535011291504,
+          "delta_rms_ratio": 1.3951278387103287,
+          "near_words": [
+            "лежали"
+          ]
+        },
+        {
+          "seconds": 0.27145833333333336,
+          "peak_delta": 0.27154541015625,
+          "rms": 0.16613906621932983,
+          "delta_rms_ratio": 1.6344464690668667,
+          "near_words": [
+            "столе"
+          ]
+        },
+        {
+          "seconds": 0.4829583333333333,
+          "peak_delta": 0.2313232421875,
+          "rms": 0.10785916447639465,
+          "delta_rms_ratio": 2.144678602976995,
+          "near_words": [
+            "лежали"
+          ]
+        },
+        {
+          "seconds": 0.9418333333333333,
+          "peak_delta": 0.194244384765625,
+          "rms": 0.09812097251415253,
+          "delta_rms_ratio": 1.9796418623715544,
+          "near_words": [
+            "две",
+            "кружки"
+          ]
+        },
+        {
+          "seconds": 0.5684166666666667,
+          "peak_delta": 0.114837646484375,
+          "rms": 0.046432942152023315,
+          "delta_rms_ratio": 2.473193408860286,
+          "near_words": [
+            "лежали"
+          ]
+        },
+        {
+          "seconds": 0.167375,
+          "peak_delta": 0.1075439453125,
+          "rms": 0.024795010685920715,
+          "delta_rms_ratio": 4.337321998960315,
+          "near_words": [
+            "на",
+            "столе"
+          ]
+        },
+        {
+          "seconds": 0.323375,
+          "peak_delta": 0.106689453125,
+          "rms": 0.0653587207198143,
+          "delta_rms_ratio": 1.6323675241803774,
+          "near_words": [
+            "столе"
+          ]
+        }
+      ],
+      "audio_seconds": 1.36,
+      "observed_vowel": 1
+    },
+    {
+      "id": "h02",
+      "sha256": "197e3adbe644f4adfd3a79f7ce204b9b291bc4558f10d699390b96b7e3d93a2a",
+      "words": [
+        {
+          "word": "дети",
+          "index": 0,
+          "start": 0.06,
+          "end": 0.26,
+          "alignment": 0.9087011814117432,
+          "letters": [
+            {
+              "letter": "д",
+              "start": 0.06,
+              "end": 0.08,
+              "confidence": 0.9999558925628662
+            },
+            {
+              "letter": "е",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.9999982118606567
+            },
+            {
+              "letter": "т",
+              "start": 0.18,
+              "end": 0.22,
+              "confidence": 0.8754733800888062
+            },
+            {
+              "letter": "и",
+              "start": 0.22,
+              "end": 0.26,
+              "confidence": 0.7593772411346436
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.9999982118606567
+            },
+            {
+              "letter": "и",
+              "start": 0.22,
+              "end": 0.26,
+              "confidence": 0.7593772411346436
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 1,
+          "scores": [
+            1,
+            8.723013422695658e-10
+          ],
+          "raw_logits": [
+            5.860954284667969,
+            -14.998931884765625
+          ]
+        },
+        {
+          "word": "посещают",
+          "index": 1,
+          "start": 0.3,
+          "end": 0.84,
+          "alignment": 0.9999943971633911,
+          "letters": [
+            {
+              "letter": "п",
+              "start": 0.3,
+              "end": 0.32,
+              "confidence": 0.9999967813491821
+            },
+            {
+              "letter": "о",
+              "start": 0.34,
+              "end": 0.36,
+              "confidence": 0.9999958276748657
+            },
+            {
+              "letter": "с",
+              "start": 0.4,
+              "end": 0.42,
+              "confidence": 0.9999884366989136
+            },
+            {
+              "letter": "е",
+              "start": 0.46,
+              "end": 0.48,
+              "confidence": 0.9999942779541016
+            },
+            {
+              "letter": "щ",
+              "start": 0.58,
+              "end": 0.6,
+              "confidence": 0.999996542930603
+            },
+            {
+              "letter": "а",
+              "start": 0.62,
+              "end": 0.64,
+              "confidence": 0.9999980926513672
+            },
+            {
+              "letter": "ю",
+              "start": 0.76,
+              "end": 0.78,
+              "confidence": 0.9999938011169434
+            },
+            {
+              "letter": "т",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.9999914169311523
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.34,
+              "end": 0.36,
+              "confidence": 0.9999958276748657
+            },
+            {
+              "letter": "е",
+              "start": 0.46,
+              "end": 0.48,
+              "confidence": 0.9999942779541016
+            },
+            {
+              "letter": "а",
+              "start": 0.62,
+              "end": 0.64,
+              "confidence": 0.9999980926513672
+            },
+            {
+              "letter": "ю",
+              "start": 0.76,
+              "end": 0.78,
+              "confidence": 0.9999938011169434
+            }
+          ],
+          "observed_vowel": 3,
+          "raw_best": 3,
+          "margin": 1,
+          "scores": [
+            7.332973335639331e-17,
+            3.5425516551257016e-14,
+            1,
+            1.1301079516634616e-10
+          ],
+          "raw_logits": [
+            -19.191007614135742,
+            -13.010784149169922,
+            17.960559844970703,
+            -4.942976951599121
+          ]
+        },
+        {
+          "word": "кружки",
+          "index": 2,
+          "start": 0.9,
+          "end": 1.26,
+          "alignment": 0.999988317489624,
+          "letters": [
+            {
+              "letter": "к",
+              "start": 0.9,
+              "end": 0.92,
+              "confidence": 0.999995231628418
+            },
+            {
+              "letter": "р",
+              "start": 0.96,
+              "end": 0.98,
+              "confidence": 0.9999984502792358
+            },
+            {
+              "letter": "у",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999966621398926
+            },
+            {
+              "letter": "ж",
+              "start": 1.1,
+              "end": 1.12,
+              "confidence": 0.9999639987945557
+            },
+            {
+              "letter": "к",
+              "start": 1.2,
+              "end": 1.22,
+              "confidence": 0.9999774694442749
+            },
+            {
+              "letter": "и",
+              "start": 1.24,
+              "end": 1.26,
+              "confidence": 0.9999980926513672
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "у",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999966621398926
+            },
+            {
+              "letter": "и",
+              "start": 1.24,
+              "end": 1.26,
+              "confidence": 0.9999980926513672
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9973637461662292,
+          "scores": [
+            0.0013181059621274471,
+            0.9986818432807922
+          ],
+          "raw_logits": [
+            -6.658490180969238,
+            -0.028249770402908325
+          ]
+        }
+      ],
+      "ctc_transcript": "дети посещают кружки",
+      "transient_candidates": [
+        {
+          "seconds": 0.13595833333333332,
+          "peak_delta": 0.537322998046875,
+          "rms": 0.21969668567180634,
+          "delta_rms_ratio": 2.4457492219502774,
+          "near_words": [
+            "дети"
+          ]
+        },
+        {
+          "seconds": 0.6798333333333333,
+          "peak_delta": 0.2833251953125,
+          "rms": 0.31095513701438904,
+          "delta_rms_ratio": 0.9111449260263853,
+          "near_words": [
+            "посещают"
+          ]
+        },
+        {
+          "seconds": 0.7344583333333333,
+          "peak_delta": 0.234588623046875,
+          "rms": 0.1955089271068573,
+          "delta_rms_ratio": 1.1998870154847625,
+          "near_words": [
+            "посещают"
+          ]
+        },
+        {
+          "seconds": 0.544625,
+          "peak_delta": 0.233978271484375,
+          "rms": 0.10190907120704651,
+          "delta_rms_ratio": 2.2959513683429247,
+          "near_words": [
+            "посещают"
+          ]
+        },
+        {
+          "seconds": 0.26295833333333335,
+          "peak_delta": 0.173828125,
+          "rms": 0.1511838734149933,
+          "delta_rms_ratio": 1.1497795437668752,
+          "near_words": [
+            "дети",
+            "посещают"
+          ]
+        },
+        {
+          "seconds": 0.4387083333333333,
+          "peak_delta": 0.168304443359375,
+          "rms": 0.04230157285928726,
+          "delta_rms_ratio": 3.978680507205395,
+          "near_words": [
+            "посещают"
+          ]
+        },
+        {
+          "seconds": 1.2945,
+          "peak_delta": 0.14569091796875,
+          "rms": 0.06774068623781204,
+          "delta_rms_ratio": 2.1507151176072243,
+          "near_words": [
+            "кружки"
+          ]
+        },
+        {
+          "seconds": 1.1045416666666668,
+          "peak_delta": 0.132476806640625,
+          "rms": 0.048447538167238235,
+          "delta_rms_ratio": 2.7344383564614234,
+          "near_words": [
+            "кружки"
+          ]
+        }
+      ],
+      "audio_seconds": 1.36,
+      "observed_vowel": 2
+    },
+    {
+      "id": "h03",
+      "sha256": "8dd73f7093cfc02b3dcac2255059a2dfc6bf638537c5701a270949416f5bafc3",
+      "words": [
+        {
+          "word": "в",
+          "index": 0,
+          "start": 0.04,
+          "end": 0.06,
+          "alignment": 0.9999645948410034,
+          "letters": [
+            {
+              "letter": "в",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9999645948410034
+            }
+          ],
+          "vowel_anchors": [],
+          "observed_vowel": null
+        },
+        {
+          "word": "саду",
+          "index": 1,
+          "start": 0.1,
+          "end": 0.3,
+          "alignment": 0.9999732673168182,
+          "letters": [
+            {
+              "letter": "с",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.9999182224273682
+            },
+            {
+              "letter": "а",
+              "start": 0.14,
+              "end": 0.16,
+              "confidence": 0.999993085861206
+            },
+            {
+              "letter": "д",
+              "start": 0.24,
+              "end": 0.26,
+              "confidence": 0.9999910593032837
+            },
+            {
+              "letter": "у",
+              "start": 0.28,
+              "end": 0.3,
+              "confidence": 0.999990701675415
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.14,
+              "end": 0.16,
+              "confidence": 0.999993085861206
+            },
+            {
+              "letter": "у",
+              "start": 0.28,
+              "end": 0.3,
+              "confidence": 0.999990701675415
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.36722421646118164,
+          "scores": [
+            0.6836121082305908,
+            0.3163878917694092
+          ],
+          "raw_logits": [
+            0.9429503679275513,
+            0.17252865433692932
+          ]
+        },
+        {
+          "word": "цвёл",
+          "index": 2,
+          "start": 0.46,
+          "end": 0.66,
+          "alignment": 0.49646802873050966,
+          "letters": [
+            {
+              "letter": "ц",
+              "start": 0.46,
+              "end": 0.48,
+              "confidence": 0.0010860596084967256
+            },
+            {
+              "letter": "в",
+              "start": 0.52,
+              "end": 0.54,
+              "confidence": 0.9848363995552063
+            },
+            {
+              "letter": "ё",
+              "start": 0.56,
+              "end": 0.58,
+              "confidence": 8.128781558980336e-8
+            },
+            {
+              "letter": "л",
+              "start": 0.64,
+              "end": 0.66,
+              "confidence": 0.99994957447052
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "ё",
+              "start": 0.56,
+              "end": 0.58,
+              "confidence": 8.128781558980336e-8
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "ирис",
+          "index": 3,
+          "start": 0.76,
+          "end": 0.96,
+          "alignment": 0.8471962139010429,
+          "letters": [
+            {
+              "letter": "и",
+              "start": 0.76,
+              "end": 0.78,
+              "confidence": 0.9996490478515625
+            },
+            {
+              "letter": "р",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9999512434005737
+            },
+            {
+              "letter": "и",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.3935094177722931
+            },
+            {
+              "letter": "с",
+              "start": 0.9400000000000001,
+              "end": 0.96,
+              "confidence": 0.9956751465797424
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "и",
+              "start": 0.76,
+              "end": 0.78,
+              "confidence": 0.9996490478515625
+            },
+            {
+              "letter": "и",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.3935094177722931
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.9999988079071045,
+          "scores": [
+            0.9999994039535522,
+            6.199326207934064e-7
+          ],
+          "raw_logits": [
+            6.033062934875488,
+            -8.260591506958008
+          ]
+        }
+      ],
+      "ctc_transcript": "в саду свел ирес",
+      "transient_candidates": [
+        {
+          "seconds": 0.16995833333333332,
+          "peak_delta": 0.227386474609375,
+          "rms": 0.16097518801689148,
+          "delta_rms_ratio": 1.4125560430189703,
+          "near_words": [
+            "саду"
+          ]
+        },
+        {
+          "seconds": 0.7765416666666667,
+          "peak_delta": 0.222381591796875,
+          "rms": 0.06670624017715454,
+          "delta_rms_ratio": 3.333744957087777,
+          "near_words": [
+            "ирис"
+          ]
+        },
+        {
+          "seconds": 0.11966666666666667,
+          "peak_delta": 0.17742919921875,
+          "rms": 0.04213227704167366,
+          "delta_rms_ratio": 4.211241634133663,
+          "near_words": [
+            "в",
+            "саду"
+          ]
+        },
+        {
+          "seconds": 0.4605,
+          "peak_delta": 0.16107177734375,
+          "rms": 0.03710949048399925,
+          "delta_rms_ratio": 4.340447018888615,
+          "near_words": [
+            "цвёл"
+          ]
+        },
+        {
+          "seconds": 0.6108333333333333,
+          "peak_delta": 0.15728759765625,
+          "rms": 0.16264164447784424,
+          "delta_rms_ratio": 0.9670807139291832,
+          "near_words": [
+            "цвёл"
+          ]
+        },
+        {
+          "seconds": 0.96175,
+          "peak_delta": 0.1148681640625,
+          "rms": 0.02736940234899521,
+          "delta_rms_ratio": 4.196955512501977,
+          "near_words": [
+            "ирис"
+          ]
+        },
+        {
+          "seconds": 0.8914583333333334,
+          "peak_delta": 0.113739013671875,
+          "rms": 0.0426589734852314,
+          "delta_rms_ratio": 2.6662388796404493,
+          "near_words": [
+            "ирис"
+          ]
+        },
+        {
+          "seconds": 0.407375,
+          "peak_delta": 0.08843994140625,
+          "rms": 0.02349049597978592,
+          "delta_rms_ratio": 3.764924396758352,
+          "near_words": [
+            "цвёл"
+          ]
+        }
+      ],
+      "audio_seconds": 1.04,
+      "observed_vowel": 1
+    },
+    {
+      "id": "h04",
+      "sha256": "03b64f74d3e2a943ce3c46a7cb1a0a9a28e06f5bc9d625158f35e9ac6375106c",
+      "words": [
+        {
+          "word": "она",
+          "index": 0,
+          "start": 0.04,
+          "end": 0.18,
+          "alignment": 0.9999885559082031,
+          "letters": [
+            {
+              "letter": "о",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9999819993972778
+            },
+            {
+              "letter": "н",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.9999929666519165
+            },
+            {
+              "letter": "а",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.999990701675415
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9999819993972778
+            },
+            {
+              "letter": "а",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.999990701675415
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 1,
+          "scores": [
+            1.8380912347737421e-9,
+            1
+          ],
+          "raw_logits": [
+            -13.048653602600098,
+            7.065884590148926
+          ]
+        },
+        {
+          "word": "купила",
+          "index": 1,
+          "start": 0.32,
+          "end": 0.62,
+          "alignment": 0.9935886661211649,
+          "letters": [
+            {
+              "letter": "к",
+              "start": 0.32,
+              "end": 0.34,
+              "confidence": 0.9999631643295288
+            },
+            {
+              "letter": "у",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999940395355225
+            },
+            {
+              "letter": "п",
+              "start": 0.44,
+              "end": 0.46,
+              "confidence": 0.9999686479568481
+            },
+            {
+              "letter": "и",
+              "start": 0.48,
+              "end": 0.5,
+              "confidence": 0.9999932050704956
+            },
+            {
+              "letter": "л",
+              "start": 0.56,
+              "end": 0.6,
+              "confidence": 0.9616184234619141
+            },
+            {
+              "letter": "а",
+              "start": 0.6,
+              "end": 0.62,
+              "confidence": 0.9999945163726807
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "у",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999940395355225
+            },
+            {
+              "letter": "и",
+              "start": 0.48,
+              "end": 0.5,
+              "confidence": 0.9999932050704956
+            },
+            {
+              "letter": "а",
+              "start": 0.6,
+              "end": 0.62,
+              "confidence": 0.9999945163726807
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.999933123588562,
+          "scores": [
+            0.000031827690690988675,
+            0.9999649524688721,
+            0.0000031654105896450346
+          ],
+          "raw_logits": [
+            -5.871525764465332,
+            4.483613014221191,
+            -8.179579734802246
+          ]
+        },
+        {
+          "word": "сливочный",
+          "index": 2,
+          "start": 0.7000000000000001,
+          "end": 1.2,
+          "alignment": 0.8889507482138773,
+          "letters": [
+            {
+              "letter": "с",
+              "start": 0.7000000000000001,
+              "end": 0.72,
+              "confidence": 0.9999815225601196
+            },
+            {
+              "letter": "л",
+              "start": 0.8,
+              "end": 0.8200000000000001,
+              "confidence": 0.0009352830238640308
+            },
+            {
+              "letter": "и",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9999939203262329
+            },
+            {
+              "letter": "в",
+              "start": 0.9,
+              "end": 0.92,
+              "confidence": 0.99997878074646
+            },
+            {
+              "letter": "о",
+              "start": 0.9400000000000001,
+              "end": 0.96,
+              "confidence": 0.999995231628418
+            },
+            {
+              "letter": "ч",
+              "start": 1.02,
+              "end": 1.04,
+              "confidence": 0.9999982118606567
+            },
+            {
+              "letter": "н",
+              "start": 1.12,
+              "end": 1.1400000000000001,
+              "confidence": 0.9999984502792358
+            },
+            {
+              "letter": "ы",
+              "start": 1.1400000000000001,
+              "end": 1.16,
+              "confidence": 0.9999538660049438
+            },
+            {
+              "letter": "й",
+              "start": 1.18,
+              "end": 1.2,
+              "confidence": 0.9997214674949646
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "и",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9999939203262329
+            },
+            {
+              "letter": "о",
+              "start": 0.9400000000000001,
+              "end": 0.96,
+              "confidence": 0.999995231628418
+            },
+            {
+              "letter": "ы",
+              "start": 1.1400000000000001,
+              "end": 1.16,
+              "confidence": 0.9999538660049438
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 1,
+          "scores": [
+            1,
+            9.000525325042474e-11,
+            3.694879124882533e-11
+          ],
+          "raw_logits": [
+            7.379286766052246,
+            -15.751866340637207,
+            -16.642202377319336
+          ]
+        },
+        {
+          "word": "ирис",
+          "index": 3,
+          "start": 1.24,
+          "end": 1.44,
+          "alignment": 0.7533956519328058,
+          "letters": [
+            {
+              "letter": "и",
+              "start": 1.24,
+              "end": 1.26,
+              "confidence": 0.01563849113881588
+            },
+            {
+              "letter": "р",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.9999732971191406
+            },
+            {
+              "letter": "и",
+              "start": 1.34,
+              "end": 1.36,
+              "confidence": 0.999985933303833
+            },
+            {
+              "letter": "с",
+              "start": 1.42,
+              "end": 1.44,
+              "confidence": 0.9979848861694336
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "и",
+              "start": 1.24,
+              "end": 1.26,
+              "confidence": 0.01563849113881588
+            },
+            {
+              "letter": "и",
+              "start": 1.34,
+              "end": 1.36,
+              "confidence": 0.999985933303833
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9996986985206604,
+          "scores": [
+            0.0001506147818872705,
+            0.9998493194580078
+          ],
+          "raw_logits": [
+            -7.050885200500488,
+            1.7497494220733643
+          ]
+        }
+      ],
+      "ctc_transcript": "она вкупила сривочный рис",
+      "transient_candidates": [
+        {
+          "seconds": 0.5169583333333333,
+          "peak_delta": 0.341522216796875,
+          "rms": 0.14547359943389893,
+          "delta_rms_ratio": 2.3476577064559243,
+          "near_words": [
+            "купила"
+          ]
+        },
+        {
+          "seconds": 0.20591666666666666,
+          "peak_delta": 0.270599365234375,
+          "rms": 0.23239366710186005,
+          "delta_rms_ratio": 1.164400771367703,
+          "near_words": [
+            "она"
+          ]
+        },
+        {
+          "seconds": 0.853375,
+          "peak_delta": 0.252166748046875,
+          "rms": 0.13627058267593384,
+          "delta_rms_ratio": 1.8504855787294516,
+          "near_words": [
+            "сливочный"
+          ]
+        },
+        {
+          "seconds": 1.34575,
+          "peak_delta": 0.251861572265625,
+          "rms": 0.11175189912319183,
+          "delta_rms_ratio": 2.2537565288978274,
+          "near_words": [
+            "ирис"
+          ]
+        },
+        {
+          "seconds": 0.715375,
+          "peak_delta": 0.217041015625,
+          "rms": 0.04411847144365311,
+          "delta_rms_ratio": 4.919504428030758,
+          "near_words": [
+            "купила",
+            "сливочный"
+          ]
+        },
+        {
+          "seconds": 1.2665833333333334,
+          "peak_delta": 0.20904541015625,
+          "rms": 0.09300349652767181,
+          "delta_rms_ratio": 2.2477156016822617,
+          "near_words": [
+            "сливочный",
+            "ирис"
+          ]
+        },
+        {
+          "seconds": 1.0447083333333333,
+          "peak_delta": 0.207763671875,
+          "rms": 0.07658183574676514,
+          "delta_rms_ratio": 2.712962804417705,
+          "near_words": [
+            "сливочный"
+          ]
+        },
+        {
+          "seconds": 0.058541666666666665,
+          "peak_delta": 0.196502685546875,
+          "rms": 0.11129599809646606,
+          "delta_rms_ratio": 1.765586264625219,
+          "near_words": [
+            "она"
+          ]
+        }
+      ],
+      "audio_seconds": 1.52,
+      "observed_vowel": 2
+    },
+    {
+      "id": "h05",
+      "sha256": "2cd0f6fbda0957412b7c33dbbedc62debfc4fa4eb4dd587b7ee5d38e9595cf46",
+      "words": [
+        {
+          "word": "броня",
+          "index": 0,
+          "start": 0.06,
+          "end": 0.38,
+          "alignment": 0.9999950408935547,
+          "letters": [
+            {
+              "letter": "б",
+              "start": 0.06,
+              "end": 0.08,
+              "confidence": 0.999990701675415
+            },
+            {
+              "letter": "р",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.9999982118606567
+            },
+            {
+              "letter": "о",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.9999983310699463
+            },
+            {
+              "letter": "н",
+              "start": 0.32,
+              "end": 0.34,
+              "confidence": 0.9999904632568359
+            },
+            {
+              "letter": "я",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999974966049194
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.9999983310699463
+            },
+            {
+              "letter": "я",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999974966049194
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.999922513961792,
+          "scores": [
+            0.999961256980896,
+            0.000038742484321119264
+          ],
+          "raw_logits": [
+            5.436925888061523,
+            -4.721609115600586
+          ]
+        },
+        {
+          "word": "на",
+          "index": 1,
+          "start": 0.72,
+          "end": 0.76,
+          "alignment": 0.9999879598617554,
+          "letters": [
+            {
+              "letter": "н",
+              "start": 0.72,
+              "end": 0.74,
+              "confidence": 0.9999830722808838
+            },
+            {
+              "letter": "а",
+              "start": 0.74,
+              "end": 0.76,
+              "confidence": 0.999992847442627
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.74,
+              "end": 0.76,
+              "confidence": 0.999992847442627
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "номер",
+          "index": 2,
+          "start": 0.84,
+          "end": 1.08,
+          "alignment": 0.9999964952468872,
+          "letters": [
+            {
+              "letter": "н",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9999953508377075
+            },
+            {
+              "letter": "о",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999942779541016
+            },
+            {
+              "letter": "м",
+              "start": 0.96,
+              "end": 0.98,
+              "confidence": 0.9999990463256836
+            },
+            {
+              "letter": "е",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999973773956299
+            },
+            {
+              "letter": "р",
+              "start": 1.06,
+              "end": 1.08,
+              "confidence": 0.9999964237213135
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999942779541016
+            },
+            {
+              "letter": "е",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999973773956299
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 1,
+          "scores": [
+            1,
+            5.306295333684652e-11
+          ],
+          "raw_logits": [
+            9.65618896484375,
+            -14.0033540725708
+          ]
+        },
+        {
+          "word": "сохранилась",
+          "index": 3,
+          "start": 1.18,
+          "end": 1.76,
+          "alignment": 0.9901585145430132,
+          "letters": [
+            {
+              "letter": "с",
+              "start": 1.18,
+              "end": 1.2,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "о",
+              "start": 1.22,
+              "end": 1.24,
+              "confidence": 0.9999853372573853
+            },
+            {
+              "letter": "х",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.9999982118606567
+            },
+            {
+              "letter": "р",
+              "start": 1.34,
+              "end": 1.36,
+              "confidence": 0.9999983310699463
+            },
+            {
+              "letter": "а",
+              "start": 1.3800000000000001,
+              "end": 1.4000000000000001,
+              "confidence": 0.9999936819076538
+            },
+            {
+              "letter": "н",
+              "start": 1.48,
+              "end": 1.5,
+              "confidence": 0.9999983310699463
+            },
+            {
+              "letter": "и",
+              "start": 1.52,
+              "end": 1.54,
+              "confidence": 0.9999986886978149
+            },
+            {
+              "letter": "л",
+              "start": 1.6,
+              "end": 1.62,
+              "confidence": 0.9999841451644897
+            },
+            {
+              "letter": "а",
+              "start": 1.6400000000000001,
+              "end": 1.6600000000000001,
+              "confidence": 0.8918017148971558
+            },
+            {
+              "letter": "с",
+              "start": 1.7,
+              "end": 1.72,
+              "confidence": 0.9999916553497314
+            },
+            {
+              "letter": "ь",
+              "start": 1.74,
+              "end": 1.76,
+              "confidence": 0.9999964237213135
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 1.22,
+              "end": 1.24,
+              "confidence": 0.9999853372573853
+            },
+            {
+              "letter": "а",
+              "start": 1.3800000000000001,
+              "end": 1.4000000000000001,
+              "confidence": 0.9999936819076538
+            },
+            {
+              "letter": "и",
+              "start": 1.52,
+              "end": 1.54,
+              "confidence": 0.9999986886978149
+            },
+            {
+              "letter": "а",
+              "start": 1.6400000000000001,
+              "end": 1.6600000000000001,
+              "confidence": 0.8918017148971558
+            }
+          ],
+          "observed_vowel": 3,
+          "raw_best": 3,
+          "margin": 0.9998050928115845,
+          "scores": [
+            2.157836843236227e-12,
+            0.00006973842391744256,
+            0.9998748302459717,
+            0.00005538276309380308
+          ],
+          "raw_logits": [
+            -21.030654907226562,
+            -3.7394988536834717,
+            5.831134796142578,
+            -3.969982147216797
+          ]
+        }
+      ],
+      "ctc_transcript": "броня на номер сохранилась",
+      "transient_candidates": [
+        {
+          "seconds": 0.8837083333333333,
+          "peak_delta": 0.219329833984375,
+          "rms": 0.14217844605445862,
+          "delta_rms_ratio": 1.5426377209128104,
+          "near_words": [
+            "номер"
+          ]
+        },
+        {
+          "seconds": 1.401,
+          "peak_delta": 0.209747314453125,
+          "rms": 0.17513033747673035,
+          "delta_rms_ratio": 1.1976640796515008,
+          "near_words": [
+            "сохранилась"
+          ]
+        },
+        {
+          "seconds": 0.7627083333333333,
+          "peak_delta": 0.20391845703125,
+          "rms": 0.1450951248407364,
+          "delta_rms_ratio": 1.4054121891075322,
+          "near_words": [
+            "на",
+            "номер"
+          ]
+        },
+        {
+          "seconds": 0.20029166666666667,
+          "peak_delta": 0.18548583984375,
+          "rms": 0.20095786452293396,
+          "delta_rms_ratio": 0.9230086131940447,
+          "near_words": [
+            "броня"
+          ]
+        },
+        {
+          "seconds": 1.0185,
+          "peak_delta": 0.17889404296875,
+          "rms": 0.1065027192234993,
+          "delta_rms_ratio": 1.6797133845318564,
+          "near_words": [
+            "номер"
+          ]
+        },
+        {
+          "seconds": 0.40925,
+          "peak_delta": 0.160186767578125,
+          "rms": 0.07658518850803375,
+          "delta_rms_ratio": 2.0916155029287613,
+          "near_words": [
+            "броня"
+          ]
+        },
+        {
+          "seconds": 1.55325,
+          "peak_delta": 0.146881103515625,
+          "rms": 0.05395190045237541,
+          "delta_rms_ratio": 2.722445405705038,
+          "near_words": [
+            "сохранилась"
+          ]
+        },
+        {
+          "seconds": 1.1574583333333333,
+          "peak_delta": 0.1446533203125,
+          "rms": 0.029759330675005913,
+          "delta_rms_ratio": 4.860771967361166,
+          "near_words": [
+            "номер",
+            "сохранилась"
+          ]
+        }
+      ],
+      "audio_seconds": 1.84,
+      "observed_vowel": 1
+    },
+    {
+      "id": "h06",
+      "sha256": "23f1075efba56c5115b5fc2520882893fbc75ded266943f7df11416b6b21f60e",
+      "words": [
+        {
+          "word": "броня",
+          "index": 0,
+          "start": 0.04,
+          "end": 0.26,
+          "alignment": 0.967872929573059,
+          "letters": [
+            {
+              "letter": "б",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9882206916809082
+            },
+            {
+              "letter": "р",
+              "start": 0.08,
+              "end": 0.1,
+              "confidence": 0.9999924898147583
+            },
+            {
+              "letter": "о",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.8511607646942139
+            },
+            {
+              "letter": "н",
+              "start": 0.2,
+              "end": 0.22,
+              "confidence": 0.9999980926513672
+            },
+            {
+              "letter": "я",
+              "start": 0.24,
+              "end": 0.26,
+              "confidence": 0.9999926090240479
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.8511607646942139
+            },
+            {
+              "letter": "я",
+              "start": 0.24,
+              "end": 0.26,
+              "confidence": 0.9999926090240479
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.999894380569458,
+          "scores": [
+            0.000052792700444115326,
+            0.999947190284729
+          ],
+          "raw_logits": [
+            -5.140536308288574,
+            4.708548545837402
+          ]
+        },
+        {
+          "word": "защитила",
+          "index": 1,
+          "start": 0.36,
+          "end": 0.84,
+          "alignment": 0.9999665766954422,
+          "letters": [
+            {
+              "letter": "з",
+              "start": 0.36,
+              "end": 0.38,
+              "confidence": 0.9999920129776001
+            },
+            {
+              "letter": "а",
+              "start": 0.4,
+              "end": 0.42,
+              "confidence": 0.9999926090240479
+            },
+            {
+              "letter": "щ",
+              "start": 0.5,
+              "end": 0.52,
+              "confidence": 0.999993085861206
+            },
+            {
+              "letter": "и",
+              "start": 0.56,
+              "end": 0.58,
+              "confidence": 0.9999923706054688
+            },
+            {
+              "letter": "т",
+              "start": 0.64,
+              "end": 0.66,
+              "confidence": 0.9999947547912598
+            },
+            {
+              "letter": "и",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999896287918091
+            },
+            {
+              "letter": "л",
+              "start": 0.78,
+              "end": 0.8200000000000001,
+              "confidence": 0.9998155832290649
+            },
+            {
+              "letter": "а",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.999962568283081
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.4,
+              "end": 0.42,
+              "confidence": 0.9999926090240479
+            },
+            {
+              "letter": "и",
+              "start": 0.56,
+              "end": 0.58,
+              "confidence": 0.9999923706054688
+            },
+            {
+              "letter": "и",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999896287918091
+            },
+            {
+              "letter": "а",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.999962568283081
+            }
+          ],
+          "observed_vowel": 3,
+          "raw_best": 3,
+          "margin": 0.9996375441551208,
+          "scores": [
+            1.1352958750876496e-7,
+            0.00016512451111339033,
+            0.9998026490211487,
+            0.00003217124321963638
+          ],
+          "raw_logits": [
+            -10.382064819335938,
+            -3.099673271179199,
+            5.608940124511719,
+            -4.735300064086914
+          ]
+        },
+        {
+          "word": "машину",
+          "index": 2,
+          "start": 0.9,
+          "end": 1.28,
+          "alignment": 0.9999911586443583,
+          "letters": [
+            {
+              "letter": "м",
+              "start": 0.9,
+              "end": 0.92,
+              "confidence": 0.9999934434890747
+            },
+            {
+              "letter": "а",
+              "start": 0.9400000000000001,
+              "end": 0.96,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "ш",
+              "start": 1.06,
+              "end": 1.08,
+              "confidence": 0.9999784231185913
+            },
+            {
+              "letter": "и",
+              "start": 1.1,
+              "end": 1.12,
+              "confidence": 0.9999988079071045
+            },
+            {
+              "letter": "н",
+              "start": 1.22,
+              "end": 1.24,
+              "confidence": 0.9999933242797852
+            },
+            {
+              "letter": "у",
+              "start": 1.26,
+              "end": 1.28,
+              "confidence": 0.9999858140945435
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.9400000000000001,
+              "end": 0.96,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "и",
+              "start": 1.1,
+              "end": 1.12,
+              "confidence": 0.9999988079071045
+            },
+            {
+              "letter": "у",
+              "start": 1.26,
+              "end": 1.28,
+              "confidence": 0.9999858140945435
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9998483657836914,
+          "scores": [
+            0.00007580566307296976,
+            0.9999241828918457,
+            2.8722546563386686e-9
+          ],
+          "raw_logits": [
+            -5.022772789001465,
+            4.464488983154297,
+            -15.203603744506836
+          ]
+        }
+      ],
+      "ctc_transcript": "броня защитила машину",
+      "transient_candidates": [
+        {
+          "seconds": 0.27529166666666666,
+          "peak_delta": 1.231536865234375,
+          "rms": 0.19362272322177887,
+          "delta_rms_ratio": 6.360497594198957,
+          "near_words": [
+            "броня",
+            "защитила"
+          ]
+        },
+        {
+          "seconds": 0.947,
+          "peak_delta": 0.221282958984375,
+          "rms": 0.20159029960632324,
+          "delta_rms_ratio": 1.0976865425395403,
+          "near_words": [
+            "машину"
+          ]
+        },
+        {
+          "seconds": 0.7350416666666667,
+          "peak_delta": 0.2081298828125,
+          "rms": 0.1482420265674591,
+          "delta_rms_ratio": 1.4039870314224845,
+          "near_words": [
+            "защитила"
+          ]
+        },
+        {
+          "seconds": 0.52475,
+          "peak_delta": 0.185394287109375,
+          "rms": 0.056716855615377426,
+          "delta_rms_ratio": 3.268768783068957,
+          "near_words": [
+            "защитила"
+          ]
+        },
+        {
+          "seconds": 0.849625,
+          "peak_delta": 0.1783447265625,
+          "rms": 0.1534639596939087,
+          "delta_rms_ratio": 1.162127752458735,
+          "near_words": [
+            "защитила",
+            "машину"
+          ]
+        },
+        {
+          "seconds": 0.163625,
+          "peak_delta": 0.17578125,
+          "rms": 0.11144386231899261,
+          "delta_rms_ratio": 1.5773075909452108,
+          "near_words": [
+            "броня"
+          ]
+        },
+        {
+          "seconds": 0.4645,
+          "peak_delta": 0.146392822265625,
+          "rms": 0.04301679879426956,
+          "delta_rms_ratio": 3.403154729522239,
+          "near_words": [
+            "защитила"
+          ]
+        },
+        {
+          "seconds": 0.5815833333333333,
+          "peak_delta": 0.138092041015625,
+          "rms": 0.05636436492204666,
+          "delta_rms_ratio": 2.449988413896081,
+          "near_words": [
+            "защитила"
+          ]
+        }
+      ],
+      "audio_seconds": 1.36,
+      "observed_vowel": 2
+    },
+    {
+      "id": "h07",
+      "sha256": "b8c44a8dcdb58959aa5a35419035d78b1a993346d9881e13c2a2598acd5ade88",
+      "words": [
+        {
+          "word": "эта",
+          "index": 0,
+          "start": 0.04,
+          "end": 0.14,
+          "alignment": 0.7523169120152792,
+          "letters": [
+            {
+              "letter": "э",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9997159838676453
+            },
+            {
+              "letter": "т",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.9999830722808838
+            },
+            {
+              "letter": "а",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.25725167989730835
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "э",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9997159838676453
+            },
+            {
+              "letter": "а",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.25725167989730835
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.9999921321868896,
+          "scores": [
+            0.9999960660934448,
+            0.000003917230060324073
+          ],
+          "raw_logits": [
+            2.7463502883911133,
+            -9.703771591186523
+          ]
+        },
+        {
+          "word": "тропа",
+          "index": 1,
+          "start": 0.22,
+          "end": 0.48,
+          "alignment": 0.7859931655693799,
+          "letters": [
+            {
+              "letter": "т",
+              "start": 0.22,
+              "end": 0.26,
+              "confidence": 0.9583731889724731
+            },
+            {
+              "letter": "р",
+              "start": 0.28,
+              "end": 0.3,
+              "confidence": 0.9999969005584717
+            },
+            {
+              "letter": "о",
+              "start": 0.3,
+              "end": 0.32,
+              "confidence": 0.0020887593273073435
+            },
+            {
+              "letter": "п",
+              "start": 0.42,
+              "end": 0.44,
+              "confidence": 0.9696481227874756
+            },
+            {
+              "letter": "а",
+              "start": 0.46,
+              "end": 0.48,
+              "confidence": 0.9998588562011719
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.3,
+              "end": 0.32,
+              "confidence": 0.0020887593273073435
+            },
+            {
+              "letter": "а",
+              "start": 0.46,
+              "end": 0.48,
+              "confidence": 0.9998588562011719
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9954809546470642,
+          "scores": [
+            0.0022595333866775036,
+            0.9977405071258545
+          ],
+          "raw_logits": [
+            -3.2926225662231445,
+            2.7977123260498047
+          ]
+        },
+        {
+          "word": "уже",
+          "index": 2,
+          "start": 0.68,
+          "end": 0.86,
+          "alignment": 0.999995231628418,
+          "letters": [
+            {
+              "letter": "у",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999957084655762
+            },
+            {
+              "letter": "ж",
+              "start": 0.8,
+              "end": 0.8200000000000001,
+              "confidence": 0.9999942779541016
+            },
+            {
+              "letter": "е",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9999957084655762
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "у",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999957084655762
+            },
+            {
+              "letter": "е",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9999957084655762
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.9999556541442871,
+          "scores": [
+            0.9999778270721436,
+            0.00002218730514869094
+          ],
+          "raw_logits": [
+            4.596861839294434,
+            -6.119106292724609
+          ]
+        },
+        {
+          "word": "дороги",
+          "index": 3,
+          "start": 0.96,
+          "end": 1.32,
+          "alignment": 0.9999915758768717,
+          "letters": [
+            {
+              "letter": "д",
+              "start": 0.96,
+              "end": 0.98,
+              "confidence": 0.9999969005584717
+            },
+            {
+              "letter": "о",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999980926513672
+            },
+            {
+              "letter": "р",
+              "start": 1.08,
+              "end": 1.1,
+              "confidence": 0.9999709129333496
+            },
+            {
+              "letter": "о",
+              "start": 1.12,
+              "end": 1.1400000000000001,
+              "confidence": 0.9999984502792358
+            },
+            {
+              "letter": "г",
+              "start": 1.26,
+              "end": 1.28,
+              "confidence": 0.9999885559082031
+            },
+            {
+              "letter": "и",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.999996542930603
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.9999980926513672
+            },
+            {
+              "letter": "о",
+              "start": 1.12,
+              "end": 1.1400000000000001,
+              "confidence": 0.9999984502792358
+            },
+            {
+              "letter": "и",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.999996542930603
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.8369995355606079,
+          "scores": [
+            0.000005538743153010728,
+            0.9184969663619995,
+            0.08149745315313339
+          ],
+          "raw_logits": [
+            -11.513087272644043,
+            0.5056391358375549,
+            -1.9165277481079102
+          ]
+        }
+      ],
+      "ctc_transcript": "это трапа уже дороги",
+      "transient_candidates": [
+        {
+          "seconds": 0.04045833333333333,
+          "peak_delta": 0.368133544921875,
+          "rms": 0.20789672434329987,
+          "delta_rms_ratio": 1.7707520216334725,
+          "near_words": [
+            "эта"
+          ]
+        },
+        {
+          "seconds": 0.47279166666666667,
+          "peak_delta": 0.251953125,
+          "rms": 0.2013075202703476,
+          "delta_rms_ratio": 1.251583272505853,
+          "near_words": [
+            "тропа"
+          ]
+        },
+        {
+          "seconds": 0.1685,
+          "peak_delta": 0.169586181640625,
+          "rms": 0.18166150152683258,
+          "delta_rms_ratio": 0.9335284593338893,
+          "near_words": [
+            "эта",
+            "тропа"
+          ]
+        },
+        {
+          "seconds": 1.01125,
+          "peak_delta": 0.165313720703125,
+          "rms": 0.15731576085090637,
+          "delta_rms_ratio": 1.050840168899533,
+          "near_words": [
+            "дороги"
+          ]
+        },
+        {
+          "seconds": 0.334875,
+          "peak_delta": 0.15087890625,
+          "rms": 0.12200053036212921,
+          "delta_rms_ratio": 1.2367069700611324,
+          "near_words": [
+            "тропа"
+          ]
+        },
+        {
+          "seconds": 1.1958333333333333,
+          "peak_delta": 0.136383056640625,
+          "rms": 0.0737997367978096,
+          "delta_rms_ratio": 1.8480154883787185,
+          "near_words": [
+            "дороги"
+          ]
+        },
+        {
+          "seconds": 0.8303333333333334,
+          "peak_delta": 0.108184814453125,
+          "rms": 0.033013965934515,
+          "delta_rms_ratio": 3.2769408761042365,
+          "near_words": [
+            "уже"
+          ]
+        },
+        {
+          "seconds": 0.8850416666666666,
+          "peak_delta": 0.082550048828125,
+          "rms": 0.1136709600687027,
+          "delta_rms_ratio": 0.726219333224878,
+          "near_words": [
+            "уже",
+            "дороги"
+          ]
+        }
+      ],
+      "audio_seconds": 1.44,
+      "observed_vowel": 1
+    },
+    {
+      "id": "h08",
+      "sha256": "e58607ad6ee279a55932d028955f92073467a181d7c16e154a1fd8078776e104",
+      "words": [
+        {
+          "word": "поезд",
+          "index": 0,
+          "start": 0.02,
+          "end": 0.36,
+          "alignment": 0.40804037692923883,
+          "letters": [
+            {
+              "letter": "п",
+              "start": 0.02,
+              "end": 0.04,
+              "confidence": 0.03702341392636299
+            },
+            {
+              "letter": "о",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9995098114013672
+            },
+            {
+              "letter": "е",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.9988299012184143
+            },
+            {
+              "letter": "з",
+              "start": 0.26,
+              "end": 0.28,
+              "confidence": 0.0048318044282495975
+            },
+            {
+              "letter": "д",
+              "start": 0.34,
+              "end": 0.36,
+              "confidence": 0.000006953671800147276
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9995098114013672
+            },
+            {
+              "letter": "е",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.9988299012184143
+            }
+          ],
+          "observed_vowel": null,
+          "raw_best": 1,
+          "margin": 1,
+          "scores": [
+            1,
+            9.705825032568782e-11
+          ],
+          "raw_logits": [
+            11.890097618103027,
+            -11.165613174438477
+          ]
+        },
+        {
+          "word": "уже",
+          "index": 1,
+          "start": 0.42,
+          "end": 0.54,
+          "alignment": 0.9993912974993387,
+          "letters": [
+            {
+              "letter": "у",
+              "start": 0.42,
+              "end": 0.44,
+              "confidence": 0.9984948635101318
+            },
+            {
+              "letter": "ж",
+              "start": 0.48,
+              "end": 0.5,
+              "confidence": 0.9997398257255554
+            },
+            {
+              "letter": "е",
+              "start": 0.52,
+              "end": 0.54,
+              "confidence": 0.9999392032623291
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "у",
+              "start": 0.42,
+              "end": 0.44,
+              "confidence": 0.9984948635101318
+            },
+            {
+              "letter": "е",
+              "start": 0.52,
+              "end": 0.54,
+              "confidence": 0.9999392032623291
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9987517595291138,
+          "scores": [
+            0.0006240939255803823,
+            0.9993758797645569
+          ],
+          "raw_logits": [
+            -6.244060516357422,
+            1.1345248222351074
+          ]
+        },
+        {
+          "word": "приехал",
+          "index": 2,
+          "start": 0.64,
+          "end": 1.18,
+          "alignment": 0.9685430867331368,
+          "letters": [
+            {
+              "letter": "п",
+              "start": 0.64,
+              "end": 0.66,
+              "confidence": 0.9999750852584839
+            },
+            {
+              "letter": "р",
+              "start": 0.68,
+              "end": 0.72,
+              "confidence": 0.7799198627471924
+            },
+            {
+              "letter": "и",
+              "start": 0.72,
+              "end": 0.74,
+              "confidence": 0.9999969005584717
+            },
+            {
+              "letter": "е",
+              "start": 0.86,
+              "end": 0.88,
+              "confidence": 0.9999923706054688
+            },
+            {
+              "letter": "х",
+              "start": 1,
+              "end": 1.02,
+              "confidence": 0.999984622001648
+            },
+            {
+              "letter": "а",
+              "start": 1.04,
+              "end": 1.06,
+              "confidence": 0.9999971389770508
+            },
+            {
+              "letter": "л",
+              "start": 1.16,
+              "end": 1.18,
+              "confidence": 0.9999356269836426
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "и",
+              "start": 0.72,
+              "end": 0.74,
+              "confidence": 0.9999969005584717
+            },
+            {
+              "letter": "е",
+              "start": 0.86,
+              "end": 0.88,
+              "confidence": 0.9999923706054688
+            },
+            {
+              "letter": "а",
+              "start": 1.04,
+              "end": 1.06,
+              "confidence": 0.9999971389770508
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9999998211860657,
+          "scores": [
+            3.5261650912533915e-13,
+            0.9999998807907104,
+            8.139159746178848e-8
+          ],
+          "raw_logits": [
+            -14.548965454101562,
+            14.124429702758789,
+            -2.199563503265381
+          ]
+        }
+      ],
+      "ctc_transcript": "конестуже приехал",
+      "transient_candidates": [
+        {
+          "seconds": 0.15591666666666668,
+          "peak_delta": 0.2847900390625,
+          "rms": 0.1293754130601883,
+          "delta_rms_ratio": 2.2012686361821268,
+          "near_words": [
+            "поезд"
+          ]
+        },
+        {
+          "seconds": 0.7721666666666667,
+          "peak_delta": 0.235382080078125,
+          "rms": 0.07928072661161423,
+          "delta_rms_ratio": 2.968969762742345,
+          "near_words": [
+            "приехал"
+          ]
+        },
+        {
+          "seconds": 0.55575,
+          "peak_delta": 0.226165771484375,
+          "rms": 0.1273615062236786,
+          "delta_rms_ratio": 1.7757780838990036,
+          "near_words": [
+            "уже",
+            "приехал"
+          ]
+        },
+        {
+          "seconds": 0.32204166666666667,
+          "peak_delta": 0.166412353515625,
+          "rms": 0.026761267334222794,
+          "delta_rms_ratio": 6.218403315407035,
+          "near_words": [
+            "поезд",
+            "уже"
+          ]
+        },
+        {
+          "seconds": 0.9245833333333333,
+          "peak_delta": 0.14263916015625,
+          "rms": 0.10562338680028915,
+          "delta_rms_ratio": 1.3504505439306695,
+          "near_words": [
+            "приехал"
+          ]
+        },
+        {
+          "seconds": 0.09845833333333333,
+          "peak_delta": 0.128173828125,
+          "rms": 0.24017564952373505,
+          "delta_rms_ratio": 0.5336670406811302,
+          "near_words": [
+            "поезд"
+          ]
+        },
+        {
+          "seconds": 0.2629166666666667,
+          "peak_delta": 0.114532470703125,
+          "rms": 0.028661347925662994,
+          "delta_rms_ratio": 3.9960601643781772,
+          "near_words": [
+            "поезд"
+          ]
+        },
+        {
+          "seconds": 0.49204166666666665,
+          "peak_delta": 0.082061767578125,
+          "rms": 0.037746839225292206,
+          "delta_rms_ratio": 2.174003685138745,
+          "near_words": [
+            "уже"
+          ]
+        }
+      ],
+      "audio_seconds": 1.28,
+      "observed_vowel": 2
+    },
+    {
+      "id": "n01",
+      "sha256": "ac3c4548884eed7ffb7e8b0cd3eca3ec1f43916e967ed9800fc3b612ddeebe56",
+      "words": [
+        {
+          "word": "мы",
+          "index": 0,
+          "start": 0.04,
+          "end": 0.1,
+          "alignment": 0.9999454617500305,
+          "letters": [
+            {
+              "letter": "м",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9999699592590332
+            },
+            {
+              "letter": "ы",
+              "start": 0.08,
+              "end": 0.1,
+              "confidence": 0.9999209642410278
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "ы",
+              "start": 0.08,
+              "end": 0.1,
+              "confidence": 0.9999209642410278
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "решили",
+          "index": 1,
+          "start": 0.18,
+          "end": 0.52,
+          "alignment": 0.996980220079422,
+          "letters": [
+            {
+              "letter": "р",
+              "start": 0.18,
+              "end": 0.2,
+              "confidence": 0.9862906336784363
+            },
+            {
+              "letter": "е",
+              "start": 0.22,
+              "end": 0.24,
+              "confidence": 0.9956859350204468
+            },
+            {
+              "letter": "ш",
+              "start": 0.32,
+              "end": 0.34,
+              "confidence": 0.9999532699584961
+            },
+            {
+              "letter": "и",
+              "start": 0.38,
+              "end": 0.4,
+              "confidence": 0.9999972581863403
+            },
+            {
+              "letter": "л",
+              "start": 0.46,
+              "end": 0.48,
+              "confidence": 0.9999747276306152
+            },
+            {
+              "letter": "и",
+              "start": 0.5,
+              "end": 0.52,
+              "confidence": 0.9999794960021973
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 0.22,
+              "end": 0.24,
+              "confidence": 0.9956859350204468
+            },
+            {
+              "letter": "и",
+              "start": 0.38,
+              "end": 0.4,
+              "confidence": 0.9999972581863403
+            },
+            {
+              "letter": "и",
+              "start": 0.5,
+              "end": 0.52,
+              "confidence": 0.9999794960021973
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9999856948852539,
+          "scores": [
+            0.0000071233848757401574,
+            0.999992847442627,
+            1.402357813207189e-10
+          ],
+          "raw_logits": [
+            -2.679128408432007,
+            9.172991752624512,
+            -13.514697074890137
+          ]
+        },
+        {
+          "word": "исчерпать",
+          "index": 2,
+          "start": 0.62,
+          "end": 1.1400000000000001,
+          "alignment": 0.777256333670165,
+          "letters": [
+            {
+              "letter": "и",
+              "start": 0.62,
+              "end": 0.64,
+              "confidence": 0.9999053478240967
+            },
+            {
+              "letter": "с",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.00017797044711187482
+            },
+            {
+              "letter": "ч",
+              "start": 0.78,
+              "end": 0.8,
+              "confidence": 0.00009642407530918717
+            },
+            {
+              "letter": "е",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.9999970197677612
+            },
+            {
+              "letter": "р",
+              "start": 0.92,
+              "end": 0.9400000000000001,
+              "confidence": 0.9999890327453613
+            },
+            {
+              "letter": "п",
+              "start": 0.98,
+              "end": 1,
+              "confidence": 0.9999184608459473
+            },
+            {
+              "letter": "а",
+              "start": 1.04,
+              "end": 1.06,
+              "confidence": 0.9955938458442688
+            },
+            {
+              "letter": "т",
+              "start": 1.08,
+              "end": 1.1,
+              "confidence": 0.999946117401123
+            },
+            {
+              "letter": "ь",
+              "start": 1.12,
+              "end": 1.1400000000000001,
+              "confidence": 0.9996827840805054
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "и",
+              "start": 0.62,
+              "end": 0.64,
+              "confidence": 0.9999053478240967
+            },
+            {
+              "letter": "е",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.9999970197677612
+            },
+            {
+              "letter": "а",
+              "start": 1.04,
+              "end": 1.06,
+              "confidence": 0.9955938458442688
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.999999463558197,
+          "scores": [
+            2.8501642646006076e-7,
+            0.9999997615814209,
+            7.522886480426649e-11
+          ],
+          "raw_logits": [
+            -4.097750186920166,
+            10.972969055175781,
+            -12.337517738342285
+          ]
+        },
+        {
+          "word": "все",
+          "index": 3,
+          "start": 1.2,
+          "end": 1.32,
+          "alignment": 0.9917537371317545,
+          "letters": [
+            {
+              "letter": "в",
+              "start": 1.2,
+              "end": 1.22,
+              "confidence": 0.9999792575836182
+            },
+            {
+              "letter": "с",
+              "start": 1.26,
+              "end": 1.3,
+              "confidence": 0.9752956628799438
+            },
+            {
+              "letter": "е",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.9999862909317017
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 1.3,
+              "end": 1.32,
+              "confidence": 0.9999862909317017
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "возможности",
+          "index": 4,
+          "start": 1.4000000000000001,
+          "end": 2.04,
+          "alignment": 0.9992569359866056,
+          "letters": [
+            {
+              "letter": "в",
+              "start": 1.4000000000000001,
+              "end": 1.44,
+              "confidence": 0.9925423264503479
+            },
+            {
+              "letter": "о",
+              "start": 1.44,
+              "end": 1.46,
+              "confidence": 0.9999864101409912
+            },
+            {
+              "letter": "з",
+              "start": 1.52,
+              "end": 1.54,
+              "confidence": 0.9999921321868896
+            },
+            {
+              "letter": "м",
+              "start": 1.6,
+              "end": 1.62,
+              "confidence": 0.9999929666519165
+            },
+            {
+              "letter": "о",
+              "start": 1.6400000000000001,
+              "end": 1.6600000000000001,
+              "confidence": 0.9999890327453613
+            },
+            {
+              "letter": "ж",
+              "start": 1.74,
+              "end": 1.76,
+              "confidence": 0.9999730587005615
+            },
+            {
+              "letter": "н",
+              "start": 1.82,
+              "end": 1.84,
+              "confidence": 0.9999972581863403
+            },
+            {
+              "letter": "о",
+              "start": 1.84,
+              "end": 1.86,
+              "confidence": 0.9999452829360962
+            },
+            {
+              "letter": "с",
+              "start": 1.92,
+              "end": 1.94,
+              "confidence": 0.9999957084655762
+            },
+            {
+              "letter": "т",
+              "start": 1.98,
+              "end": 2,
+              "confidence": 0.9999707937240601
+            },
+            {
+              "letter": "и",
+              "start": 2.02,
+              "end": 2.04,
+              "confidence": 0.9994413256645203
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 1.44,
+              "end": 1.46,
+              "confidence": 0.9999864101409912
+            },
+            {
+              "letter": "о",
+              "start": 1.6400000000000001,
+              "end": 1.6600000000000001,
+              "confidence": 0.9999890327453613
+            },
+            {
+              "letter": "о",
+              "start": 1.84,
+              "end": 1.86,
+              "confidence": 0.9999452829360962
+            },
+            {
+              "letter": "и",
+              "start": 2.02,
+              "end": 2.04,
+              "confidence": 0.9994413256645203
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 1,
+          "scores": [
+            1.0598830257890768e-8,
+            1,
+            1.7943704359722402e-18,
+            1.0685294871137785e-9
+          ],
+          "raw_logits": [
+            -5.938205718994141,
+            12.424315452575684,
+            -28.43756103515625,
+            -8.232666015625
+          ]
+        }
+      ],
+      "ctc_transcript": "мы решили ищерпать все возможности",
+      "transient_candidates": [
+        {
+          "seconds": 0.13170833333333334,
+          "peak_delta": 0.373809814453125,
+          "rms": 0.18464729189872742,
+          "delta_rms_ratio": 2.024453273098349,
+          "near_words": [
+            "мы",
+            "решили"
+          ]
+        },
+        {
+          "seconds": 0.5225833333333333,
+          "peak_delta": 0.353485107421875,
+          "rms": 0.1290913224220276,
+          "delta_rms_ratio": 2.738256149133366,
+          "near_words": [
+            "решили",
+            "исчерпать"
+          ]
+        },
+        {
+          "seconds": 0.22716666666666666,
+          "peak_delta": 0.350830078125,
+          "rms": 0.15691649913787842,
+          "delta_rms_ratio": 2.2357755879879453,
+          "near_words": [
+            "решили"
+          ]
+        },
+        {
+          "seconds": 0.4317916666666667,
+          "peak_delta": 0.31707763671875,
+          "rms": 0.20773935317993164,
+          "delta_rms_ratio": 1.5263243668815891,
+          "near_words": [
+            "решили"
+          ]
+        },
+        {
+          "seconds": 1.3390833333333334,
+          "peak_delta": 0.252227783203125,
+          "rms": 0.1822165995836258,
+          "delta_rms_ratio": 1.3842195704424203,
+          "near_words": [
+            "все",
+            "возможности"
+          ]
+        },
+        {
+          "seconds": 0.8633333333333333,
+          "peak_delta": 0.23602294921875,
+          "rms": 0.20909617841243744,
+          "delta_rms_ratio": 1.1287769628826028,
+          "near_words": [
+            "исчерпать"
+          ]
+        },
+        {
+          "seconds": 0.63175,
+          "peak_delta": 0.22369384765625,
+          "rms": 0.07256118953227997,
+          "delta_rms_ratio": 3.0828304924182137,
+          "near_words": [
+            "исчерпать"
+          ]
+        },
+        {
+          "seconds": 0.3408333333333333,
+          "peak_delta": 0.191650390625,
+          "rms": 0.06538426876068115,
+          "delta_rms_ratio": 2.9311391601927497,
+          "near_words": [
+            "решили"
+          ]
+        }
+      ],
+      "audio_seconds": 2.160041666666667,
+      "observed_vowel": 2
+    },
+    {
+      "id": "n02",
+      "sha256": "3b3b73e8ce15672ce20335b49e05577532ecf67f3e15ea2df65ebf70977b1c04",
+      "words": [
+        {
+          "word": "руководитель",
+          "index": 0,
+          "start": 0.06,
+          "end": 0.64,
+          "alignment": 0.9873121033112208,
+          "letters": [
+            {
+              "letter": "р",
+              "start": 0.06,
+              "end": 0.08,
+              "confidence": 0.9999644756317139
+            },
+            {
+              "letter": "у",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.99998939037323
+            },
+            {
+              "letter": "к",
+              "start": 0.16,
+              "end": 0.2,
+              "confidence": 0.9891220331192017
+            },
+            {
+              "letter": "о",
+              "start": 0.2,
+              "end": 0.22,
+              "confidence": 0.9995143413543701
+            },
+            {
+              "letter": "в",
+              "start": 0.26,
+              "end": 0.28,
+              "confidence": 0.9998565912246704
+            },
+            {
+              "letter": "о",
+              "start": 0.3,
+              "end": 0.32,
+              "confidence": 0.9998114705085754
+            },
+            {
+              "letter": "д",
+              "start": 0.38,
+              "end": 0.4,
+              "confidence": 0.9999735355377197
+            },
+            {
+              "letter": "и",
+              "start": 0.44,
+              "end": 0.46,
+              "confidence": 0.9996142387390137
+            },
+            {
+              "letter": "т",
+              "start": 0.5,
+              "end": 0.52,
+              "confidence": 0.9999654293060303
+            },
+            {
+              "letter": "е",
+              "start": 0.54,
+              "end": 0.56,
+              "confidence": 0.9995548129081726
+            },
+            {
+              "letter": "л",
+              "start": 0.58,
+              "end": 0.6,
+              "confidence": 0.9993543028831482
+            },
+            {
+              "letter": "ь",
+              "start": 0.6,
+              "end": 0.64,
+              "confidence": 0.8610246181488037
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "у",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.99998939037323
+            },
+            {
+              "letter": "о",
+              "start": 0.2,
+              "end": 0.22,
+              "confidence": 0.9995143413543701
+            },
+            {
+              "letter": "о",
+              "start": 0.3,
+              "end": 0.32,
+              "confidence": 0.9998114705085754
+            },
+            {
+              "letter": "и",
+              "start": 0.44,
+              "end": 0.46,
+              "confidence": 0.9996142387390137
+            },
+            {
+              "letter": "е",
+              "start": 0.54,
+              "end": 0.56,
+              "confidence": 0.9995548129081726
+            }
+          ],
+          "observed_vowel": 4,
+          "raw_best": 4,
+          "margin": 0.999290943145752,
+          "scores": [
+            0.00035442496300674975,
+            7.733259865805309e-11,
+            2.2896873019817576e-7,
+            0.9996453523635864,
+            1.2600661625228327e-9
+          ],
+          "raw_logits": [
+            -0.35853275656700134,
+            -15.696425437927246,
+            -7.70319938659668,
+            7.586126327514648,
+            -12.905620574951172
+          ]
+        },
+        {
+          "word": "решил",
+          "index": 1,
+          "start": 0.68,
+          "end": 0.98,
+          "alignment": 0.6844152151083108,
+          "letters": [
+            {
+              "letter": "р",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.0002135627146344632
+            },
+            {
+              "letter": "е",
+              "start": 0.74,
+              "end": 0.76,
+              "confidence": 0.42220059037208557
+            },
+            {
+              "letter": "ш",
+              "start": 0.84,
+              "end": 0.86,
+              "confidence": 0.9998553991317749
+            },
+            {
+              "letter": "и",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999384880065918
+            },
+            {
+              "letter": "л",
+              "start": 0.96,
+              "end": 0.98,
+              "confidence": 0.9998680353164673
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 0.74,
+              "end": 0.76,
+              "confidence": 0.42220059037208557
+            },
+            {
+              "letter": "и",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999384880065918
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9999995231628418,
+          "scores": [
+            2.4304927137563936e-7,
+            0.9999997615814209
+          ],
+          "raw_logits": [
+            -6.430478096008301,
+            8.79952335357666
+          ]
+        },
+        {
+          "word": "премировать",
+          "index": 2,
+          "start": 1.06,
+          "end": 1.52,
+          "alignment": 0.9343532594767484,
+          "letters": [
+            {
+              "letter": "п",
+              "start": 1.06,
+              "end": 1.08,
+              "confidence": 0.9998395442962646
+            },
+            {
+              "letter": "р",
+              "start": 1.1,
+              "end": 1.12,
+              "confidence": 0.9999481439590454
+            },
+            {
+              "letter": "е",
+              "start": 1.12,
+              "end": 1.1400000000000001,
+              "confidence": 0.2783671021461487
+            },
+            {
+              "letter": "м",
+              "start": 1.18,
+              "end": 1.2,
+              "confidence": 0.9999392032623291
+            },
+            {
+              "letter": "и",
+              "start": 1.22,
+              "end": 1.24,
+              "confidence": 0.9999933242797852
+            },
+            {
+              "letter": "р",
+              "start": 1.28,
+              "end": 1.3,
+              "confidence": 0.9999940395355225
+            },
+            {
+              "letter": "о",
+              "start": 1.32,
+              "end": 1.34,
+              "confidence": 0.9999618530273438
+            },
+            {
+              "letter": "в",
+              "start": 1.3800000000000001,
+              "end": 1.4000000000000001,
+              "confidence": 0.9998821020126343
+            },
+            {
+              "letter": "а",
+              "start": 1.42,
+              "end": 1.44,
+              "confidence": 0.9999829530715942
+            },
+            {
+              "letter": "т",
+              "start": 1.48,
+              "end": 1.5,
+              "confidence": 0.9999912977218628
+            },
+            {
+              "letter": "ь",
+              "start": 1.5,
+              "end": 1.52,
+              "confidence": 0.9999862909317017
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 1.12,
+              "end": 1.1400000000000001,
+              "confidence": 0.2783671021461487
+            },
+            {
+              "letter": "и",
+              "start": 1.22,
+              "end": 1.24,
+              "confidence": 0.9999933242797852
+            },
+            {
+              "letter": "о",
+              "start": 1.32,
+              "end": 1.34,
+              "confidence": 0.9999618530273438
+            },
+            {
+              "letter": "а",
+              "start": 1.42,
+              "end": 1.44,
+              "confidence": 0.9999829530715942
+            }
+          ],
+          "observed_vowel": 4,
+          "raw_best": 4,
+          "margin": 1,
+          "scores": [
+            1.0413455037508457e-12,
+            1.734778092661246e-13,
+            4.846292256388551e-9,
+            1
+          ],
+          "raw_logits": [
+            -13.480978012084961,
+            -15.27319622039795,
+            -5.035521507263184,
+            14.109530448913574
+          ]
+        },
+        {
+          "word": "сотрудника",
+          "index": 3,
+          "start": 1.58,
+          "end": 2.06,
+          "alignment": 0.899262971642338,
+          "letters": [
+            {
+              "letter": "с",
+              "start": 1.58,
+              "end": 1.6,
+              "confidence": 0.9999613761901855
+            },
+            {
+              "letter": "о",
+              "start": 1.6,
+              "end": 1.62,
+              "confidence": 0.9999690055847168
+            },
+            {
+              "letter": "т",
+              "start": 1.68,
+              "end": 1.7,
+              "confidence": 0.9999966621398926
+            },
+            {
+              "letter": "р",
+              "start": 1.72,
+              "end": 1.74,
+              "confidence": 0.9999958276748657
+            },
+            {
+              "letter": "у",
+              "start": 1.74,
+              "end": 1.76,
+              "confidence": 0.9999773502349854
+            },
+            {
+              "letter": "д",
+              "start": 1.84,
+              "end": 1.86,
+              "confidence": 0.9999793767929077
+            },
+            {
+              "letter": "н",
+              "start": 1.9000000000000001,
+              "end": 1.92,
+              "confidence": 0.9999934434890747
+            },
+            {
+              "letter": "и",
+              "start": 1.92,
+              "end": 1.96,
+              "confidence": 0.9947131872177124
+            },
+            {
+              "letter": "к",
+              "start": 2,
+              "end": 2.02,
+              "confidence": 0.9980415105819702
+            },
+            {
+              "letter": "а",
+              "start": 2.04,
+              "end": 2.06,
+              "confidence": 0.000001976517069124384
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "о",
+              "start": 1.6,
+              "end": 1.62,
+              "confidence": 0.9999690055847168
+            },
+            {
+              "letter": "у",
+              "start": 1.74,
+              "end": 1.76,
+              "confidence": 0.9999773502349854
+            },
+            {
+              "letter": "и",
+              "start": 1.92,
+              "end": 1.96,
+              "confidence": 0.9947131872177124
+            },
+            {
+              "letter": "а",
+              "start": 2.04,
+              "end": 2.06,
+              "confidence": 0.000001976517069124384
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 1,
+          "scores": [
+            1.496648849297344e-8,
+            1,
+            4.586872215384119e-9,
+            5.105607048250249e-10
+          ],
+          "raw_logits": [
+            -9.179434776306152,
+            8.838017463684082,
+            -10.36205005645752,
+            -12.557494163513184
+          ]
+        }
+      ],
+      "ctc_transcript": "руководительновишил примировать сотрудник",
+      "transient_candidates": [
+        {
+          "seconds": 1.4603333333333333,
+          "peak_delta": 0.367919921875,
+          "rms": 0.19093401730060577,
+          "delta_rms_ratio": 1.9269479953158284,
+          "near_words": [
+            "премировать"
+          ]
+        },
+        {
+          "seconds": 0.32495833333333335,
+          "peak_delta": 0.353546142578125,
+          "rms": 0.23076078295707703,
+          "delta_rms_ratio": 1.5320893699857434,
+          "near_words": [
+            "руководитель"
+          ]
+        },
+        {
+          "seconds": 0.5820416666666667,
+          "peak_delta": 0.3018798828125,
+          "rms": 0.13017472624778748,
+          "delta_rms_ratio": 2.3190360488092896,
+          "near_words": [
+            "руководитель",
+            "решил"
+          ]
+        },
+        {
+          "seconds": 0.46320833333333333,
+          "peak_delta": 0.272491455078125,
+          "rms": 0.12221530079841614,
+          "delta_rms_ratio": 2.22960180352194,
+          "near_words": [
+            "руководитель"
+          ]
+        },
+        {
+          "seconds": 1.5805416666666667,
+          "peak_delta": 0.27191162109375,
+          "rms": 0.06624490022659302,
+          "delta_rms_ratio": 4.104642322105803,
+          "near_words": [
+            "премировать",
+            "сотрудника"
+          ]
+        },
+        {
+          "seconds": 0.7437916666666666,
+          "peak_delta": 0.25531005859375,
+          "rms": 0.14003846049308777,
+          "delta_rms_ratio": 1.8231424259791258,
+          "near_words": [
+            "решил"
+          ]
+        },
+        {
+          "seconds": 1.3302916666666667,
+          "peak_delta": 0.228363037109375,
+          "rms": 0.1601991504430771,
+          "delta_rms_ratio": 1.425494682573353,
+          "near_words": [
+            "премировать"
+          ]
+        },
+        {
+          "seconds": 1.223875,
+          "peak_delta": 0.207000732421875,
+          "rms": 0.1060095950961113,
+          "delta_rms_ratio": 1.952660343945303,
+          "near_words": [
+            "премировать"
+          ]
+        }
+      ],
+      "audio_seconds": 2.080041666666667,
+      "observed_vowel": 4
+    },
+    {
+      "id": "n03",
+      "sha256": "43a638b525566d655bd5737c84f10c0461fc2d9f9ec6ef0da1dc530ef21e6299",
+      "words": [
+        {
+          "word": "этот",
+          "index": 0,
+          "start": 0.02,
+          "end": 0.22,
+          "alignment": 0.9826593548059464,
+          "letters": [
+            {
+              "letter": "э",
+              "start": 0.02,
+              "end": 0.04,
+              "confidence": 0.9999754428863525
+            },
+            {
+              "letter": "т",
+              "start": 0.1,
+              "end": 0.12,
+              "confidence": 0.9999864101409912
+            },
+            {
+              "letter": "о",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.9999598264694214
+            },
+            {
+              "letter": "т",
+              "start": 0.2,
+              "end": 0.22,
+              "confidence": 0.9307157397270203
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "э",
+              "start": 0.02,
+              "end": 0.04,
+              "confidence": 0.9999754428863525
+            },
+            {
+              "letter": "о",
+              "start": 0.12,
+              "end": 0.14,
+              "confidence": 0.9999598264694214
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.9999823570251465,
+          "scores": [
+            0.9999911785125732,
+            0.000008840081136440858
+          ],
+          "raw_logits": [
+            3.0995564460754395,
+            -8.536649703979492
+          ]
+        },
+        {
+          "word": "цвет",
+          "index": 1,
+          "start": 0.32,
+          "end": 0.54,
+          "alignment": 0.9999146908521652,
+          "letters": [
+            {
+              "letter": "ц",
+              "start": 0.32,
+              "end": 0.34,
+              "confidence": 0.9997807145118713
+            },
+            {
+              "letter": "в",
+              "start": 0.4,
+              "end": 0.42,
+              "confidence": 0.9998856782913208
+            },
+            {
+              "letter": "е",
+              "start": 0.42,
+              "end": 0.44,
+              "confidence": 0.999996542930603
+            },
+            {
+              "letter": "т",
+              "start": 0.52,
+              "end": 0.54,
+              "confidence": 0.9999958276748657
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 0.42,
+              "end": 0.44,
+              "confidence": 0.999996542930603
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "красивее",
+          "index": 2,
+          "start": 0.6,
+          "end": 1.18,
+          "alignment": 0.8749775736096534,
+          "letters": [
+            {
+              "letter": "к",
+              "start": 0.6,
+              "end": 0.62,
+              "confidence": 0.9999798536300659
+            },
+            {
+              "letter": "р",
+              "start": 0.64,
+              "end": 0.68,
+              "confidence": 0.9999151229858398
+            },
+            {
+              "letter": "а",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999977350234985
+            },
+            {
+              "letter": "с",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.9999983310699463
+            },
+            {
+              "letter": "и",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999967813491821
+            },
+            {
+              "letter": "в",
+              "start": 0.98,
+              "end": 1,
+              "confidence": 0.9999450445175171
+            },
+            {
+              "letter": "е",
+              "start": 1.04,
+              "end": 1.06,
+              "confidence": 1.180672910550129e-7
+            },
+            {
+              "letter": "е",
+              "start": 1.16,
+              "end": 1.18,
+              "confidence": 0.9999876022338867
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999977350234985
+            },
+            {
+              "letter": "и",
+              "start": 0.88,
+              "end": 0.9,
+              "confidence": 0.9999967813491821
+            },
+            {
+              "letter": "е",
+              "start": 1.04,
+              "end": 1.06,
+              "confidence": 1.180672910550129e-7
+            },
+            {
+              "letter": "е",
+              "start": 1.16,
+              "end": 1.18,
+              "confidence": 0.9999876022338867
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.720332145690918,
+          "scores": [
+            0.0000010105698038387345,
+            0.8479837775230408,
+            0.02436363510787487,
+            0.12765160202980042
+          ],
+          "raw_logits": [
+            -10.39455509185791,
+            3.245547294616699,
+            -0.3042224645614624,
+            1.3519904613494873
+          ]
+        }
+      ],
+      "ctc_transcript": "этот цвет красивие",
+      "transient_candidates": [
+        {
+          "seconds": 0.04045833333333333,
+          "peak_delta": 0.36181640625,
+          "rms": 0.212754487991333,
+          "delta_rms_ratio": 1.7006287842197685,
+          "near_words": [
+            "этот"
+          ]
+        },
+        {
+          "seconds": 0.341875,
+          "peak_delta": 0.277435302734375,
+          "rms": 0.05804275721311569,
+          "delta_rms_ratio": 4.779843619690831,
+          "near_words": [
+            "цвет"
+          ]
+        },
+        {
+          "seconds": 1.1644166666666667,
+          "peak_delta": 0.217681884765625,
+          "rms": 0.07246065884828568,
+          "delta_rms_ratio": 3.004138911038553,
+          "near_words": [
+            "красивее"
+          ]
+        },
+        {
+          "seconds": 0.9386666666666666,
+          "peak_delta": 0.196136474609375,
+          "rms": 0.07069413363933563,
+          "delta_rms_ratio": 2.774437771739531,
+          "near_words": [
+            "красивее"
+          ]
+        },
+        {
+          "seconds": 0.445375,
+          "peak_delta": 0.19415283203125,
+          "rms": 0.11343568563461304,
+          "delta_rms_ratio": 1.7115674925846038,
+          "near_words": [
+            "цвет"
+          ]
+        },
+        {
+          "seconds": 0.16204166666666667,
+          "peak_delta": 0.17279052734375,
+          "rms": 0.13739190995693207,
+          "delta_rms_ratio": 1.2576470288382646,
+          "near_words": [
+            "этот"
+          ]
+        },
+        {
+          "seconds": 0.829375,
+          "peak_delta": 0.158935546875,
+          "rms": 0.04174831137061119,
+          "delta_rms_ratio": 3.806993424574365,
+          "near_words": [
+            "красивее"
+          ]
+        },
+        {
+          "seconds": 1.0890416666666667,
+          "peak_delta": 0.150146484375,
+          "rms": 0.043581221252679825,
+          "delta_rms_ratio": 3.4452105760062297,
+          "near_words": [
+            "красивее"
+          ]
+        }
+      ],
+      "audio_seconds": 1.28,
+      "observed_vowel": 2
+    },
+    {
+      "id": "n04",
+      "sha256": "188843258796b73d57a7a1cb16c25bbe2b130065db27f0c6af6b4865c9ad9a60",
+      "words": [
+        {
+          "word": "начавший",
+          "index": 0,
+          "start": 0.04,
+          "end": 0.52,
+          "alignment": 0.9223755039274693,
+          "letters": [
+            {
+              "letter": "н",
+              "start": 0.04,
+              "end": 0.06,
+              "confidence": 0.9999909400939941
+            },
+            {
+              "letter": "а",
+              "start": 0.06,
+              "end": 0.08,
+              "confidence": 0.9999065399169922
+            },
+            {
+              "letter": "ч",
+              "start": 0.16,
+              "end": 0.18,
+              "confidence": 0.9999980926513672
+            },
+            {
+              "letter": "а",
+              "start": 0.22,
+              "end": 0.24,
+              "confidence": 0.9999961853027344
+            },
+            {
+              "letter": "в",
+              "start": 0.32,
+              "end": 0.34,
+              "confidence": 0.9999779462814331
+            },
+            {
+              "letter": "ш",
+              "start": 0.4,
+              "end": 0.42,
+              "confidence": 0.9998201131820679
+            },
+            {
+              "letter": "и",
+              "start": 0.44,
+              "end": 0.46,
+              "confidence": 0.9999425411224365
+            },
+            {
+              "letter": "й",
+              "start": 0.5,
+              "end": 0.52,
+              "confidence": 0.37937167286872864
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.06,
+              "end": 0.08,
+              "confidence": 0.9999065399169922
+            },
+            {
+              "letter": "а",
+              "start": 0.22,
+              "end": 0.24,
+              "confidence": 0.9999961853027344
+            },
+            {
+              "letter": "и",
+              "start": 0.44,
+              "end": 0.46,
+              "confidence": 0.9999425411224365
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 1,
+          "scores": [
+            7.57440776766316e-10,
+            1,
+            1.6725352214308487e-9
+          ],
+          "raw_logits": [
+            -6.628820419311523,
+            14.372255325317383,
+            -5.836669921875
+          ]
+        },
+        {
+          "word": "работу",
+          "index": 1,
+          "start": 0.58,
+          "end": 0.84,
+          "alignment": 0.9999756217002869,
+          "letters": [
+            {
+              "letter": "р",
+              "start": 0.58,
+              "end": 0.6,
+              "confidence": 0.9999735355377197
+            },
+            {
+              "letter": "а",
+              "start": 0.6,
+              "end": 0.62,
+              "confidence": 0.999956488609314
+            },
+            {
+              "letter": "б",
+              "start": 0.68,
+              "end": 0.7000000000000001,
+              "confidence": 0.9999932050704956
+            },
+            {
+              "letter": "о",
+              "start": 0.7000000000000001,
+              "end": 0.74,
+              "confidence": 0.9999897480010986
+            },
+            {
+              "letter": "т",
+              "start": 0.78,
+              "end": 0.8,
+              "confidence": 0.9999688863754272
+            },
+            {
+              "letter": "у",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.999971866607666
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.6,
+              "end": 0.62,
+              "confidence": 0.999956488609314
+            },
+            {
+              "letter": "о",
+              "start": 0.7000000000000001,
+              "end": 0.74,
+              "confidence": 0.9999897480010986
+            },
+            {
+              "letter": "у",
+              "start": 0.8200000000000001,
+              "end": 0.84,
+              "confidence": 0.999971866607666
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9997995495796204,
+          "scores": [
+            0.00010019509500125423,
+            0.9998997449874878,
+            7.170829208202889e-11
+          ],
+          "raw_logits": [
+            0.0314190536737442,
+            9.239709854125977,
+            -14.11860466003418
+          ]
+        },
+        {
+          "word": "мастер",
+          "index": 2,
+          "start": 0.92,
+          "end": 1.26,
+          "alignment": 0.9995846152305603,
+          "letters": [
+            {
+              "letter": "м",
+              "start": 0.92,
+              "end": 0.96,
+              "confidence": 0.9979615211486816
+            },
+            {
+              "letter": "а",
+              "start": 0.96,
+              "end": 0.98,
+              "confidence": 0.9999935626983643
+            },
+            {
+              "letter": "с",
+              "start": 1.06,
+              "end": 1.1,
+              "confidence": 0.9996465444564819
+            },
+            {
+              "letter": "т",
+              "start": 1.1400000000000001,
+              "end": 1.16,
+              "confidence": 0.999994158744812
+            },
+            {
+              "letter": "е",
+              "start": 1.16,
+              "end": 1.18,
+              "confidence": 0.9999340772628784
+            },
+            {
+              "letter": "р",
+              "start": 1.24,
+              "end": 1.26,
+              "confidence": 0.9999778270721436
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "а",
+              "start": 0.96,
+              "end": 0.98,
+              "confidence": 0.9999935626983643
+            },
+            {
+              "letter": "е",
+              "start": 1.16,
+              "end": 1.18,
+              "confidence": 0.9999340772628784
+            }
+          ],
+          "observed_vowel": 1,
+          "raw_best": 1,
+          "margin": 0.9999999403953552,
+          "scores": [
+            1,
+            4.2450871262644796e-8
+          ],
+          "raw_logits": [
+            8.763264656066895,
+            -8.211652755737305
+          ]
+        },
+        {
+          "word": "не",
+          "index": 3,
+          "start": 1.34,
+          "end": 1.3800000000000001,
+          "alignment": 0.992323637008667,
+          "letters": [
+            {
+              "letter": "н",
+              "start": 1.34,
+              "end": 1.36,
+              "confidence": 0.9999949932098389
+            },
+            {
+              "letter": "е",
+              "start": 1.36,
+              "end": 1.3800000000000001,
+              "confidence": 0.9846522808074951
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 1.36,
+              "end": 1.3800000000000001,
+              "confidence": 0.9846522808074951
+            }
+          ],
+          "observed_vowel": null
+        },
+        {
+          "word": "спешил",
+          "index": 4,
+          "start": 1.46,
+          "end": 1.82,
+          "alignment": 0.817432360850944,
+          "letters": [
+            {
+              "letter": "с",
+              "start": 1.46,
+              "end": 1.48,
+              "confidence": 0.9999467134475708
+            },
+            {
+              "letter": "п",
+              "start": 1.52,
+              "end": 1.54,
+              "confidence": 0.9997811913490295
+            },
+            {
+              "letter": "е",
+              "start": 1.56,
+              "end": 1.58,
+              "confidence": 0.9199404120445251
+            },
+            {
+              "letter": "ш",
+              "start": 1.68,
+              "end": 1.7,
+              "confidence": 0.9998519420623779
+            },
+            {
+              "letter": "и",
+              "start": 1.72,
+              "end": 1.74,
+              "confidence": 0.9849857091903687
+            },
+            {
+              "letter": "л",
+              "start": 1.8,
+              "end": 1.82,
+              "confidence": 0.0000881970117916353
+            }
+          ],
+          "vowel_anchors": [
+            {
+              "letter": "е",
+              "start": 1.56,
+              "end": 1.58,
+              "confidence": 0.9199404120445251
+            },
+            {
+              "letter": "и",
+              "start": 1.72,
+              "end": 1.74,
+              "confidence": 0.9849857091903687
+            }
+          ],
+          "observed_vowel": 2,
+          "raw_best": 2,
+          "margin": 0.9093243479728699,
+          "scores": [
+            0.04533783346414566,
+            0.9546622037887573
+          ],
+          "raw_logits": [
+            -4.219188690185547,
+            -1.1719729900360107
+          ]
+        }
+      ],
+      "ctc_transcript": "начавшие работу мастер не спеши",
+      "transient_candidates": [
+        {
+          "seconds": 0.07116666666666667,
+          "peak_delta": 0.258209228515625,
+          "rms": 0.12061967700719833,
+          "delta_rms_ratio": 2.140689105809955,
+          "near_words": [
+            "начавший"
+          ]
+        },
+        {
+          "seconds": 0.494875,
+          "peak_delta": 0.244598388671875,
+          "rms": 0.11796953529119492,
+          "delta_rms_ratio": 2.0734030024625474,
+          "near_words": [
+            "начавший",
+            "работу"
+          ]
+        },
+        {
+          "seconds": 0.6067916666666666,
+          "peak_delta": 0.2119140625,
+          "rms": 0.17144516110420227,
+          "delta_rms_ratio": 1.2360457485948013,
+          "near_words": [
+            "начавший",
+            "работу"
+          ]
+        },
+        {
+          "seconds": 0.26158333333333333,
+          "peak_delta": 0.205535888671875,
+          "rms": 0.1571384221315384,
+          "delta_rms_ratio": 1.3079925703964608,
+          "near_words": [
+            "начавший"
+          ]
+        },
+        {
+          "seconds": 1.5925833333333332,
+          "peak_delta": 0.201690673828125,
+          "rms": 0.10879766196012497,
+          "delta_rms_ratio": 1.853814412868963,
+          "near_words": [
+            "спешил"
+          ]
+        },
+        {
+          "seconds": 1.4372916666666666,
+          "peak_delta": 0.200927734375,
+          "rms": 0.042832594364881516,
+          "delta_rms_ratio": 4.691000798675432,
+          "near_words": [
+            "не",
+            "спешил"
+          ]
+        },
+        {
+          "seconds": 1.0078333333333334,
+          "peak_delta": 0.199310302734375,
+          "rms": 0.12076985836029053,
+          "delta_rms_ratio": 1.6503315101999723,
+          "near_words": [
+            "мастер"
+          ]
+        },
+        {
+          "seconds": 1.10075,
+          "peak_delta": 0.1588134765625,
+          "rms": 0.03790409490466118,
+          "delta_rms_ratio": 4.189876501785833,
+          "near_words": [
+            "мастер"
+          ]
+        }
+      ],
+      "audio_seconds": 1.84,
+      "observed_vowel": 2
+    }
+  ],
+  "target_summary": [
+    {
+      "id": "h01",
+      "sha256": "445e789cc5134b3e4e5aadcbc534695ee43107f4b3476d2771a3e689a1388a94",
+      "expected": 1,
+      "observed": 1,
+      "match": true
+    },
+    {
+      "id": "h02",
+      "sha256": "197e3adbe644f4adfd3a79f7ce204b9b291bc4558f10d699390b96b7e3d93a2a",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    },
+    {
+      "id": "h03",
+      "sha256": "8dd73f7093cfc02b3dcac2255059a2dfc6bf638537c5701a270949416f5bafc3",
+      "expected": 1,
+      "observed": 1,
+      "match": true
+    },
+    {
+      "id": "h04",
+      "sha256": "03b64f74d3e2a943ce3c46a7cb1a0a9a28e06f5bc9d625158f35e9ac6375106c",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    },
+    {
+      "id": "h05",
+      "sha256": "2cd0f6fbda0957412b7c33dbbedc62debfc4fa4eb4dd587b7ee5d38e9595cf46",
+      "expected": 1,
+      "observed": 1,
+      "match": true
+    },
+    {
+      "id": "h06",
+      "sha256": "23f1075efba56c5115b5fc2520882893fbc75ded266943f7df11416b6b21f60e",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    },
+    {
+      "id": "h07",
+      "sha256": "b8c44a8dcdb58959aa5a35419035d78b1a993346d9881e13c2a2598acd5ade88",
+      "expected": 1,
+      "observed": 1,
+      "match": true
+    },
+    {
+      "id": "h08",
+      "sha256": "e58607ad6ee279a55932d028955f92073467a181d7c16e154a1fd8078776e104",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    },
+    {
+      "id": "n01",
+      "sha256": "ac3c4548884eed7ffb7e8b0cd3eca3ec1f43916e967ed9800fc3b612ddeebe56",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    },
+    {
+      "id": "n02",
+      "sha256": "3b3b73e8ce15672ce20335b49e05577532ecf67f3e15ea2df65ebf70977b1c04",
+      "expected": 4,
+      "observed": 4,
+      "match": true
+    },
+    {
+      "id": "n03",
+      "sha256": "43a638b525566d655bd5737c84f10c0461fc2d9f9ec6ef0da1dc530ef21e6299",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    },
+    {
+      "id": "n04",
+      "sha256": "188843258796b73d57a7a1cb16c25bbe2b130065db27f0c6af6b4865c9ad9a60",
+      "expected": 2,
+      "observed": 2,
+      "match": true
+    }
+  ],
+  "research_only": true
+}
