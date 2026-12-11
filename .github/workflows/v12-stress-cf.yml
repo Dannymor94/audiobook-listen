@@ -1,0 +1,139 @@
+name: V12 paired encoding lexical recovery
+on:
+  push:
+    branches: [research/kaggle-pilot-v04]
+    paths:
+      - '.github/workflows/v12-stress-cf.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v12-stress-cf
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'Dannymor94/audiobook-listen' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public CPU base only
+        run: |
+          set -euo pipefail
+          python -m pip install --retries 0 --timeout 30 --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0' 'torchaudio==2.8.0'
+          python -m pip install --retries 0 --timeout 30 'setuptools==80.9.0' 'wheel==0.45.1'
+          python -c "import torch,torchaudio; assert torch.version.cuda is None and not torch.cuda.is_available(); print('CPU_BASE',torch.__version__,torchaudio.__version__)"
+      - name: Validate experiment matrix
+        run: |
+          cd lab/kaggle/v04
+          python stress_cf_v12_cases.py
+      - name: Install system audio tools under separately bounded root process
+        run: |
+          set -euo pipefail
+          if ! command -v espeak-ng >/dev/null || ! command -v sox >/dev/null; then
+            sudo -n timeout --signal=TERM --kill-after=15s 240s env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+            sudo -n timeout --signal=TERM --kill-after=15s 300s env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends espeak-ng sox
+          fi
+          command -v espeak-ng
+          command -v sox
+          espeak-ng --version
+          sox --version
+      - name: Build public CPU runtime (no privileged installation)
+
+        run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os,sys,shutil
+          from core import bounded
+          from pathlib import Path
+          r=Path(os.environ["RUNNER_TEMP"])
+          assert shutil.which("espeak-ng") and shutil.which("sox"), "SYSTEM_AUDIO_TOOLS_REQUIRED"
+          bounded([sys.executable,"gpu_prepare.py",str(r/"prepared"),str(r/"public-runtime")],420)
+          PY
+      - name: Fetch and verify pinned merged checkpoint (research only)
+        env:
+          HF_HUB_ETAG_TIMEOUT: '20'
+          HF_HUB_DOWNLOAD_TIMEOUT: '45'
+        run: |
+          cd lab/kaggle/v04
+          PYTHONPATH="$RUNNER_TEMP/public-runtime/overlay" python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          from core import bounded
+          r=Path(os.environ["RUNNER_TEMP"])
+          bounded([sys.executable,"stress_cf_fetch.py",str(r/"cf-cache"),str(r/"cf-receipt.json"),str(r/"cf-path.json")],540)
+          PY
+      - name: Render eight paired candidates on offline CPU
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os,sys
+          from pathlib import Path
+          from core import bounded,read_json
+          r=Path(os.environ["RUNNER_TEMP"])
+          bounded([sys.executable,"stress_cf_v12_cpu.py",str(r/"public-runtime"),read_json(r/"cf-path.json")["path"],str(r/"cf-receipt.json"),str(r/"v12-raw")],900)
+          PY
+      - name: Verify all 8 output files before upload
+        run: |
+          cd lab/kaggle/v04
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from core import read_json,sha,verify_wav
+          from stress_cf_v12_cases import CASES
+          d=Path(os.environ["RUNNER_TEMP"])/"v12-raw"
+          e=read_json(d/"evidence.json")
+          assert e["scope"]=="public_fixture" and e["research_only"] is True
+          assert len(e["cases"])==8
+          rows={r["id"]:r for r in e["cases"]}
+          assert set(rows)=={r[0] for r in CASES}
+          assert {p.name for p in d.iterdir()}=={"evidence.json"}|{name+ext for name in rows for ext in (".wav",".json")}
+          for name,text,expected,stress,seed in CASES:
+              r=rows[name]
+              assert r==read_json(d/(name+".json"))
+              assert (r["text"],r["expected_text"],r["expected_stress"],r["seed"])==(text,expected,stress,seed)
+              p=d/(name+".wav")
+              assert sha(p)==r["audio_sha256"] and verify_wav(p)/24000==r["audio_seconds"]
+          print("V12_EXPORT_VERIFIED",len(rows),sum(p.stat().st_size for p in d.glob("*.wav")))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-stress-cf-research
+          path: |
+            ${{ runner.temp }}/v12-raw/*.wav
+            ${{ runner.temp }}/v12-raw/*.json
+            ${{ runner.temp }}/cf-receipt.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Verify uploaded artifact from exact run
+        uses: actions/download-artifact@v4
+        with:
+          name: v12-stress-cf-research
+          path: ${{ runner.temp }}/v12-roundtrip
+      - name: Confirm every WAV survived artifact transport
+        run: |
+          python - <<'PY'
+          import os,pathlib,hashlib
+          r=pathlib.Path(os.environ["RUNNER_TEMP"])
+          src=r/"v12-raw"
+          dst=r/"v12-roundtrip"/"v12-raw"
+          def manifest(d):
+              return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file()}
+          assert len(manifest(src))==17 and manifest(src)==manifest(dst)
+          print("V12_ARTIFACT_ROUNDTRIP_PASS",8)
+          PY
