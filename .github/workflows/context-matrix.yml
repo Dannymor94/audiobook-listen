@@ -8,6 +8,8 @@ on:
       - 'lab/kaggle/v04/validate_context_matrix.py'
       - 'lab/kaggle/v04/context-oracle-review-v1.json'
       - 'lab/kaggle/v04/validate_oracle_review.py'
+      - 'lab/kaggle/v04/context-target-only-v1.json'
+      - 'lab/kaggle/v04/validate_target_only.py'
       - 'lab/kaggle/v04/private_pilot_preflight.py'
 permissions:
   contents: read
@@ -21,4 +23,5 @@ jobs:
           persist-credentials: false
       - run: python3 lab/kaggle/v04/validate_context_matrix.py
       - run: python3 lab/kaggle/v04/validate_oracle_review.py
+      - run: python3 lab/kaggle/v04/validate_target_only.py
       - run: python3 lab/kaggle/v04/private_pilot_preflight.py --test

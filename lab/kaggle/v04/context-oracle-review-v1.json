@@ -89,13 +89,158 @@
     "icecream": {
       "url": "https://udarenie.vip/slovo/%D0%BF%D0%BB%D0%BE%D0%BC%D0%B1%D0%B8%D1%80",
       "level": "secondary"
+    },
+    "cup": {
+      "url": "https://gramota.ru/meta/kruzhka",
+      "level": "dictionary",
+      "note": "Inflection confirms кру́жки."
+    },
+    "homograph_article": {
+      "url": "https://rus.1sept.ru/article.php?ID=200700613",
+      "level": "educational_linguist",
+      "note": "E. Muravenko, 2007; contrasts organs, clubs/cups, proteins/squirrels, imperative salt, standing/worthwhile, village/sat, cotton/clap, aspect verbs."
+    },
+    "homograph_list": {
+      "url": "https://adeptwrite.com/ru/stati/omofony-v-russkom-yazyke/",
+      "level": "secondary",
+      "note": "Meaning-specific pairs for shelves/regiments and cotton/clap."
+    },
+    "school_examples": {
+      "url": "https://www.euroki.org/koza/vypishite-10-par-omografov-rasstavte-v-nih-udareniya-dayte-kratkie-poyasneniya",
+      "level": "secondary",
+      "note": "Use only clearly stated meanings; not authoritative, imperative saw interpretation inaccurate."
+    },
+    "gramota_homographs": {
+      "url": "https://gramota.ru/spravka/vopros/292752",
+      "level": "dictionary_service",
+      "note": "Confirms castle/lock and suffering/flour. Typo in parit example, not used for that pair."
+    },
+    "atlas": {
+      "url": "https://gramota.ru/poisk?mode=slovari&query=%D0%B0%D1%82%D0%BB%D0%B0%D1%81",
+      "level": "dictionary",
+      "note": "Orthographic and orthoepic dictionary distinguish map collection and fabric."
+    },
+    "already": {
+      "url": "https://ru.wiktionary.org/wiki/%D1%83%D0%B6%D0%B5",
+      "level": "community_dictionary",
+      "note": "Comparative and temporal adverb."
+    },
+    "abyss": {
+      "url": "https://www.lexicography.online/explanatory/ozhegov/%D0%BF/%D1%80%D0%BE%D0%BF%D0%B0%D1%81%D1%82%D1%8C",
+      "level": "dictionary_republication",
+      "note": "Noun vs verb, Ozhegov."
+    },
+    "road": {
+      "url": "https://udarenie.pro/slovo/doroga",
+      "level": "secondary",
+      "note": "Noun versus short feminine adjective."
+    },
+    "dear": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%BE%D0%B9",
+      "level": "community_dictionary"
+    },
+    "regiment": {
+      "url": "https://azbyka.ru/otechnik/Spravochniki/russkoe-slovesnoe-udarenie/21",
+      "level": "dictionary_republication",
+      "note": "Zarva: plural of полк."
+    },
+    "arrows": {
+      "url": "https://xn--b1algemdcsb.xn--p1ai/dictionary/%D1%81%D1%82%D1%80%D0%B5%D0%BB%D0%BA%D0%B8",
+      "level": "secondary",
+      "note": "Separate plural forms of стрелка and стрелок."
+    },
+    "buy": {
+      "url": "https://www.lexicography.online/%D0%B2/%D0%B2%D1%8B%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D1%8C",
+      "level": "dictionary_republication"
+    },
+    "carry": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%B2%D1%8B%D0%BD%D0%BE%D1%81%D0%B8%D1%82%D1%8C",
+      "level": "community_dictionary",
+      "note": "Perfective bear to term; imperfective carry out."
+    },
+    "carryout": {
+      "url": "https://gramota.ru/meta/vynosit_8257.h2",
+      "level": "dictionary",
+      "note": "Imperfective carry out."
+    },
+    "cover": {
+      "url": "https://www.lexicography.online/%D0%B7/%D0%B7%D0%B0%D1%81%D1%8B%D0%BF%D0%B0%D1%82%D1%8C",
+      "level": "dictionary_republication"
+    },
+    "sleep": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%B7%D0%B0%D1%81%D1%8B%D0%BF%D0%B0%D0%BB%D0%BE",
+      "level": "community_dictionary",
+      "note": "Redirected entry for засыпать: covering vs falling asleep."
+    },
+    "scatter": {
+      "url": "https://orthographia.ru/orf.php?paragraph=pp40.php",
+      "level": "academic_orthography",
+      "note": "Both accent patterns present; aspect checked separately."
+    },
+    "scatter2": {
+      "url": "https://ru.wiktionary.org/wiki/%D1%80%D0%B0%D1%81%D1%81%D1%8B%D0%BF%D0%B0%D1%82%D1%8C",
+      "level": "community_dictionary"
+    },
+    "steam": {
+      "url": "https://abb.al-shell.ru/articles/glazki-i-glazki-omografy-slovosochetaniya/",
+      "level": "secondary",
+      "note": "Meaning-specific steam/soar pair; compilation, not normative source."
+    },
+    "soar": {
+      "url": "https://gramota.ru/meta/poparit_260534.h2",
+      "level": "dictionary",
+      "note": "Definition with пари́ть."
+    },
+    "drink_saw": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B8%D0%BB%D0%B8",
+      "level": "community_dictionary",
+      "note": "Past plural пить and singular imperative пилить."
+    },
+    "news_lead": {
+      "url": "https://udarenie.vip/omografy",
+      "level": "secondary",
+      "note": "News versus lead; burden versus wear."
+    },
+    "lead": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%B2%D0%B5%D1%81%D1%82%D0%B8",
+      "level": "community_dictionary"
+    },
+    "land": {
+      "url": "https://ru.wiktionary.org/wiki/%D1%81%D1%83%D1%88%D0%B0",
+      "level": "community_dictionary"
+    },
+    "dry": {
+      "url": "https://ru.wiktionary.org/wiki/%D1%81%D1%83%D1%88%D0%B8%D1%82%D1%8C",
+      "level": "community_dictionary"
+    },
+    "burden": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%BD%D0%BE%D1%88%D0%B0",
+      "level": "community_dictionary"
+    },
+    "wear": {
+      "url": "https://ru.wiktionary.org/wiki/%D0%BD%D0%BE%D1%81%D0%B8%D1%82",
+      "level": "community_dictionary"
+    },
+    "switch_on": {
+      "url": "https://gramota.ru/meta/vklyuchit",
+      "level": "dictionary",
+      "note": "Selected form включи́шь in conjugation table."
+    },
+    "small": {
+      "url": "https://rus-yaz.niv.ru/doc/small-academic-vocabulary/articles/51/malyj.htm",
+      "level": "dictionary_republication",
+      "note": "Evgenyeva small academic dictionary gives both neuter short forms мало́ and ма́ло. No strict single-answer scoring."
+    },
+    "little_gramota": {
+      "url": "https://gramota.ru/poisk?mode=all&query=%D0%9C%D0%B0%D0%BB%D0%BE%D0%BC&simple=0",
+      "level": "dictionary",
+      "note": "Search result contains ма́ло as adverb and numeral."
     }
   },
   "counts": {
-    "pending_independent_dictionary": 51,
-    "source_supported": 35,
-    "variant_hold": 3,
-    "secondary_supported": 10,
+    "source_supported": 45,
+    "secondary_supported": 50,
+    "variant_hold": 4,
     "corrected_source_supported": 1
   },
   "rows": [
@@ -111,8 +256,10 @@
         "marked": "На столе́ лежа́ли две кру́жки.",
         "target": "кру́жки"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "cup"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -128,8 +275,10 @@
         "marked": "Де́ти посеща́ют кружки́.",
         "target": "кружки́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -217,8 +366,10 @@
         "marked": "Э́та тропа́ у́же доро́ги.",
         "target": "у́же"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "already"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -234,8 +385,10 @@
         "marked": "По́езд уже́ прие́хал.",
         "target": "уже́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "already"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -330,8 +483,10 @@
         "marked": "Над обрывом возвышался за́мок.",
         "target": "за́мок"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "gramota_homographs"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -347,8 +502,10 @@
         "marked": "На чемодане сломался замо́к.",
         "target": "замо́к"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "gramota_homographs"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -364,8 +521,10 @@
         "marked": "Для блинов нужна мука́.",
         "target": "мука́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "gramota_homographs"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -381,8 +540,10 @@
         "marked": "Разлука была тяжёлая му́ка.",
         "target": "му́ка"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "gramota_homographs"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -398,8 +559,11 @@
         "marked": "Печень — жизненно важный о́рган.",
         "target": "о́рган"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article",
+        "school_examples"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -415,8 +579,11 @@
         "marked": "В храме установили новый орга́н.",
         "target": "орга́н"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article",
+        "school_examples"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -432,8 +599,10 @@
         "marked": "Учитель открыл школьный а́тлас.",
         "target": "а́тлас"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "atlas"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -449,8 +618,10 @@
         "marked": "Портной раскроил синий атла́с.",
         "target": "атла́с"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "atlas"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -466,8 +637,10 @@
         "marked": "От счастья я пла́чу.",
         "target": "пла́чу"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "school_examples"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -483,8 +656,10 @@
         "marked": "За покупки я плачу́ картой.",
         "target": "плачу́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "school_examples"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -500,8 +675,10 @@
         "marked": "Перед путником открылась про́пасть.",
         "target": "про́пасть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "abyss"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -517,8 +694,10 @@
         "marked": "Запись не должна пропа́сть.",
         "target": "пропа́сть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "abyss"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -534,8 +713,11 @@
         "marked": "На по́лки поставили чашки.",
         "target": "по́лки"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_list",
+        "regiment"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -551,8 +733,11 @@
         "marked": "Полки́ выстроились на площади.",
         "target": "полки́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_list",
+        "regiment"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -568,8 +753,10 @@
         "marked": "В парке живут бе́лки.",
         "target": "бе́лки"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -585,8 +772,10 @@
         "marked": "Организм усваивает белки́.",
         "target": "белки́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -602,8 +791,11 @@
         "marked": "Доро́га ведёт к озеру.",
         "target": "доро́га"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "road",
+        "dear"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -619,8 +811,11 @@
         "marked": "Мне дорога́ эта память.",
         "target": "дорога́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "road",
+        "dear"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -636,8 +831,11 @@
         "marked": "Стре́лки часов остановились.",
         "target": "стре́лки"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "arrows",
+        "steam"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -653,8 +851,11 @@
         "marked": "Стрелки́ тренировались на стрельбище.",
         "target": "стрелки́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "arrows",
+        "steam"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -707,8 +908,11 @@
         "marked": "Эту ткань делают из волокна, которое даёт хло́пок.",
         "target": "хло́пок"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_list",
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -724,8 +928,11 @@
         "marked": "В тишине раздался хлопо́к.",
         "target": "хлопо́к"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_list",
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -741,8 +948,11 @@
         "marked": "Нужно вы́купать ребёнка перед сном.",
         "target": "вы́купать"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "buy",
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -758,8 +968,11 @@
         "marked": "Музей стал выкупа́ть редкие рукописи.",
         "target": "выкупа́ть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "buy",
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -771,13 +984,16 @@
         "target": "вы́носить"
       },
       "current": {
-        "text": "Она смогла выносить ребёнка.",
-        "marked": "Она смогла вы́носить ребёнка.",
+        "text": "Она смогла выносить ребёнка до срока родов.",
+        "marked": "Она смогла вы́носить ребёнка до срока родов.",
         "target": "вы́носить"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
-      "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
+      "status": "secondary_supported",
+      "sources": [
+        "carry",
+        "carryout"
+      ],
+      "note": "Clarify pregnancy context.",
       "strict_scoring_authorized": false
     },
     {
@@ -792,8 +1008,10 @@
         "marked": "Пора выноси́ть мусор.",
         "target": "выноси́ть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "carryout"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -809,9 +1027,12 @@
         "marked": "Нужно зарыть яму и засы́пать её землёй.",
         "target": "засы́пать"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
-      "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
+      "status": "secondary_supported",
+      "sources": [
+        "cover",
+        "sleep"
+      ],
+      "note": "Perfective fill vs imperfective sleep; distinguish aspect.",
       "strict_scoring_authorized": false
     },
     {
@@ -826,9 +1047,12 @@
         "marked": "Ребёнок начал засыпа́ть.",
         "target": "засыпа́ть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
-      "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
+      "status": "secondary_supported",
+      "sources": [
+        "cover",
+        "sleep"
+      ],
+      "note": "Perfective fill vs imperfective sleep; distinguish aspect.",
       "strict_scoring_authorized": false
     },
     {
@@ -839,13 +1063,17 @@
         "target": "рассы́пать"
       },
       "current": {
-        "text": "Можно рассыпать семена по грядке.",
-        "marked": "Можно рассы́пать семена по грядке.",
+        "text": "Он успел рассыпать семена по грядке.",
+        "marked": "Он успел рассы́пать семена по грядке.",
         "target": "рассы́пать"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
-      "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
+      "status": "secondary_supported",
+      "sources": [
+        "scatter",
+        "scatter2",
+        "homograph_article"
+      ],
+      "note": "Aspect-dependent pair.",
       "strict_scoring_authorized": false
     },
     {
@@ -860,9 +1088,13 @@
         "marked": "Не надо постоянно рассыпа́ть крошки.",
         "target": "рассыпа́ть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
-      "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
+      "status": "secondary_supported",
+      "sources": [
+        "scatter",
+        "scatter2",
+        "homograph_article"
+      ],
+      "note": "Aspect-dependent pair.",
       "strict_scoring_authorized": false
     },
     {
@@ -877,8 +1109,11 @@
         "marked": "В бане любят па́рить веник.",
         "target": "па́рить"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "steam",
+        "soar"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -894,8 +1129,11 @@
         "marked": "Орёл может пари́ть над долиной.",
         "target": "пари́ть"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "steam",
+        "soar"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -911,8 +1149,10 @@
         "marked": "Это действительно сто́ящий фильм.",
         "target": "сто́ящий"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -928,8 +1168,10 @@
         "marked": "Стоя́щий у двери человек улыбнулся.",
         "target": "стоя́щий"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -945,8 +1187,10 @@
         "marked": "Гости пи́ли чай.",
         "target": "пи́ли"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "drink_saw"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -962,8 +1206,10 @@
         "marked": "Пили́ доску ровно по линии.",
         "target": "пили́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "drink_saw"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -979,8 +1225,10 @@
         "marked": "В супе мало со́ли.",
         "target": "со́ли"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -996,8 +1244,10 @@
         "marked": "Соли́ суп понемногу.",
         "target": "соли́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1013,8 +1263,11 @@
         "marked": "Из дома пришли добрые ве́сти.",
         "target": "ве́сти"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "news_lead",
+        "lead"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1030,8 +1283,11 @@
         "marked": "Гид будет вести́ группу.",
         "target": "вести́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "news_lead",
+        "lead"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1047,8 +1303,10 @@
         "marked": "Солнце се́ло за горой.",
         "target": "се́ло"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1064,8 +1322,10 @@
         "marked": "За лесом виднелось село́.",
         "target": "село́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "homograph_article"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1081,8 +1341,10 @@
         "marked": "Мы вышли на су́шу.",
         "target": "су́шу"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "land"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1098,8 +1360,10 @@
         "marked": "Я сушу́ полотенца.",
         "target": "сушу́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "dry"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1115,8 +1379,10 @@
         "marked": "Путник поднял тяжёлую но́шу.",
         "target": "но́шу"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "burden"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1132,8 +1398,10 @@
         "marked": "Я ношу́ очки.",
         "target": "ношу́"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "secondary_supported",
+      "sources": [
+        "wear"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1192,9 +1460,9 @@
         "marked": "Сегодня времени ма́ло.",
         "target": "ма́ло"
       },
-      "status": "secondary_supported",
+      "status": "source_supported",
       "sources": [
-        "little"
+        "little_gramota"
       ],
       "strict_scoring_authorized": false
     },
@@ -1210,11 +1478,17 @@
         "marked": "Это платье мне мало́.",
         "target": "мало́"
       },
-      "status": "secondary_supported",
+      "status": "variant_hold",
       "sources": [
+        "small",
         "little"
       ],
-      "strict_scoring_authorized": false
+      "strict_scoring_authorized": false,
+      "allowed_targets": [
+        "мало́",
+        "ма́ло"
+      ],
+      "note": "Dictionary gives both short neuter forms; precise contextual preference not established. Exclude from strict scoring."
     },
     {
       "id": "n05",
@@ -1318,8 +1592,10 @@
         "marked": "Ты включи́шь свет вечером.",
         "target": "включи́шь"
       },
-      "status": "pending_independent_dictionary",
-      "sources": [],
+      "status": "source_supported",
+      "sources": [
+        "switch_on"
+      ],
       "note": "Context and target read manually; independent dictionary evidence not yet recorded.",
       "strict_scoring_authorized": false
     },
@@ -1870,5 +2146,16 @@
       ],
       "strict_scoring_authorized": false
     }
-  ]
+  ],
+  "followup": {
+    "date": "2026-12-12",
+    "previous_commit": "bb2d5835ef54cd3e6dc079009194fbd5462d8e5b",
+    "policy": "Every target has source support or explicit variant hold; secondary support is not independent normative certification. No strict scoring or render approval.",
+    "previous_pending": 51,
+    "newly_corroborated": 51,
+    "context_edits": [
+      "h35",
+      "h39"
+    ]
+  }
 }

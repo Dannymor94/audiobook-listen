@@ -26,7 +26,8 @@ def verify(matrix,review):
     assert indexed["n23"]["original"]["target"]=="изогну́тый"
     assert indexed["n23"]["current"]["target"]=="изо́гнутый"
     assert indexed["n27"]["original"]["text"]!=indexed["n27"]["current"]["text"]
-    assert {r["id"] for r in rows if r["status"]=="variant_hold"}=={"n01","h58","n28"}
+    assert {r["id"] for r in rows if r["status"]=="variant_hold"}=={"n01","h58","n28","h60"}
+    assert not any(r["status"]=="pending_independent_dictionary" for r in rows)
     return review["counts"]
 class Tests(unittest.TestCase):
     def test_exact_overlay(self):verify(load(),read_review())
